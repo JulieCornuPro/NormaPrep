@@ -76,7 +76,7 @@ class NPQ_Table_Acces extends WP_List_Table {
 
     /** Colonne « Certifications » : la liste des codes acquis, ou « aucune ». */
     public function column_certifications( $item ) {
-        $codes = NPQ_Bibliotheque::certifications_de( (int) $item['id'] );
+        $codes = NPQ_Bibliotheque::certifications_de( (int) $item['id'], null );
 
         if ( empty( $codes ) ) {
             return '<span style="color:#b32d2e">Aucune</span>';

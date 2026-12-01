@@ -68,10 +68,18 @@ class NPQ_Bibliotheque {
      * Les certifications auxquelles l'utilisateur a accès (non expirées),
      * avec leur code et leur nom, dans l'ordre d'acquisition.
      *
-     * @param int $utilisateur_id
-     * @return array Lignes : id, code, nom, date_acquisition, fin_acces.
+     *
+     * Par défaut, seules les certifications d'EXAMEN sont renvoyées : c'est
+     * ce qu'attendent les pages Examens, Révisions, Flashcards et Activité,
+     * qui n'ont rien à montrer d'une formation. Sans ce filtre, une formation
+     * apparaîtrait dans leurs sélecteurs, et un client qui n'a acheté qu'une
+     * formation se verrait proposer des examens vides.
+     *
+     * @param int         $utilisateur_id
+     * @param string|null $type 'examen' (défaut), 'formation', ou null pour tout.
+     * @return array Lignes : id, code, nom, type, date_acquisition, fin_acces.
      */
-    public static function certifications_de( $utilisateur_id ) {
+    public static function certifications_de( $utilisateur_id, $type = 'examen' ) {
         $utilisateur_id = (int) $utilisateur_id;
         if ( ! $utilisateur_id ) {
             return [];
@@ -80,13 +88,16 @@ class NPQ_Bibliotheque {
         global $wpdb;
         $p = $wpdb->prefix . NPQ_TABLE_PREFIX;
 
+        $filtre = ( $type === null ) ? '' : $wpdb->prepare( 'AND c.type = %s', $type );
+
         return (array) $wpdb->get_results( $wpdb->prepare(
-            "SELECT c.id, c.code, c.nom,
+            "SELECT c.id, c.code, c.nom, c.type,
                     uc.date_acquisition, uc.fin_acces
              FROM {$p}utilisateur_certification uc
              INNER JOIN {$p}certification c ON c.id = uc.certification_id
              WHERE uc.utilisateur_id = %d
                AND ( uc.fin_acces IS NULL OR uc.fin_acces >= CURDATE() )
+               {$filtre}
              ORDER BY uc.date_acquisition ASC, c.nom ASC",
             $utilisateur_id
         ), ARRAY_A );

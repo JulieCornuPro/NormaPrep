@@ -3,7 +3,7 @@
  * Plugin Name:       NormaPrep Quiz
  * Plugin URI:        https://github.com/【votre-compte】/normaprep-quiz
  * Description:       Module d'examens blancs pour la certification ISO/IEC 27001 Lead Implementer : scénarios, questions à choix multiples, composition d'examens par thèmes, correction détaillée et suivi de progression.
- * Version:           2.48.3
+ * Version:           2.49.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            NormaPrep
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Version courante. IMPORTANT : cette valeur doit rester synchronisée avec
 // la ligne « Version: » de l'en-tête ci-dessus.
-define( 'NPQ_VERSION', '2.48.3' );
+define( 'NPQ_VERSION', '2.49.0' );
 
 // Chemin absolu vers le dossier du plugin sur le serveur (pour charger des fichiers PHP).
 define( 'NPQ_PATH', plugin_dir_path( __FILE__ ) );
@@ -87,6 +87,9 @@ function npq_activation() {
 
     require_once NPQ_PATH . 'public/class-npq-contact.php';
     NPQ_Contact::creer_page();
+
+    require_once NPQ_PATH . 'public/class-npq-formations.php';
+    NPQ_Formations::creer_page();
 }
 register_activation_hook( __FILE__, 'npq_activation' );
 
@@ -200,6 +203,21 @@ function npq_init() {
     require_once NPQ_PATH . 'public/class-npq-flashcards.php';
     NPQ_Flashcards::init();
 
+    // Formations : contenu (Markdown converti à l'import), fichiers privés,
+    // règles d'accès et page apprenant. Les fichiers servis par
+    // NPQ_Fichiers passent par le même contrôle d'accès que les pages.
+    require_once NPQ_PATH . 'includes/class-npq-markdown.php';
+    require_once NPQ_PATH . 'includes/class-npq-fichiers.php';
+    require_once NPQ_PATH . 'includes/class-npq-formation.php';
+    NPQ_Fichiers::init();
+    require_once NPQ_PATH . 'public/class-npq-formations.php';
+    NPQ_Formations::init();
+
+    // Import des formations : chargé partout, car la commande WP-CLI
+    // (wp normaprep importer-formations) ne passe pas par l'administration.
+    require_once NPQ_PATH . 'database/class-npq-importer-formations.php';
+    NPQ_Importer_Formations::init();
+
     // Formulaire de contact. Chargé après la limitation, dont il se sert
     // pour ne pas laisser un robot remplir la table de messages.
     require_once NPQ_PATH . 'public/class-npq-contact.php';
@@ -212,6 +230,9 @@ function npq_init() {
         // npq_init(), avant tout écran : rien à refaire ici.
         require_once NPQ_PATH . 'admin/class-npq-admin.php';
         NPQ_Admin::init();
+
+        require_once NPQ_PATH . 'admin/class-npq-admin-formations.php';
+        NPQ_Admin_Formations::init();
     }
 
     // Chargement de l'import de contenu (uniquement dans l'administration).

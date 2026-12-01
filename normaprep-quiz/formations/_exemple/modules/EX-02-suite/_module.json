@@ -1,0 +1,7 @@
+{
+  "ref": "EX-02",
+  "titre": "Relier les modules",
+  "resume": "Les prérequis dessinent l'arbre de compétences.",
+  "niveau": 2,
+  "prerequis": ["EX-01"]
+}

@@ -72,6 +72,18 @@ class NPQ_Table_Certifications extends WP_List_Table {
 
         $nom = '<strong>' . esc_html( $item['nom'] ) . '</strong>';
 
+        $est_formation = ( ( $item['type'] ?? 'examen' ) === 'formation' );
+
+        if ( $est_formation ) {
+            // Une formation se gère depuis l'écran « Formations » (import des
+            // fichiers) : ni « Travailler dessus », ni pondération, ni
+            // suppression ici.
+            $nom .= '<br><span style="color:#646970;font-size:12px">Formation · '
+                  . (int) ( $item['nb_modules'] ?? 0 ) . ' module(s)</span>';
+            $url = admin_url( 'admin.php?page=normaprep-formations' );
+            return $nom . $this->row_actions( [ 'formations' => '<a href="' . esc_url( $url ) . '">Gérer dans Formations</a>' ] );
+        }
+
         if ( self::est_vide( $item ) ) {
             $nom .= '<br><span style="color:#646970;font-size:12px">Aucun contenu importé</span>';
         }

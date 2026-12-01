@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "formation": {
+    "code": "EXEMPLE-TC",
+    "nom": "Formation d'exemple",
+    "resume": "Montre le format des fichiers de formation. Dossier ignoré par l'import (son nom commence par « _ »).",
+    "deblocage": "conseille"
+  },
+  "modules": ["EX-01", "EX-02"]
+}

@@ -74,15 +74,31 @@ class NPQ_Installer {
         // --- Certifications : le sommet de la hiérarchie de contenu ---
         // Une certification (ex. ISO 27001 Lead Implementer) regroupe scénarios,
         // questions et examens. Permet de gérer plusieurs certifications à terme.
+        //
+        // type : 'examen' (préparation à une certification : scénarios, QCM,
+        // examens blancs) ou 'formation' (parcours de modules, voir plus bas).
+        // Une formation est une ligne de cette table, et non d'une table à
+        // part, pour une raison : la bibliothèque (utilisateur_certification)
+        // est le registre UNIQUE des droits. Vendre une formation, c'est y
+        // écrire une ligne, exactement comme pour une certification ; achat,
+        // expiration et remboursement fonctionnent sans rien changer.
+        //
+        // resume et deblocage ne concernent que les formations. deblocage :
+        // 'conseille' (tout module acheté est ouvert, les prérequis sont
+        // signalés) ou 'strict' (prévu pour un parcours imposé, lot ultérieur).
         $sql[] = "CREATE TABLE {$p}certification (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             code VARCHAR(30) NOT NULL,
             nom VARCHAR(190) NOT NULL,
             actif TINYINT(1) NOT NULL DEFAULT 1,
             ponderation TEXT NULL,
+            type VARCHAR(20) NOT NULL DEFAULT 'examen',
+            resume TEXT NULL,
+            deblocage VARCHAR(20) NOT NULL DEFAULT 'conseille',
             date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY  (id),
-            UNIQUE KEY code (code)
+            UNIQUE KEY code (code),
+            KEY type (type)
         ) $charset;";
 
         // --- Scénarios : le contexte d'entreprise qui encadre les questions ---
@@ -368,6 +384,137 @@ class NPQ_Installer {
             position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
             PRIMARY KEY  (parcours_id, question_id),
             KEY question_id (question_id)
+        ) $charset;";
+
+        /* =====================================================================
+         * FORMATIONS (parcours de modules, organisés en arbre de compétences)
+         * =====================================================================
+         *
+         * Hiérarchie : formation (ligne de certification, type 'formation')
+         * > module (un nœud de l'arbre, une compétence) > chapitre > section
+         * (l'unité de lecture).
+         *
+         * Le module est INDÉPENDANT des formations : il s'y rattache par
+         * formation_module. Un même module (ex. le socle ISO 27001) peut ainsi
+         * figurer dans plusieurs produits (variantes Implementer et Auditor),
+         * et la progression de l'apprenant y est partagée : ce qu'il a lu dans
+         * l'une n'est pas à relire dans l'autre.
+         *
+         * Le contenu est écrit en Markdown dans des fichiers versionnés
+         * (dossier formations/) et converti en HTML à l'import. Les fichiers
+         * font foi : le back-office ne modifie pas les textes.
+         */
+
+        // --- Modules : les nœuds de l'arbre de compétences ---
+        // niveau : rang dans l'arbre (1 = fondations), sert à la disposition.
+        // seuil  : pourcentage de réussite exigé à l'évaluation de module
+        //          (lot 2 ; stocké dès maintenant pour ne pas rejouer l'import).
+        $sql[] = "CREATE TABLE {$p}module (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            ref_externe VARCHAR(50) NOT NULL,
+            titre VARCHAR(190) NOT NULL,
+            resume TEXT NULL,
+            niveau SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+            seuil SMALLINT UNSIGNED NOT NULL DEFAULT 80,
+            statut VARCHAR(20) NOT NULL DEFAULT 'publie',
+            date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY  (id),
+            UNIQUE KEY ref_externe (ref_externe)
+        ) $charset;";
+
+        // --- Liaison formation <-> modules, dans l'ordre de présentation ---
+        $sql[] = "CREATE TABLE {$p}formation_module (
+            certification_id BIGINT UNSIGNED NOT NULL,
+            module_id BIGINT UNSIGNED NOT NULL,
+            position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+            PRIMARY KEY  (certification_id, module_id),
+            KEY module_id (module_id)
+        ) $charset;";
+
+        // --- Prérequis entre modules (les arêtes de l'arbre) ---
+        // Un prérequis peut appartenir à une AUTRE formation (un module
+        // d'approfondissement qui conseille un module du tronc commun).
+        // L'import refuse les cycles.
+        $sql[] = "CREATE TABLE {$p}module_prerequis (
+            module_id BIGINT UNSIGNED NOT NULL,
+            prerequis_id BIGINT UNSIGNED NOT NULL,
+            PRIMARY KEY  (module_id, prerequis_id),
+            KEY prerequis_id (prerequis_id)
+        ) $charset;";
+
+        // --- Chapitres : simple regroupement de sections dans un module ---
+        // statut 'archive' : chapitre retiré des fichiers. On ne supprime pas,
+        // pour ne pas effacer la progression rattachée à ses sections.
+        $sql[] = "CREATE TABLE {$p}chapitre (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            module_id BIGINT UNSIGNED NOT NULL,
+            ref_externe VARCHAR(60) NOT NULL,
+            titre VARCHAR(190) NOT NULL,
+            position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+            statut VARCHAR(20) NOT NULL DEFAULT 'publie',
+            PRIMARY KEY  (id),
+            UNIQUE KEY ref_externe (ref_externe),
+            KEY module_id (module_id)
+        ) $charset;";
+
+        // --- Sections : l'unité de lecture ---
+        // contenu    : HTML produit à l'import depuis le Markdown, déjà filtré.
+        // validation : 'aucune' (vue = terminée), 'lu' (l'apprenant le
+        //              déclare), 'quiz' (questions formatives, lot 2).
+        // clauses    : références normatives citées (JSON, affichage).
+        $sql[] = "CREATE TABLE {$p}section (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            chapitre_id BIGINT UNSIGNED NOT NULL,
+            ref_externe VARCHAR(60) NOT NULL,
+            titre VARCHAR(190) NOT NULL,
+            contenu LONGTEXT NOT NULL,
+            validation VARCHAR(20) NOT NULL DEFAULT 'lu',
+            clauses TEXT NULL,
+            position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+            statut VARCHAR(20) NOT NULL DEFAULT 'publie',
+            date_maj DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY  (id),
+            UNIQUE KEY ref_externe (ref_externe),
+            KEY chapitre_id (chapitre_id)
+        ) $charset;";
+
+        // --- Fichiers de formation : images du contenu, documents à télécharger ---
+        //
+        // Ils ne passent PAS par la médiathèque WordPress, dont les URL sont
+        // publiques : un document payant partagé une fois serait accessible à
+        // tous. Ils sont rangés dans un dossier privé sous une clé aléatoire,
+        // et servis par NPQ_Fichiers après vérification du droit d'accès.
+        //
+        // source : chemin du fichier dans le dossier du module. Avec
+        // module_id, il identifie le fichier d'un import à l'autre : la clé
+        // (donc l'URL) reste stable quand on réimporte.
+        $sql[] = "CREATE TABLE {$p}fichier (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            cle CHAR(32) NOT NULL,
+            module_id BIGINT UNSIGNED NOT NULL,
+            source VARCHAR(190) NOT NULL,
+            nature VARCHAR(20) NOT NULL DEFAULT 'document',
+            nom VARCHAR(190) NOT NULL,
+            mime VARCHAR(100) NOT NULL,
+            taille BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            empreinte CHAR(32) NOT NULL,
+            date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY  (id),
+            UNIQUE KEY cle (cle),
+            UNIQUE KEY module_source (module_id, source)
+        ) $charset;";
+
+        // --- Progression : une ligne par section terminée ---
+        // On ne stocke que l'événement. Les pourcentages de progression se
+        // recalculent à l'affichage : rien à resynchroniser quand le contenu
+        // change.
+        $sql[] = "CREATE TABLE {$p}progression_section (
+            utilisateur_id BIGINT UNSIGNED NOT NULL,
+            section_id BIGINT UNSIGNED NOT NULL,
+            statut VARCHAR(20) NOT NULL DEFAULT 'lu',
+            date_maj DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY  (utilisateur_id, section_id),
+            KEY section_id (section_id)
         ) $charset;";
 
         /* =====================================================================

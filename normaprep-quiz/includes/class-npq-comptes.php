@@ -151,9 +151,12 @@ class NPQ_Comptes {
      *
      * Une seule table décide, une seule table s'écrit.
      *
+     * @param string|null $type null : n'importe quel accès (statut affiché
+     *                          dans la barre latérale) ; 'examen' ou
+     *                          'formation' : un accès de ce type.
      * @return bool
      */
-    public static function a_acces_actif() {
+    public static function a_acces_actif( $type = null ) {
         $fiche = self::fiche_courante();
         if ( ! $fiche ) {
             return false;
@@ -161,10 +164,14 @@ class NPQ_Comptes {
         global $wpdb;
         $p = $wpdb->prefix . NPQ_TABLE_PREFIX;
 
+        $filtre = ( $type === null ) ? '' : $wpdb->prepare( 'AND c.type = %s', $type );
+
         $actifs = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$p}utilisateur_certification
-             WHERE utilisateur_id = %d
-               AND ( fin_acces IS NULL OR fin_acces >= CURDATE() )",
+            "SELECT COUNT(*) FROM {$p}utilisateur_certification uc
+             INNER JOIN {$p}certification c ON c.id = uc.certification_id
+             WHERE uc.utilisateur_id = %d
+               AND ( uc.fin_acces IS NULL OR uc.fin_acces >= CURDATE() )
+               {$filtre}",
             $fiche['id']
         ) );
 
@@ -223,8 +230,12 @@ class NPQ_Comptes {
      * @return bool
      */
     public static function peut_passer_examen_complet() {
+        // Un accès de type 'examen' est exigé : le client qui n'a acheté
+        // qu'une formation ne doit pas franchir cette barrière, sans quoi le
+        // repli sur la certification active (certifications_utilisateur) lui
+        // ouvrirait gratuitement les examens.
         return is_user_logged_in()
             && current_user_can( self::CAP_PASSER_EXAMEN )
-            && self::a_acces_actif();
+            && self::a_acces_actif( 'examen' );
     }
 }

@@ -636,14 +636,17 @@ class NPQ_WooCommerce {
 
         $options = [ '' => '— Aucune (produit hors NormaPrep) —' ];
         foreach ( $certifications as $c ) {
-            $options[ (int) $c['id'] ] = $c['code'] . ' — ' . $c['nom'];
+            // Les formations partagent le registre des droits : elles se
+            // vendent de la même façon, on les signale simplement.
+            $suffixe = ( ( $c['type'] ?? 'examen' ) === 'formation' ) ? ' (formation)' : '';
+            $options[ (int) $c['id'] ] = $c['code'] . ' — ' . $c['nom'] . $suffixe;
         }
 
         echo '<div class="options_group">';
 
         woocommerce_wp_select( [
             'id'          => self::META_CERTIFICATION,
-            'label'       => 'Certification NormaPrep',
+            'label'       => 'Certification ou formation NormaPrep',
             'options'     => $options,
             'desc_tip'    => true,
             'description' => "L'achat de ce produit ouvrira l'accès à cette certification. "

@@ -112,6 +112,13 @@ class NPQ_Espace {
         $url_activite = ( $id = get_option( 'npq_page_activite_id' ) ) ? get_permalink( $id ) : '#';
         $url_flashcards = ( $id = get_option( 'npq_page_flashcards_id' ) ) ? get_permalink( $id ) : '#';
 
+        // L'entrée « Formations » n'apparaît qu'à qui en suit une : les
+        // clients venus pour les examens n'ont pas à la voir.
+        $url_formations = '';
+        if ( class_exists( 'NPQ_Formations' ) && NPQ_Formations::a_des_formations() ) {
+            $url_formations = NPQ_Formations::url();
+        }
+
         // Nombre d'EXAMENS passés (badge). Les révisions ne comptent pas :
         // ce sont des entraînements, pas des épreuves.
         $nb_examens = 0;
@@ -151,6 +158,13 @@ class NPQ_Espace {
               <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></span>
               <span class="lbl">Tableau de bord</span>
             </a>
+
+            <?php if ( $url_formations ) : ?>
+            <a class="side-link<?php echo $cls( 'formations' ); ?>" href="<?php echo esc_url( $url_formations ); ?>">
+              <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg></span>
+              <span class="lbl">Formations</span>
+            </a>
+            <?php endif; ?>
 
             <a class="side-link<?php echo $cls( 'examens' ); ?>" href="<?php echo esc_url( $url_examen ); ?>">
               <span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
@@ -294,6 +308,15 @@ class NPQ_Espace {
             }
         }
 
+        // Page « Formations » (même coquille).
+        $page_formations = get_option( 'npq_page_formations_id' );
+        if ( $page_formations && is_page( $page_formations ) ) {
+            $fichier = NPQ_PATH . 'public/page-formations-normaprep.php';
+            if ( file_exists( $fichier ) ) {
+                return $fichier;
+            }
+        }
+
         // Page « Mon compte » de WooCommerce (même coquille).
         //
         // Elle n'appartient pas au plugin : c'est WooCommerce qui l'a créée à
@@ -321,6 +344,7 @@ class NPQ_Espace {
         $page_revision = get_option( 'npq_page_revision_id' );
         $page_activite   = get_option( 'npq_page_activite_id' );
         $page_flashcards = get_option( 'npq_page_flashcards_id' );
+        $page_formations = get_option( 'npq_page_formations_id' );
 
         $sur_espace = ( $page_espace && is_page( $page_espace ) )
                    || ( $page_profil && is_page( $page_profil ) )
@@ -328,6 +352,7 @@ class NPQ_Espace {
                    || ( $page_revision && is_page( $page_revision ) )
                    || ( $page_activite && is_page( $page_activite ) )
                    || ( $page_flashcards && is_page( $page_flashcards ) )
+                   || ( $page_formations && is_page( $page_formations ) )
                    // « Mon compte » emprunte la coquille de l'espace : sans
                    // sa feuille de style, la barre latérale n'aurait aucune
                    // apparence.

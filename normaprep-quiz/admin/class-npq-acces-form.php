@@ -87,7 +87,7 @@ class NPQ_Acces_Form {
             return;
         }
 
-        $possedees      = NPQ_Bibliotheque::certifications_de( $utilisateur_id );
+        $possedees      = NPQ_Bibliotheque::certifications_de( $utilisateur_id, null );
         $possedees_ids  = array_map( static function ( $c ) { return (int) $c['id']; }, $possedees );
         $certifications = NPQ_Certification::toutes();
 
