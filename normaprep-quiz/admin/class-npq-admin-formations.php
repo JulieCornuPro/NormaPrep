@@ -104,6 +104,19 @@ class NPQ_Admin_Formations {
                 <?php endif; ?>
             <?php endif; ?>
 
+            <?php if ( ! empty( $analyse['a_faire'] ) ) : ?>
+                <h2 style="margin-top:32px">Reste à faire (<?php echo count( $analyse['a_faire'] ); ?>)</h2>
+                <p class="description" style="max-width:780px">
+                    Blocs <code>:::a-faire</code> trouvés dans les sections. Ils n'apparaissent qu'en aperçu
+                    administrateur ; les apprenants ne les voient pas.
+                </p>
+                <ul style="list-style:disc;margin-left:20px;max-width:900px">
+                    <?php foreach ( $analyse['a_faire'] as $t ) : ?>
+                        <li><?php echo esc_html( $t ); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+
             <h2 style="margin-top:32px">Formations en base</h2>
             <?php if ( empty( $en_base ) ) : ?>
                 <p>Aucune formation importée.</p>

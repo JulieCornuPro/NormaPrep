@@ -94,6 +94,7 @@ Convention de `ref` proposée : `MODULE-CHAPITRE-SECTION` (ex. `GOUV-02-01-01`),
 | `[le modèle](../documents/modele.docx)` | lien de téléchargement |
 | `:::retenir` … `:::` | encadré (types : `retenir`, `attention`, `exemple`, `definition`, `clause`) |
 | `:::clause 27001 §9.3` … `:::` | encadré avec un titre libre |
+| `:::a-faire Schéma` … `:::` | travail restant (schéma à dessiner, exemple à ajouter, point à vérifier) : visible seulement en aperçu administrateur, listé sur l'écran NormaPrep › Formations |
 
 Le HTML écrit directement dans le texte est affiché tel quel, jamais interprété.
 

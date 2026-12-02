@@ -182,7 +182,19 @@ class NPQ_Importer_Formations {
             ];
         }
 
-        return [ 'formations' => $formations, 'modules' => $modules, 'erreurs' => $erreurs ];
+        // Travail restant signalé par les blocs :::a-faire, module par module.
+        $a_faire = [];
+        foreach ( $modules as $m ) {
+            foreach ( $m['chapitres'] as $c ) {
+                foreach ( $c['sections'] as $s ) {
+                    foreach ( $s['a_faire'] as $t ) {
+                        $a_faire[] = "{$s['ref']} : {$t}";
+                    }
+                }
+            }
+        }
+
+        return [ 'formations' => $formations, 'modules' => $modules, 'erreurs' => $erreurs, 'a_faire' => $a_faire ];
     }
 
     /**
@@ -376,6 +388,7 @@ class NPQ_Importer_Formations {
             'validation' => $validation,
             'clauses'    => array_values( array_map( 'strval', (array) $clauses ) ),
             'html'       => $html,
+            'a_faire'    => $md->a_faire(),
         ];
     }
 
@@ -508,11 +521,18 @@ class NPQ_Importer_Formations {
                 $mid = self::ecrire_module( $m );
                 $ids_modules[ $ref ] = $mid;
                 $nb = array_sum( array_map( static function ( $c ) { return count( $c['sections'] ); }, $m['chapitres'] ) );
+                $nb_a_faire = 0;
+                foreach ( $m['chapitres'] as $c ) {
+                    foreach ( $c['sections'] as $s ) {
+                        $nb_a_faire += count( $s['a_faire'] );
+                    }
+                }
                 $lignes[] = [
                     'statut'  => 'ok',
                     'fichier' => "modules/{$m['dossier']}",
-                    'message' => sprintf( '%s — %d chapitre(s), %d section(s), %d fichier(s).',
-                        $m['titre'], count( $m['chapitres'] ), $nb, count( $m['fichiers'] ) ),
+                    'message' => sprintf( '%s — %d chapitre(s), %d section(s), %d fichier(s)%s.',
+                        $m['titre'], count( $m['chapitres'] ), $nb, count( $m['fichiers'] ),
+                        $nb_a_faire ? sprintf( ', %d élément(s) à faire', $nb_a_faire ) : '' ),
                 ];
             }
 

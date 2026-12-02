@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "formation": {
+    "code": "GOUV-TC",
+    "nom": "Gouvernance de la sécurité de l'information",
+    "resume": "Le tronc commun : organiser, cadrer, piloter et rendre compte de la sécurité de l'information, avec les exigences de NIS2 et des normes ISO.",
+    "deblocage": "conseille"
+  },
+  "modules": ["GOUV-05"]
+}

@@ -434,7 +434,13 @@ class NPQ_Formations {
                 // Contenu produit par l'import : Markdown converti, échappé,
                 // puis filtré par wp_kses. Seules les URL internes des
                 // fichiers restent à réécrire.
-                echo NPQ_Fichiers::reecrire( $section['contenu'] );
+                $contenu = NPQ_Fichiers::reecrire( $section['contenu'] );
+                // Les blocs « à faire » (schéma à dessiner, exemple à
+                // ajouter) ne sont montrés qu'aux relecteurs.
+                if ( ! NPQ_Formation::est_relecteur() ) {
+                    $contenu = preg_replace( '#<aside class="npq-encadre npq-encadre-a-faire">.*?</aside>\s*#s', '', $contenu );
+                }
+                echo $contenu;
                 ?>
             </div>
 

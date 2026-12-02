@@ -200,3 +200,8 @@
   .npq-app .npq-fo-nav{ flex-direction:column; }
   .npq-app .npq-fo-nav a{ max-width:none; }
 }
+
+/* Bloc « à faire » : visible seulement en aperçu administrateur. */
+.npq-app .npq-encadre-a-faire{ border:1px dashed var(--amber); border-left:3px solid var(--amber); background:rgba(232,184,75,0.08); }
+.npq-app .npq-encadre-a-faire .npq-encadre-titre{ color:var(--amber); }
+.npq-app .npq-encadre-a-faire .npq-encadre-titre::before{ content:"Aperçu relecteur · "; }

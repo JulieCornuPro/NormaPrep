@@ -51,6 +51,9 @@ class NPQ_Markdown {
         'exemple'   => 'Exemple',
         'clause'    => 'Référence normative',
         'definition'=> 'Définition',
+        // Travail restant (schéma à dessiner, exemple à ajouter). Affiché
+        // seulement aux administrateurs, et listé par l'écran d'import.
+        'a-faire'   => 'À faire',
     ];
 
     /** @var callable|null fn( string $url, string $nature ) : ?string */
@@ -58,6 +61,9 @@ class NPQ_Markdown {
 
     /** @var string[] Avertissements accumulés pendant la conversion. */
     private $erreurs = [];
+
+    /** @var string[] Blocs :::a-faire rencontrés (titre et première ligne). */
+    private $a_faire = [];
 
     /**
      * @param callable|null $resolveur Reçoit chaque URL locale (ni http, ni
@@ -71,6 +77,11 @@ class NPQ_Markdown {
     /** @return string[] */
     public function erreurs() {
         return $this->erreurs;
+    }
+
+    /** @return string[] */
+    public function a_faire() {
+        return $this->a_faire;
     }
 
     /**
@@ -125,7 +136,7 @@ class NPQ_Markdown {
             }
 
             // Encadré :::type [titre] … :::
-            if ( preg_match( '/^:::\s*([a-z]+)\s*(.*)$/u', $nette, $m ) ) {
+            if ( preg_match( '/^:::\s*([a-z][a-z-]*)\s*(.*)$/u', $nette, $m ) ) {
                 $type  = $m[1];
                 $titre = trim( $m[2] );
                 $corps = [];
@@ -141,6 +152,16 @@ class NPQ_Markdown {
                 }
                 if ( $titre === '' ) {
                     $titre = self::ENCADRES[ $type ];
+                }
+                if ( $type === 'a-faire' ) {
+                    $premiere = '';
+                    foreach ( $corps as $l ) {
+                        if ( trim( $l ) !== '' ) {
+                            $premiere = trim( $l );
+                            break;
+                        }
+                    }
+                    $this->a_faire[] = trim( $titre . ' : ' . $premiere, ' :' );
                 }
                 $html .= '<aside class="npq-encadre npq-encadre-' . $type . '">'
                        . '<p class="npq-encadre-titre">' . $this->inline( $titre ) . '</p>'
