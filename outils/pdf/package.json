@@ -1,0 +1,11 @@
+{
+  "name": "normaprep-pdf",
+  "private": true,
+  "description": "Génère les documents NormaPrep (PDF à la charte) depuis des sources Markdown.",
+  "scripts": { "construire": "node construire.js" },
+  "dependencies": {
+    "@fontsource/inconsolata": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/rajdhani": "5.3.0"
+  }
+}

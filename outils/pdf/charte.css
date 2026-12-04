@@ -1,0 +1,44 @@
+/* Charte des documents NormaPrep (impression A4). */
+@font-face{font-family:Rajdhani;font-weight:500;src:url(node_modules/@fontsource/rajdhani/files/rajdhani-latin-500-normal.woff2)}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(node_modules/@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inconsolata;font-weight:400;src:url(node_modules/@fontsource/inconsolata/files/inconsolata-latin-400-normal.woff2)}
+@font-face{font-family:Inconsolata;font-weight:700;src:url(node_modules/@fontsource/inconsolata/files/inconsolata-latin-700-normal.woff2)}
+:root{--marine:#0A0E1A;--teal:#00CFCF;--teal-txt:#007C80;--teal-fond:#E8FAFA;--orange:#FF6B35;--orange-txt:#B4461C;--orange-fond:#FFF1EA;--ambre:#E8B84B;--texte:#1B2333;--doux:#5B6880;--trait:#D9DEE7}
+@page{size:A4;margin:14mm 0 16mm 0}
+@page :first{margin-top:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Inter,sans-serif;font-size:10pt;line-height:1.55;color:var(--texte)}
+.couverture{background:var(--marine);color:#fff;padding:22mm 16mm 16mm;margin:0 0 9mm;position:relative}
+.couverture::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal) 0 70%,var(--orange) 70% 100%)}
+.marque{font-family:Rajdhani;font-weight:700;font-size:17pt;letter-spacing:.04em}
+.marque b{color:var(--teal);font-weight:700}
+.type{font-family:Inconsolata;font-weight:700;font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-top:16mm}
+h1.titre{font-family:Rajdhani;font-weight:700;font-size:30pt;line-height:1.05;margin:3mm 0 5mm;color:#fff;max-width:150mm}
+.puces{display:flex;gap:3mm;flex-wrap:wrap}
+.puces span{font-family:Inconsolata;font-size:8.5pt;letter-spacing:.06em;border:1px solid #2B3850;color:#C9D3E6;padding:1.2mm 2.6mm}
+.contenu{padding:0 16mm}
+.contenu h2{font-family:Rajdhani;font-weight:700;font-size:16pt;color:var(--marine);margin:8mm 0 2.5mm;padding-bottom:1.5mm;border-bottom:1px solid var(--trait);break-after:avoid}
+.contenu h3{font-family:Rajdhani;font-weight:700;font-size:13pt;margin:6mm 0 2mm;break-after:avoid}
+.contenu p{margin:0 0 2.6mm}
+.contenu ul,.contenu ol{margin:0 0 3mm;padding-left:5mm}
+.contenu li{margin:0 0 1.2mm}
+blockquote{margin:0 0 4mm;padding:2.6mm 4mm 1mm;background:var(--teal-fond);border-left:3px solid var(--teal);color:#23404A;font-size:9pt;break-inside:avoid}
+blockquote::before{content:"Consigne de rédaction";display:block;font-family:Inconsolata;font-weight:700;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-txt);margin-bottom:1mm}
+.npq-tableau{margin:0 0 4mm}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th{background:var(--marine);color:#fff;font-family:Inconsolata;font-weight:700;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:2mm 2.6mm}
+td{padding:2mm 2.6mm;border-bottom:1px solid var(--trait);vertical-align:top}
+tr{break-inside:avoid}
+tbody tr:nth-child(even) td{background:#F6F8FB}
+.champ{background:var(--orange-fond);color:var(--orange-txt);border-bottom:1px dashed var(--orange);padding:0 1.2mm;font-weight:600}
+.npq-encadre{margin:0 0 4mm;padding:3mm 4mm;border:1px solid var(--trait);border-left:3px solid var(--marine);break-inside:avoid}
+.npq-encadre-titre{font-family:Inconsolata;font-weight:700;font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1mm!important;color:var(--marine)}
+.npq-encadre p{margin:0}
+.npq-encadre-exemple{border-left-color:var(--ambre)}
+.npq-encadre-exemple .npq-encadre-titre{color:#8A6510}
+.npq-encadre-attention{border-left-color:var(--orange);background:var(--orange-fond)}
+.npq-encadre-attention .npq-encadre-titre{color:var(--orange-txt)}
+.npq-encadre-a-faire{display:none}
