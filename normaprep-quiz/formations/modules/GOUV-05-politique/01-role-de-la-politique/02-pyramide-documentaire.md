@@ -33,7 +33,7 @@ Suivez une exigence sur l'authentification à travers la pyramide :
 3. **Standard interne** : « L'authentification multifacteur est obligatoire pour tout accès depuis l'extérieur et pour tout compte d'administration. »
 4. **Socle minimal du poste de travail** : chiffrement du disque, verrouillage automatique après dix minutes d'inactivité, client d'authentification installé.
 5. **Procédure** : les étapes pour enrôler un nouvel arrivant dans l'authentification multifacteur.
-6. **Guide** : comment choisir une phrase de passe (un mot de passe long, formé de plusieurs mots) facile à retenir.
+6. **Guide** : comment choisir une phrase de passe (ou passphrase : un mot de passe long, formé de plusieurs mots) facile à retenir.
 
 Chaque niveau s'appuie sur le précédent. Un standard qui ne se rattache à aucun principe de la politique n'a pas de légitimité ; un principe que rien ne décline reste lettre morte.
 
