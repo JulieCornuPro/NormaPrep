@@ -13,13 +13,7 @@ En France, on parle souvent de **PSSI**, pour politique de sécurité des systè
 
 ## Le quoi et le pourquoi
 
-Une politique dit **ce que l'organisation veut obtenir et pourquoi**. Elle ne dit pas comment s'y prendre techniquement. Comparez ces deux phrases :
-
-> Les données de nos clients sont protégées contre tout accès non autorisé, y compris lorsqu'elles sont consultées hors de nos locaux.
-
-> Les postes nomades utilisent un VPN IPsec et un chiffrement de disque BitLocker.
-
-La première a sa place dans une politique. Elle restera juste dans cinq ans, quel que soit l'outil choisi d'ici là. La seconde est une décision technique : elle changera au prochain renouvellement du parc et relève d'un document de niveau inférieur, que le chapitre suivant présente.
+Une politique dit **ce que l'organisation veut obtenir et pourquoi**. Elle ne dit pas comment s'y prendre techniquement : le choix d'un outil ou d'un réglage change à chaque renouvellement du parc, et relève des documents de niveau inférieur présentés à la section suivante. La section « La structure type d'une politique » montre comment écrire des principes à la fois généraux et vérifiables.
 
 Cette distinction protège la politique. Un texte qui mélange intentions et réglages doit être réécrit et réapprouvé à chaque évolution technique ; la direction finit par ne plus le relire, et il perd sa valeur d'engagement.
 
