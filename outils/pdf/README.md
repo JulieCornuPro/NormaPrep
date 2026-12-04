@@ -1,6 +1,6 @@
-# Documents NormaPrep en PDF
+# Documents NormaPrep (PDF, Word, Excel)
 
-Génère les documents de la bibliothèque NormaPrep (modèles de politique, procédures, grilles, communications) aux couleurs de la marque, à partir de sources Markdown.
+Génère les documents de la bibliothèque NormaPrep (modèles de politique, procédures, grilles, communications) aux couleurs de la marque, à partir de sources Markdown. Chaque source donne un PDF à la charte et une version Word modifiable ; les registres sont produits en Excel par `registres.py`.
 
 ```
 npm install
@@ -8,7 +8,13 @@ node construire.js                                  # toutes les sources
 node construire.js sources/NP-POL-01_politique-securite.md
 ```
 
-Les PDF sont écrits dans `sortie/` (non versionné). Prérequis : PHP en ligne de commande et Playwright avec Chromium.
+```
+python3 registres.py sortie                         # registres Excel
+```
+
+Les fichiers sont écrits dans `sortie/` (non versionné), puis copiés dans le dossier `documents/` du module concerné. Prérequis : PHP en ligne de commande, Playwright avec Chromium, Pandoc (version Word), Python avec `openpyxl` (registres).
+
+Les styles Word viennent de `reference.docx`, reconstruit au besoin par `reference-docx.py` à partir du document de référence de Pandoc (`pandoc -o defaut.docx --print-default-data-file reference.docx`).
 
 ## Écrire une source
 

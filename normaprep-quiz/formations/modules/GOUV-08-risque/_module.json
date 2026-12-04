@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-08",
+  "titre": "La gouvernance du risque",
+  "resume": "Fixer le cadre de décision, faire apprécier les risques (avec EBIOS Risk Manager), arbitrer leur traitement et en suivre l'évolution.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": []
+}

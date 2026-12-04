@@ -6,5 +6,5 @@
     "resume": "Le tronc commun : organiser, cadrer, piloter et rendre compte de la sécurité de l'information, avec les exigences de NIS2 et des normes ISO.",
     "deblocage": "conseille"
   },
-  "modules": ["GOUV-05"]
+  "modules": ["GOUV-05", "GOUV-08"]
 }

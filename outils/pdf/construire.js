@@ -8,10 +8,11 @@
  * Chaque source commence par un en-tête (ref, type, titre, version,
  * module, references). Le corps suit la syntaxe des modules de formation ;
  * les champs à remplir s'écrivent [entre crochets], les consignes de
- * rédaction en citation (> …). Les PDF sont écrits dans sortie/.
+ * rédaction en citation (> …). Chaque source produit un PDF à la charte
+ * et une version Word modifiable (styles de reference.docx), dans sortie/.
  *
  * Prérequis : PHP en ligne de commande (pour le convertisseur Markdown du
- * plugin) et Playwright avec Chromium.
+ * plugin), Playwright avec Chromium, et Pandoc pour la version Word.
  */
 const fs = require('fs');
 const path = require('path');
@@ -50,6 +51,35 @@ function page({ meta, corps }) {
 <main class="contenu">${html}</main></body></html>`;
 }
 
+const ENCADRES = { retenir: 'À retenir', attention: 'Attention', exemple: 'Exemple', clause: 'Référence normative', definition: 'Définition' };
+
+/** Version Word : mêmes sources, encadrés traduits pour Pandoc, blocs « à faire » retirés. */
+function word({ meta, corps }, sortie) {
+  const lignes = corps.split('\n');
+  const res = [];
+  let dans = null;
+  for (const l of lignes) {
+    const ouv = l.trim().match(/^:::\s*([a-z][a-z-]*)\s*(.*)$/);
+    if (!dans && ouv) {
+      dans = ouv[1];
+      if (dans !== 'a-faire') res.push('::: {.encadre}', '**' + (ouv[2] || ENCADRES[dans] || dans) + '**', '');
+      continue;
+    }
+    if (dans && l.trim() === ':::') {
+      if (dans !== 'a-faire') res.push(':::');
+      dans = null;
+      continue;
+    }
+    if (dans !== 'a-faire') res.push(l);
+  }
+  const entete = `norma//prep · ${meta.ref} · version ${meta.version}` + (meta.module ? ` · module ${meta.module}` : '');
+  execFileSync('pandoc', ['-f', 'markdown-auto_identifiers', '-t', 'docx',
+    '--reference-doc', path.join(ICI, 'reference.docx'), '-o', sortie,
+    '--metadata', 'title=' + meta.titre, '--metadata', 'subtitle=' + meta.type, '--metadata', 'date=' + entete],
+    // Sans locale UTF-8, Pandoc lit les arguments en ASCII et abîme les accents du titre.
+    { input: res.join('\n'), stdio: ['pipe', 'inherit', 'inherit'], env: { ...process.env, LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8' } });
+}
+
 (async () => {
   const sources = process.argv.slice(2).length
     ? process.argv.slice(2)
@@ -73,6 +103,9 @@ function page({ meta, corps }) {
     await onglet.close();
     fs.unlinkSync(temporaire);
     console.log('PDF : ' + path.relative(ICI, sortie));
+    const sortieWord = sortie.replace(/\.pdf$/, '.docx');
+    word(doc, sortieWord);
+    console.log('Word : ' + path.relative(ICI, sortieWord));
   }
   await navigateur.close();
 })().catch(e => { console.error(e.message); process.exit(1); });
