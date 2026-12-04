@@ -37,6 +37,8 @@ Suivez une exigence sur l'authentification à travers la pyramide :
 
 Chaque niveau s'appuie sur le précédent. Un standard qui ne se rattache à aucun principe de la politique n'a pas de légitimité ; un principe que rien ne décline reste lettre morte.
 
+Par exemple, un standard qui impose de changer de mot de passe tous les mois, sans qu'aucun principe de la politique ne le justifie, sera contesté par les équipes et personne ne pourra le défendre. À l'inverse, une politique qui affirme que « les accès à distance exigent une authentification renforcée », sans standard qui précise laquelle ni procédure pour la mettre en place, laisse chaque service faire à sa façon : en pratique, rien ne change.
+
 ## Une précision de vocabulaire
 
 En anglais, le troisième niveau s'appelle *standard*. On le traduit souvent par « norme », ce qui crée une confusion avec les normes ISO. Ce parcours réserve le mot **norme** aux normes publiées (ISO 27001, ISO 27002…) et parle de **standard interne** pour les exigences que l'organisation se fixe.
