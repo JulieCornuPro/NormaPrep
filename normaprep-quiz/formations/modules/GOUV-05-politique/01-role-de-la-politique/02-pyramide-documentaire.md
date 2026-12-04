@@ -43,6 +43,8 @@ Par exemple, un standard qui impose de changer de mot de passe tous les mois, sa
 
 En anglais, le troisième niveau s'appelle *standard*. On le traduit souvent par « norme », ce qui crée une confusion avec les normes ISO. Ce parcours réserve le mot **norme** aux normes publiées (ISO 27001, ISO 27002…) et parle de **standard interne** pour les exigences que l'organisation se fixe.
 
+Un référentiel externe comme le guide d'hygiène informatique de l'ANSSI n'est donc pas, en lui-même, un standard interne : c'est un recueil de recommandations, une source. Il le devient quand l'organisation décide d'en rendre les mesures obligatoires chez elle, en tout ou en partie, souvent sous la forme d'un socle minimal.
+
 :::retenir
 Ne pas respecter un standard interne, une procédure ou un socle minimal revient à ne pas respecter la politique. Seuls les guides sont facultatifs.
 :::
