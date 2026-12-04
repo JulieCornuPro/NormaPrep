@@ -7,7 +7,7 @@ clauses: ["ISO 27001 §5.2"]
 
 Une direction ne peut pas trancher elle-même chaque question de sécurité. Faut-il autoriser l'accès à la messagerie depuis un téléphone personnel ? Un prestataire peut-il travailler sur un poste qui n'appartient pas à l'entreprise ? Combien de temps garder les journaux de connexion ? Sans cadre écrit, chaque réponse dépend de la personne qui la donne, et deux services voisins finissent par appliquer des règles contraires.
 
-La politique de sécurité règle ce problème une fois pour toutes. La direction y fixe ses intentions et ses exigences, puis les équipes décident au quotidien en s'y référant, sans remonter chaque question. C'est le premier document de la sécurité et celui dont dépendent tous les autres.
+La politique de sécurité règle ce problème une fois pour toutes. La direction y fixe ses intentions et ses exigences ; les équipes les appliquent ensuite dans leurs décisions du quotidien, sans remonter chaque question. C'est le premier document de la sécurité et celui dont dépendent tous les autres.
 
 En France, on parle souvent de **PSSI**, pour politique de sécurité des systèmes d'information. Les normes ISO emploient « politique de sécurité de l'information », une formule plus large : l'information à protéger se trouve aussi sur papier, dans les échanges oraux et dans la tête des salariés. Ce module utilise ce second terme, mais les deux désignent le même document dans la plupart des organisations.
 
