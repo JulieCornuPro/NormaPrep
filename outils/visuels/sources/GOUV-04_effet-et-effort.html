@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-04-strategie/images/effet-et-effort.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{const X=54,Y=16,L=486,Hh=400;let s=`<rect x="${X}" y="${Y}" width="${L/2}" height="${Hh/2}" fill="${C.tealFonce}"/><rect x="${X+L/2}" y="${Y}" width="${L/2}" height="${Hh/2}" fill="${C.ambreFonce}"/><rect x="${X}" y="${Y+Hh/2}" width="${L}" height="${Hh/2}" fill="${C.surface}"/><rect x="${X}" y="${Y}" width="${L}" height="${Hh}" fill="none" stroke="${C.gris}" stroke-width="2"/><path d="M${X+L/2} ${Y}v${Hh}M${X} ${Y+Hh/2}h${L}" stroke="${C.gris}" stroke-width="2" stroke-dasharray="6 6"/>`;
+ s+=txt(X+14,Y+12,'Lancer d’abord',{p:'titre',t:24,c:C.teal})+txt(X+L/2+14,Y+12,'Découper en étapes',{p:'titre',t:24,c:C.ambre})+txt(X+14,Y+Hh-36,'Compléter l’année',{p:'titre',t:24,c:C.clair})+txt(X+L/2+14,Y+Hh-36,'Attendre, ou renoncer',{p:'titre',t:24,c:C.clair});
+ [['A',90,100,C.teal],['B',150,140,C.teal],['C',212,86,C.teal],['E',268,140,C.teal],['F',470,110,C.ambre],['D',118,270,C.clair],['G',188,300,C.clair]].forEach(([l,x,y,c])=>s+=`<circle cx="${x}" cy="${y}" r="21" fill="${c}"/>`+txt(x,y-13,l,{p:'titre',t:26,a:'middle',c:C.encre}));
+ s+=`<g transform="rotate(-90 26 216)">${txt(26,207,'Effet →',{t:19,p:'fort',a:'middle'})}</g>`+txt(X+L/2,428,'Effort →',{t:19,p:'fort',a:'middle'});
+ [['A','Second facteur'],['B','Sauvegardes'],['C','Continuité'],['D','Fournisseurs'],['E','Réseau de l’entrepôt'],['F','Certification'],['G','Surveillance']].forEach(([l,t],i)=>{const x=i<4?40:290,y=474+(i%4)*40;s+=txt(x,y,l,{p:'titre',t:24,c:C.teal})+txt(x+28,y+3,t,{t:19});});return s;});
+</script></body></html>

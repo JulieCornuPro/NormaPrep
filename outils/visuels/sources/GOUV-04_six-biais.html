@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-04-strategie/images/six-biais.png"><script src="../schema.js"></script>
+<script>
+schema(560,680,()=>[['Excès de confiance','Qui d’extérieur l’a vérifié ?'],['Optimisme','Combien ont duré les trois derniers projets ?'],['Confirmation','Qu’est-ce qui prouverait le contraire ?'],['Événement récent','Que dit notre registre des risques ?'],['Imitation','À quel risque à nous cela répond-il ?'],['Pensée de groupe','Qui n’est pas d’accord, et pourquoi ?']].map(([t,q],i)=>{const x=20+(i%2)*266,y=16+Math.floor(i/2)*220,c=[C.teal,C.ambre,C.orange][Math.floor(i/2)];
+ return`<rect x="${x}" y="${y}" width="254" height="206" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/><rect x="${x}" y="${y}" width="254" height="8" fill="${c}"/>`+txt(x+18,y+26,t,{p:'titre',t:27,c:'#fff',l:225})+txt(x+18,y+72,'DEMANDEZ',{p:'mono',t:17,c})+txt(x+18,y+100,q,{t:20,p:'fort',l:220});}).join(''));
+</script></body></html>

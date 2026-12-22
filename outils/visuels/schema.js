@@ -8,7 +8,7 @@ const POLICES={titre:['Rajdhani',700],texte:['Inter',400],fort:['Inter',600],mon
 const _pol=(p,t)=>`${POLICES[p][1]} ${t}px ${POLICES[p][0]}`;
 /** Coupe un texte pour tenir dans la largeur donnée ; « | » force un retour à la ligne. */
 function lignes(txt,l,p='texte',t=17){_m.font=_pol(p,t);const out=[];
-  txt.split('|').forEach(par=>{let c='';par.trim().split(' ').forEach(m=>{const e=c?c+' '+m:m;if(_m.measureText(e).width>l&&c){out.push(c);c=m;}else c=e;});out.push(c);});return out;}
+  txt.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').split('|').forEach(par=>{let c='';par.trim().split(' ').forEach(m=>{const e=c?c+' '+m:m;if(_m.measureText(e).width>l&&c){out.push(c);c=m;}else c=e;});out.push(c);});return out;}
 /** Texte sur plusieurs lignes. y = haut du bloc. */
 function txt(x,y,s,o={}){const{l=400,p='texte',t=17,c=C.texte,a='start',i=1.3,op=1}=o;const L=lignes(s,l,p,t);
   return L.map((v,k)=>`<text x="${x}" y="${y+t*.82+k*t*i}" font-family="${POLICES[p][0]}" font-weight="${POLICES[p][1]}" font-size="${t}" fill="${c}" text-anchor="${a}" opacity="${op}" ${p==='mono'?'letter-spacing="1.2"':''}>${v}</text>`).join('');}

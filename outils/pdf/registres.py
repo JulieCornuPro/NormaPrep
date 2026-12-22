@@ -240,11 +240,11 @@ def matrice_raci():
     from openpyxl.utils import get_column_letter as col
     d, f = col(3), col(2 + N); ct = 3 + N; plage = f'{d}{L+1}:{f}{F}'
     bandeau(ws, 'Matrice RACI de la sécurité', ref, 0)
-    roles = ['Direction générale', 'RSSI', 'Responsable informatique', 'Directeur des opérations', 'Ressources humaines', 'Juridique', 'Prestataire'] + ['[Fonction]'] * (N - 7)
+    roles = ['Direction générale', 'RSSI', 'DSI', 'Directeur des opérations', 'Ressources humaines', 'Juridique', 'Prestataire'] + ['[Fonction]'] * (N - 7)
     entetes(ws, L, [('N°', 6), ('Activité', 46)] + [(r, 15) for r in roles] + [('Contrôle', 16), ('Preuve attendue, commentaires', 40)])
     lignes = [('Approuver la politique de sécurité', 'A R C C C C I', 'Compte rendu daté'),
         ("Accepter un risque sur l'activité d'expédition", 'I C C A/R . . .', "Formulaire d'acceptation"),
-        ('Tester la restauration des sauvegardes', 'I I A C . . R', 'Rapport de test mensuel'),
+        ('Tester la restauration des sauvegardes', 'I C R A . . R', 'Rapport de test mensuel'),
         ('Corriger les failles critiques', 'I C A/R I . . R', 'Indicateur de délai'),
         ("Revoir les accès au système d'expédition", '. C R A . . .', 'Liste des accès validée'),
         ("Retirer les accès au départ d'un salarié", '. C R I A . .', 'Comparaison des départs et des comptes'),
@@ -320,5 +320,52 @@ def besoins_de_securite():
         "Les deux lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-04_besoins-de-securite.xlsx')
 
+def feuille_de_route():
+    ref = 'NP-REG-05'; wb = Workbook(); ws = wb.active; ws.title = 'Chantiers'; L, F = 5, 65
+    bandeau(ws, 'Feuille de route de sécurité', ref, 0)
+    entetes(ws, L, [('N°', 7), ('Chantier', 36), ('Axe de la stratégie', 28), ('Objectif, obligation ou risque visé', 36), ('Effet attendu', 11), ('Effort total (jours)', 11),
+        ('Dépend de', 14), ('Date imposée', 13), ('Année 1 (jours)', 10), ('Année 2 (jours)', 10), ('Année 3 (jours)', 10), ('Jours à placer', 10),
+        ("Coût d'achat (€)", 13), ('Coût annuel (€)', 13), ('Coût sur 3 ans (€)', 14), ('Priorité suggérée', 20), ('Responsable (fonction)', 22), ('État', 12)])
+    a1, a2, a3 = 'Garantir la reprise des expéditions', 'Apporter la preuve de notre sécurité', 'Intégrer la sécurité aux projets'
+    for i, v in enumerate([
+        ['A', 'Second facteur sur tous les accès à distance', a1, 'Livrer en 24 heures', 'Fort', 10, '', '', 10, None, None],
+        ['B', 'Sauvegardes isolées et testées', a1, 'Livrer en 24 heures', 'Fort', 25, '', '', 25, None, None],
+        ['C', 'Plan de continuité des expéditions', a1, 'Livrer en 24 heures', 'Fort', 30, 'B', '', 30, None, None],
+        ['D', 'Clauses de sécurité chez les fournisseurs essentiels', a2, 'Gagner deux grands clients', 'Moyen', 15, '', '', 15, None, None],
+        ['E', 'Réseau du futur entrepôt', a3, 'Ouvrir un second entrepôt', 'Fort', 35, '', 'Début année 3', None, 35, None],
+        ['F', 'Certification ISO 27001', a2, 'Gagner deux grands clients', 'Fort', 105, 'A, B, C', '', None, 25, 80],
+        ['G', 'Surveillance des alertes par un prestataire', a1, 'Livrer en 24 heures', 'Moyen', 20, '', '', None, 20, None]], start=L + 1): exemple(ws, i, v)
+    for r in range(L + 1, F + 1):
+        ws[f'L{r}'] = f'=IF(F{r}="","",F{r}-SUM(I{r}:K{r}))'
+        ws[f'O{r}'] = f'=IF(AND(M{r}="",N{r}=""),"",M{r}+3*N{r})'
+        ws[f'P{r}'] = (f'=IF(OR(E{r}="",F{r}=""),"",IF(H{r}<>"","Date imposée",IF(E{r}="Fort",IF(F{r}<=Capacité!$B$6,"Lancer d\'abord","Découper en étapes"),'
+                       f'IF(F{r}<=Capacité!$B$6,"Compléter l\'année","Attendre ou renoncer"))))')
+        for c in 'MNO': ws[f'{c}{r}'].number_format = '#,##0'
+    cadre(ws, L + 1, F); liste(ws, ['Fort', 'Moyen', 'Faible'], f'E{L+1}:E{F}'); liste(ws, ['À lancer', 'En cours', 'Terminé', 'En retard', 'Abandonné'], f'R{L+1}:R{F}')
+    for v, coul in (("Lancer d'abord", 'CFF3F3'), ('Date imposée', 'FFD6C8'), ('Découper en étapes', 'FBEBC2'), ('Attendre ou renoncer', 'E7EAF0')):
+        ws.conditional_formatting.add(f'P{L+1}:P{F}', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=coul)))
+    ws.conditional_formatting.add(f'L{L+1}:L{F}', CellIsRule(operator='lessThan', formula=['0'], fill=PatternFill('solid', fgColor='FFD6C8')))
+    ws.auto_filter.ref = f'A{L}:R{F}'
+    ca = wb.create_sheet('Capacité'); bandeau(ca, "Capacité de l'équipe", ref, 0)
+    ca['A5'] = 'Part gardée pour les imprévus'; ca['B5'] = 0.2; ca['B5'].number_format = '0%'
+    ca['A6'] = "Seuil d'un effort élevé (jours)"; ca['B6'] = 50
+    entetes(ca, 8, [('Année', 34), ('Jours disponibles', 14), ('Jours à planifier au plus', 16), ('Jours planifiés', 14), ('Marge', 10), ('Constat', 26)]); ca.freeze_panes = None
+    for k, col in enumerate('IJK'):
+        r = 9 + k
+        for j, v in enumerate([f'Année {k+1}', 100, f'=B{r}*(1-$B$5)', f'=SUM(Chantiers!{col}{L+1}:{col}{F})', f'=C{r}-D{r}', f'=IF(D{r}>B{r},"Impossible",IF(D{r}>C{r},"Réserve entamée","Réaliste"))'], start=1):
+            ca.cell(r, j, v).border = BORD
+    for v, coul in (('Impossible', 'FFD6C8'), ('Réserve entamée', 'FBEBC2'), ('Réaliste', 'D7F5E3')):
+        ca.conditional_formatting.add('F9:F11', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=coul)))
+    re_ = wb.create_sheet('Renoncements'); bandeau(re_, 'Ce que nous ne ferons pas', ref, 0)
+    entetes(re_, 5, [('Chantier écarté ou reporté', 40), ('Raison', 44), ('Risque qui subsiste', 44), ('Accepté par (fonction)', 24), ('Date', 13), ('À réexaminer le', 14)])
+    exemple(re_, 6, ['Salle informatique de secours', 'Coût trop élevé pour le besoin', "Redémarrage plus long en cas de sinistre du bâtiment", 'Direction générale', '', '']); cadre(re_, 6, 30)
+    mode_emploi(wb, ref, ["Reliez chaque chantier à un objectif de l'entreprise, à une obligation ou à un risque du registre. Sinon, écartez-le.",
+        "Comptez les jours de toutes les personnes concernées, métiers compris, et répartissez-les par année. La colonne « Jours à placer » doit finir à zéro.",
+        "La priorité suggérée croise l'effet et l'effort. Elle prépare la discussion : les dépendances et les dates imposées peuvent la modifier.",
+        "L'onglet Capacité compare les jours planifiés à ce que l'équipe peut fournir. Réglez-y la réserve et le seuil d'un effort élevé.",
+        "Notez dans l'onglet Renoncements ce que vous ne ferez pas, avec le risque accepté et la personne qui l'accepte.",
+        "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-05_feuille-de-route.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route()

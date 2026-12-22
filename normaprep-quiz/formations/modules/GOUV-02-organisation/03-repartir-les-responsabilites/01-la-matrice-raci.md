@@ -24,20 +24,20 @@ Le R et le A se confondent facilement en français, où « responsable » peut d
 
 Prenons le test de restauration des sauvegardes.
 
-![Matrice animée : le test de restauration est attribué ligne par ligne. Les techniciens et le prestataire réalisent, le responsable informatique rend des comptes, le directeur des opérations est consulté, le RSSI et la direction sont informés](../images/matrice-raci.gif "Attribuer le test de restauration")
+![Matrice animée : le test de restauration est attribué ligne par ligne. Les techniciens et le prestataire réalisent, le responsable métier rend des comptes, le RSSI est consulté, la direction générale est informée](../images/matrice-raci.gif "Attribuer le test de restauration")
 
-Les techniciens et le prestataire réalisent le test. Le responsable informatique en répond. Le directeur des opérations est consulté, car c'est lui qui sait quelles données doivent revenir en premier. Le RSSI et le directeur général reçoivent le résultat.
+Les techniciens et le prestataire réalisent le test. Le responsable métier en répond : ici, c'est le directeur des opérations, dont l'activité s'arrête si les données ne reviennent pas. Il fixe celles à restaurer en premier et s'assure que le test a bien lieu. Le RSSI est consulté sur les scénarios à tester. Le directeur général reçoit le résultat.
 
 ## Une matrice pour quelques activités
 
-| Activité | Direction générale | RSSI | Responsable informatique | Directeur des opérations | Prestataire |
+| Activité | Direction générale | RSSI | DSI | Directeur des opérations | Prestataire |
 |---|---|---|---|---|---|
 | Approuver la politique de sécurité | A | R | C | C | I |
-| Tester la restauration des sauvegardes | I | I | A | C | R |
+| Tester la restauration des sauvegardes | I | C | R | A | R |
 | Revoir les accès au système d'expédition | I | C | R | A | |
 | Notifier un incident aux autorités | A | R | C | C | C |
 
-Quand la même fonction réalise et rend des comptes, notez A/R. Sur la troisième ligne, le A revient au métier : le directeur des opérations sait qui a encore besoin d'un accès, l'informatique se charge des modifications.
+Quand la même fonction réalise et rend des comptes, notez A/R. Le directeur des opérations porte le A sur la deuxième et la troisième ligne. Il sait ce qui doit redémarrer d'abord et qui a encore besoin d'un accès ; la DSI réalise le travail technique.
 
 Écrivez des fonctions dans les colonnes, comme ici, et non des noms : la matrice reste juste quand quelqu'un part.
 

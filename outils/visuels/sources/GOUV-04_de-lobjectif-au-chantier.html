@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-04-strategie/images/de-lobjectif-au-chantier.gif"><script src="../schema.js"></script>
+<script>
+animation(560,640,[2400,2400,2400,2600,4000],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['OBJECTIF','Livrer en 24 heures',C.teal,C.tealFonce],['ACTIVITÉ','Préparer les expéditions',C.clair,C.surface],['CE QUI LA MENACE','Un rançongiciel l’arrête quatre jours',C.orange,C.orangeFonce],['CHANTIER DE SÉCURITÉ','Sauvegardes isolées et testées',C.teal,C.tealFonce]].forEach(([m,t,c,f],i)=>{const y=16+i*158,v=vu(i);
+  s+=`<rect x="20" y="${y}" width="432" height="122" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(40,y+20,m,{p:'mono',t:18,c:mix(C.gris,c,v)})+txt(40,y+54,t,{p:'titre',t:26,c:'#fff',l:400,op:v});
+  if(i<3)s+=fleche([[236,y+124],[236,y+155]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});});
+ const r=vu(4);if(r>.02){s+=`<g opacity="${r}">`+fleche([[454,551],[500,551],[500,77],[455,77]],{c:C.ambre,e:4})+`<g transform="rotate(-90 528 314)">${txt(528,305,'Justifie la dépense',{t:20,p:'fort',a:'middle',c:C.ambre})}</g></g>`;}return s;});
+</script></body></html>

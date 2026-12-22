@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-04",
+  "titre": "Une stratégie alignée sur le métier",
+  "resume": "Partir des objectifs de l'entreprise, en tirer une feuille de route réaliste et décider sans se laisser piéger.",
+  "niveau": 2,
+  "seuil": 80,
+  "prerequis": ["GOUV-01", "GOUV-03"]
+}

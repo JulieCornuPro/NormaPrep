@@ -5,7 +5,7 @@ validation: lu
 clauses: ["ISO 27001 §5.3", "ISO 27001 A.5.4", "NIS2 art. 20", "NIS2 art. 23"]
 ---
 
-La PME de logistique a sa matrice, approuvée en mars. En septembre, le responsable informatique quitte l'entreprise. Son remplaçant arrive six semaines plus tard et découvre la matrice en janvier, pendant un audit. Entre-temps, aucun test de restauration n'a été fait.
+La PME de logistique a sa matrice, approuvée en mars. En septembre, le directeur des opérations quitte l'entreprise. Son remplaçant arrive six semaines plus tard et découvre la matrice en janvier, pendant un audit. Entre-temps, aucun test de restauration n'a été fait.
 
 ## Écrire et faire accepter
 
