@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-16",
+  "titre": "Les incidents, côté direction",
+  "resume": "Savoir quand prévenir, qui décide, quoi signaler et que dire, avant que l'incident n'arrive.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": ["GOUV-02", "GOUV-07", "GOUV-08"]
+}

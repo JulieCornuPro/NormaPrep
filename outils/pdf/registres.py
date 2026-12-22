@@ -833,5 +833,54 @@ def analyse_des_ecarts():
         "Dans la Synthèse, remplacez les 28 jours par le temps dont vous disposez.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-15_analyse-des-ecarts.xlsx')
 
+def registre_des_incidents():
+    from datetime import datetime as D
+    ref = 'NP-REG-16'; wb = Workbook(); L, F, G = 5, 105, 25; H = 'dd/mm/yyyy hh:mm'
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    rg = wb.active; rg.title = 'Incidents'; bandeau(rg, 'Registre des incidents', ref, 0)
+    entetes(rg, L, [('N°', 8), ('Ce qui s\'est passé', 42), ('Niveau', 11), ('Début estimé', 17), ('Détecté le', 17), ('Contenu le', 17), ('Service rétabli le', 17), ('Détecté par', 18), ('Heures pour détecter', 11), ('Heures pour contenir', 11), ('Heures pour rétablir', 11), ('Coût constaté', 12), ('Cause', 36), ('Ce que nous changeons', 40), ('Responsable (fonction)', 22), ('Constat', 26)])
+    ec = wb.create_sheet('Échéances'); bandeau(ec, 'Signalements et échéances', ref, 0)
+    entetes(ec, L, [('N°', 8), ('Vers qui', 34), ('Quoi', 30), ('Point de départ', 17), ('Délai (heures)', 11), ('À faire avant le', 17), ('Fait le', 17), ('Par (fonction)', 22), ('État', 20), ('Référence ou accusé de réception', 34)])
+    mc = wb.create_sheet('Main courante'); bandeau(mc, 'Main courante', ref, 0)
+    entetes(mc, L, [('N°', 8), ('Date et heure', 17), ('Fait constaté, ou décision prise', 62), ('Nature', 14), ('Ce que l\'on savait à ce moment', 48), ('Décidé ou rapporté par (fonction)', 30), ('Noté par', 20)])
+    sy = wb.create_sheet('Synthèse'); bandeau(sy, 'Synthèse de la période', ref, 0); entetes(sy, L, [('Résultat', 46), ('Valeur', 14), ('À savoir', 60)])
+    ex = [['I-01', 'Messages envoyés au mauvais client', 'Mineur', D(2027, 1, 19, 9, 0), D(2027, 1, 19, 11, 0), D(2027, 1, 19, 11, 30), D(2027, 1, 19, 11, 30), 'Salarié', None, None, None, 0, 'Deux clients au nom presque identique', 'Afficher la ville à côté du nom', 'Directrice commerciale'],
+          ['I-02', 'Rançongiciel sur deux serveurs, dont la planification', 'Majeur', D(2027, 2, 10, 17, 0), D(2027, 2, 11, 5, 40), D(2027, 2, 11, 5, 52), D(2027, 2, 12, 4, 0), 'Prestataire', None, None, None, 29000, 'Pièce jointe ouverte ; signalement non lu après 17 heures', 'Signalements hors horaires vers la surveillance', 'RSSI']]
+    for i, v in enumerate(ex, start=L + 1): exemple(rg, i, v)
+    dep = D(2027, 2, 11, 6, 25)
+    for i, v in enumerate([['I-02', 'Client agroalimentaire', 'Alerte prévue au contrat', dep, 4, None, D(2027, 2, 11, 10, 50), 'Directrice commerciale'], ['I-02', 'Autorité compétente (NIS2)', 'Alerte précoce', dep, 24, None, D(2027, 2, 11, 17, 20), 'RSSI'], ['I-02', 'Autorité compétente (NIS2)', 'Notification', dep, 72, None, D(2027, 2, 13, 11, 0), 'RSSI'], ['I-02', 'Gendarmerie', 'Plainte', dep, 72, None, D(2027, 2, 12, 14, 30), 'Directeur général'], ['I-02', 'Autorité compétente (NIS2)', 'Rapport final, un mois après la notification', D(2027, 2, 13, 11, 0), 672, None, None, 'RSSI']], start=L + 1): exemple(ec, i, v)
+    for i, v in enumerate([['I-02', D(2027, 2, 11, 5, 40), 'Fichiers renommés sur deux serveurs', 'Fait', 'Étendue inconnue', 'Prestataire de surveillance', 'Astreinte'], ['I-02', D(2027, 2, 11, 5, 52), 'Isolement des deux serveurs, sans extinction', 'Décision', 'Attaque en cours', 'Technicien d\'astreinte', 'Astreinte'], ['I-02', D(2027, 2, 11, 6, 40), 'Coupure préventive de trois applications', 'Décision', 'Aucun signe sur ces applications, étendue inconnue', 'Directeur des opérations', 'Secrétaire']], start=L + 1): exemple(mc, i, v)
+    for r in range(L + 1, F + 1):
+        for k, a, b in (('I', 'D', 'E'), ('J', 'E', 'F'), ('K', 'E', 'G')):
+            rg[f'{k}{r}'] = f'=IF(OR({a}{r}="",{b}{r}=""),"",ROUND(({b}{r}-{a}{r})*24,1))'; rg[f'{k}{r}'].number_format = '0.0'
+        rg[f'P{r}'] = f'=IF(B{r}="","",IF(C{r}="","Niveau à donner",IF(OR(AND(D{r}<>"",E{r}<>"",D{r}>E{r}),AND(E{r}<>"",F{r}<>"",E{r}>F{r}),AND(F{r}<>"",G{r}<>"",F{r}>G{r})),"Ordre des dates à vérifier",IF(F{r}="","En cours",IF(G{r}="","Contenu, à rétablir",IF(M{r}="","Cause à trouver",IF(N{r}="","Action à décider",IF(O{r}="","Responsable manquant","Complet"))))))))'
+        for k in 'DEFG': rg[f'{k}{r}'].number_format = H
+        rg[f'L{r}'].number_format = '# ##0 "€"'; mc[f'B{r}'].number_format = H
+        ec[f'F{r}'] = f'=IF(OR(D{r}="",E{r}=""),"",D{r}+E{r}/24)'
+        ec[f'I{r}'] = f'=IF(F{r}="","",IF(G{r}="",IF(NOW()>F{r},"Dépassée","À faire"),IF(ROUND((G{r}-F{r})*1440,0)<=0,"Faite à temps","Faite en retard")))'
+        for k in 'DFG': ec[f'{k}{r}'].number_format = H
+    def nb(n): return f'=COUNTIF(Incidents!$C${L+1}:$C${F},"{n}")'
+    def med(k): return f'=IF(COUNT(Incidents!${k}${L+1}:${k}${F})=0,"",MEDIAN(Incidents!${k}${L+1}:${k}${F}))'
+    def mx(k): return f'=IF(COUNT(Incidents!${k}${L+1}:${k}${F})=0,"",MAX(Incidents!${k}${L+1}:${k}${F}))'
+    li = [('Incidents mineurs', nb('Mineur'), "Une hausse peut signifier que l'on signale mieux."), ('Incidents sérieux', nb('Sérieux'), ''), ('Incidents majeurs', nb('Majeur'), 'Chacun donne lieu à un retour d\'expérience.'),
+          ('Heures pour détecter, médiane', med('I'), 'Du début estimé à la détection.'), ('Heures pour détecter, maximum', mx('I'), 'Le cas à étudier en premier.'), ('Heures pour contenir, médiane', med('J'), 'De la détection à l\'arrêt de la propagation.'), ('Heures pour rétablir, maximum', mx('K'), 'À comparer avec la durée d\'arrêt acceptée.'),
+          ('Coût constaté sur la période', f'=SUM(Incidents!$L${L+1}:$L${F})', 'À reprendre dans le registre des risques.'), ('Signalements en retard ou dépassés', f'=COUNTIF(Échéances!$I${L+1}:$I${F},"Faite en retard")+COUNTIF(Échéances!$I${L+1}:$I${F},"Dépassée")', 'Vérifiez qui en est chargé, et son remplaçant.')]
+    for i, v in enumerate(li, start=L + 1):
+        for k, x in zip('ABC', v): sy[f'{k}{i}'] = x
+    sy[f'B{L+8}'].number_format = '# ##0 "€"'; sy.freeze_panes = None
+    cadre(rg, L + 1, F); cadre(ec, L + 1, F); cadre(mc, L + 1, F); cadre(sy, L + 1, L + len(li))
+    liste(rg, ['Mineur', 'Sérieux', 'Majeur'], f'C{L+1}:C{F}'); liste(rg, ['Salarié', 'Informatique', 'Prestataire', 'Client', 'Autorité', 'Attaquant'], f'H{L+1}:H{F}'); liste(mc, ['Fait', 'Décision', 'Message'], f'D{L+1}:D{F}')
+    t(rg, f'C{L+1}:C{F}', (('Majeur', 'FFD6C8'), ('Sérieux', 'FBEBC2'), ('Mineur', 'CFF3F3'))); t(rg, f'P{L+1}:P{F}', (('Complet', 'D7F5E3'), ('En cours', 'FFD6C8'), ('Ordre des dates à vérifier', 'FFD6C8'), ('Contenu, à rétablir', 'FBEBC2')))
+    t(ec, f'I{L+1}:I{F}', (('Dépassée', 'FFD6C8'), ('Faite en retard', 'FBEBC2'), ('À faire', 'CFF3F3'), ('Faite à temps', 'D7F5E3')))
+    mode_emploi(wb, ref, ["Imprimez quelques pages vides de la main courante : le jour venu, ce fichier peut être inaccessible.",
+        "Dates et heures s'écrivent ainsi : 11/02/2027 05:40.",
+        "Dans l'onglet Échéances, notez l'heure à laquelle vous avez compris l'importance de l'incident. Les délais courent week-end compris.",
+        "Les délais des exemples sont à vérifier avec vos contrats et les textes en vigueur. Pour le rapport final, 672 heures représentent quatre semaines : une marge sous le mois prévu par NIS2.",
+        "La main courante ne se corrige pas après coup. Ajoutez une ligne si un fait se révèle faux.",
+        "Le début estimé vient de l'enquête. Laissez la case vide tant que vous l'ignorez.",
+        "Limitez l'accès à ce fichier : il décrit vos faiblesses. Écrivez des fonctions, sans nommer les personnes.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-16_registre-des-incidents.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur(); analyse_des_ecarts()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur(); analyse_des_ecarts(); registre_des_incidents()

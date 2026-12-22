@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-16-incidents/images/deux-equipes.png"><script src="../schema.js"></script>
+<script>
+schema(560,620,()=>{let s='';[['Équipe technique',['Isoler ce qui est touché','Chercher par où c’est entré','Restaurer et contrôler'],14,C.teal,C.tealFonce],['Direction',['Protéger les personnes','Fixer ce qui passe en premier','Décider, signaler, informer'],390,C.ambre,C.ambreFonce]].forEach(([t,L,y,c,f])=>{s+=`<rect x="20" y="${y}" width="520" height="216" fill="${f}" stroke="${c}" stroke-width="3"/>`+txt(42,y+16,t,{p:'titre',t:30,c:'#fff'});L.forEach((q,i)=>{s+=`<circle cx="51" cy="${y+86+i*44}" r="6" fill="${c}"/>`+txt(72,y+72+i*44,q,{t:21.5,p:'fort',c:C.clair});});});
+ return s+fleche([[280,262],[280,234]],{c:C.clair,e:4})+fleche([[280,358],[280,386]],{c:C.clair,e:4})+`<rect x="70" y="264" width="420" height="92" fill="${C.surface}" stroke="${C.clair}" stroke-width="2"/>`+txt(280,274,'Le pilote',{p:'titre',t:27,a:'middle',c:'#fff'})+txt(280,314,'Un point toutes les deux heures',{t:20.5,p:'fort',a:'middle',c:C.clair});});
+</script></body></html>

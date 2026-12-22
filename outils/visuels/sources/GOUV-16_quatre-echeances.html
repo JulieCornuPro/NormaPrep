@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-16-incidents/images/quatre-echeances.png"><script src="../schema.js"></script>
+<script>
+schema(560,650,()=>{let s=`<rect x="20" y="14" width="520" height="76" fill="${C.orangeFonce}" stroke="${C.orange}" stroke-width="3"/>`+txt(280,32,'Jeudi 6 h 25 : incident majeur',{p:'titre',t:28,a:'middle',c:'#fff'})+`<path d="M44 90V600" stroke="${C.trait}" stroke-width="4"/>`;
+ [['+ 4 h','Jeudi 10 h 25','Client agroalimentaire','Selon son contrat',C.orange],['+ 24 h','Vendredi 6 h 25','Alerte à l’autorité','Ce que l’on sait, en dix lignes',C.ambre],['+ 72 h','Dimanche 6 h 25','Notification, et plainte','La plainte conditionne l’assurance',C.ambre],['+ 1 mois','Après la notification','Rapport final','Cause, mesures, conséquences',C.teal]].forEach(([d,h,t,q,c],i)=>{const y=108+i*134;
+  s+=`<circle cx="44" cy="${y+58}" r="12" fill="${c}"/><rect x="76" y="${y}" width="464" height="118" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(94,y+12,d,{p:'titre',t:26,c:'#fff'})+txt(524,y+15,h,{t:20,p:'fort',a:'end',c:C.clair})+txt(94,y+50,t,{t:22,p:'fort',c:'#fff'})+txt(94,y+80,q,{t:19.5,c:C.clair});});return s;});
+</script></body></html>

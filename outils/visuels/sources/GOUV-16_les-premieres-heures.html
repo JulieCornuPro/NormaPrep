@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-16-incidents/images/les-premieres-heures.gif"><script src="../schema.js"></script>
+<script>
+animation(560,640,[2400,2400,2400,2400,3600],(k,u)=>{let s=`<path d="M136 40V600" stroke="${C.trait}" stroke-width="4"/>`;const E=[['5 h 40','L’alerte','Le prestataire appelle l’astreinte',C.orange],['5 h 52','Deux serveurs isolés','Le technicien décide seul',C.teal],['6 h 25','Incident majeur','Le directeur général est appelé',C.ambre],['7 h 00','Premier point','Quatre questions, puis des décisions',C.ambre],['7 h 30','26 camions partent','Avec les feuilles imprimées la veille',C.teal]];
+ const h=k+Math.min(1,u*2);s+=`<path d="M136 62V${62+Math.min(4,Math.max(0,h-1))*124}" stroke="${C.clair}" stroke-width="4"/>`;
+ E.forEach(([t,a,q,c],i)=>{const y=62+i*124,v=k>i?1:k===i?Math.min(1,u*2):0;s+=`<circle cx="136" cy="${y}" r="${k===i?15:11}" fill="${mix(C.trait,c,v)}" stroke="${C.fond}" stroke-width="3"/>`+txt(112,y-17,t,{p:'titre',t:26,a:'end',c:mix(C.gris,'#FFFFFF',v)})+txt(170,y-32,a,{p:'titre',t:27,c:mix(C.gris,'#FFFFFF',v)})+txt(170,y+4,q,{t:19.5,p:'fort',l:380,op:v,c:C.clair});});return s;});
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-16-incidents/images/trois-niveaux.png"><script src="../schema.js"></script>
+<script>
+schema(560,630,()=>{let s='';[['Majeur','Activité essentielle arrêtée, données de clients sorties, attaque qui s’étend','Appeler le directeur général sous 30 minutes',C.orange,C.orangeFonce],['Sérieux','Un service est gêné, des informations internes ont pu être lues','Le RSSI dirige. Direction prévenue le jour même',C.ambre,C.ambreFonce],['Mineur','Une personne ou un poste, sans effet sur l’activité','L’informatique traite et note',C.teal,C.tealFonce]].forEach(([t,q,a,c,f],i)=>{const y=14+i*206;
+  s+=`<rect x="20" y="${y}" width="520" height="192" fill="${f}" stroke="${c}" stroke-width="3"/>`+txt(42,y+14,t,{p:'titre',t:32,c:'#fff'})+txt(42,y+58,q,{t:20.5,p:'fort',c:C.clair,l:476})+`<path d="M42 ${y+126}H518" stroke="${c}" stroke-width="1.5"/>`+txt(42,y+140,a,{t:20.5,p:'fort',c:'#fff',l:476});});return s;});
+</script></body></html>
