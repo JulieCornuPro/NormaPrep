@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-17",
+  "titre": "Continuité d'activité et crise",
+  "resume": "Savoir ce qui ne peut pas s'arrêter, préparer une façon de continuer et tenir plusieurs jours quand tout se dérègle.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": ["GOUV-08", "GOUV-16"]
+}

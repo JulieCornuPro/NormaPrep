@@ -882,5 +882,58 @@ def registre_des_incidents():
         "Limitez l'accès à ce fichier : il décrit vos faiblesses. Écrivez des fonctions, sans nommer les personnes.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-16_registre-des-incidents.xlsx')
 
+def analyse_dimpact():
+    from datetime import date as J
+    ref = 'NP-REG-17'; wb = Workbook(); L, F = 5, 65
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    a = wb.active; a.title = 'Activités'; bandeau(a, "Analyse d'impact sur l'activité", ref, 0)
+    entetes(a, L, [('Activité', 34), ('Responsable (fonction)', 26), ('Après 4 h', 9), ('Après 1 jour', 9), ('Après 3 jours', 9), ('Après 1 semaine', 10), ('Dommage principal', 32), ('Limite (heures)', 11), ('Reprise visée, RTO (heures)', 13), ('Données perdues au plus, RPO (heures)', 15), ('Niveau minimal pour reprendre', 38), ('Période critique', 28), ('Rang', 8), ('Constat', 27)])
+    d = wb.create_sheet('Dépendances'); bandeau(d, 'Dépendances et secours', ref, 0)
+    entetes(d, L, [('Activité', 34), ('Ressource nécessaire', 36), ('Type', 15), ('Secours prévu', 38), ('Partage-t-il quelque chose avec le principal ?', 18), ('Lequel ?', 30), ('Objectif (heures)', 11), ('Constaté au dernier essai (heures)', 14), ('État', 24)])
+    e = wb.create_sheet('Essais'); bandeau(e, 'Essais de continuité', ref, 0)
+    entetes(e, L, [('Date', 13), ('Activité', 34), ("Type d'essai", 22), ('Reprise visée (heures)', 12), ('Reprise constatée (heures)', 13), ('Perte visée (heures)', 12), ('Perte constatée (heures)', 13), ('Par le remplaçant seul', 13), ('Résultat', 24), ('Action décidée', 44)])
+    sy = wb.create_sheet('Synthèse'); bandeau(sy, 'Synthèse pour la direction', ref, 0); entetes(sy, L, [('Résultat', 52), ('Valeur', 14), ('À savoir', 60)])
+    for i, v in enumerate([['Suivi des températures', 'Chef de quai', 4, 4, 4, 4, 'Marchandise perdue, risque sanitaire', 2, .5, .25, 'Relevé à la main toutes les trente minutes', 'Été'],
+        ['Expéditions', 'Directeur des opérations', 2, 4, 4, 4, 'Pénalités, puis perte de clients', 24, 16, 4, '25 camions sur 40, produits frais d\'abord', 'Novembre et décembre'],
+        ['Paie', 'Directrice des ressources humaines', 1, 1, 4, 4, 'Salariés sans revenu', 72, 48, 24, 'Reprendre les montants du mois précédent', 'Du 25 au 30 du mois'],
+        ['Facturation', 'Directrice financière', 1, 1, 2, 4, 'Trésorerie', 120, 72, 24, 'Facturer les dix plus gros clients', 'Fin de mois'],
+        ['Site internet', 'Directrice commerciale', 1, 1, 2, 3, 'Gêne pour les visiteurs', 240, 168, 168, None, None]], start=L + 1): exemple(a, i, v)
+    for i, v in enumerate([['Suivi des températures', 'Sondes et réseau du quai', 'Informatique', 'Thermomètres à main', 'Non', None, None, .3], ['Expéditions', 'Logiciel de planification', 'Informatique', 'Restauration dans le nuage', 'Non', None, None, 15],
+        ['Expéditions', 'Liaison internet', 'Fournisseur', 'Second opérateur', 'Oui', 'Même tranchée devant le site', None, None], ['Expéditions', 'Planificateur des tournées', 'Personnes', 'Deux collègues formés', 'Non', None, None, None], ['Paie', 'Prestataire de paie', 'Fournisseur', None, None, None, None, None]], start=L + 1): exemple(d, i, v)
+    exemple(e, L + 1, [J(2027, 1, 23), 'Expéditions', 'Essai en parallèle', None, 15, None, 3.7, 'Non', None, 'Compléter la procédure ; le remplaçant refait l\'essai en avril'])
+    A = f'Activités!$A${L+1}:$A${F}'
+    def cherche(c, col): return f'IFERROR(IF(INDEX(Activités!${col}${L+1}:${col}${F},MATCH({c},{A},0))="","",INDEX(Activités!${col}${L+1}:${col}${F},MATCH({c},{A},0))),"")'
+    for r in range(L + 1, F + 1):
+        a[f'M{r}'] = f'=IF(H{r}="","",RANK(H{r},$H${L+1}:$H${F},1))'
+        a[f'N{r}'] = f'=IF(A{r}="","",IF(H{r}="","Limite à fixer",IF(H{r}>IF(C{r}=4,4,IF(D{r}=4,24,IF(E{r}=4,72,IF(F{r}=4,168,99999)))),"Limite trop longue",IF(I{r}="","Reprise à fixer",IF(I{r}>=H{r},"Reprise trop lente",IF(J{r}="","Perte à fixer",IF(K{r}="","Niveau minimal à décrire","Cohérent")))))))'
+        d[f'G{r}'] = f'=IF(A{r}="","",{cherche(f"A{r}", "I")})'
+        d[f'I{r}'] = f'=IF(B{r}="","",IF(D{r}="","Sans secours",IF(E{r}="Oui","Secours commun",IF(E{r}<>"Non","Partage à vérifier",IF(H{r}="","Jamais essayé",IF(G{r}="","Objectif manquant",IF(H{r}>G{r},"Trop lent","Couvert")))))))'
+        e[f'D{r}'] = f'=IF(B{r}="","",{cherche(f"B{r}", "I")})'; e[f'F{r}'] = f'=IF(B{r}="","",{cherche(f"B{r}", "J")})'; e[f'A{r}'].number_format = 'dd/mm/yyyy'
+        e[f'I{r}'] = f'=IF(OR(B{r}="",A{r}=""),"",IF(OR(D{r}="",F{r}=""),"Objectif manquant",IF(OR(E{r}="",G{r}=""),"Mesure manquante",IF(OR(E{r}>D{r},G{r}>F{r}),"Objectif manqué",IF(H{r}="Oui","Réussi","Réussi, avec de l\'aide")))))'
+    def n(f, c, v): return f'=COUNTIF({f}!${c}${L+1}:${c}${F},"{v}")'
+    li = [("Activités analysées", f'=COUNTA({A})', "Toutes les directions ont-elles été entendues ?"), ("Activités à reprendre en 24 heures ou moins", n('Activités', 'H', '<=24'), "Une fiche de continuité pour chacune."), ("Activités dont les durées sont cohérentes", n('Activités', 'N', 'Cohérent'), "Les autres sont signalées dans la colonne Constat."),
+          ("Ressources sans secours", n('Dépendances', 'I', 'Sans secours'), "À traiter, ou à accepter par écrit."), ("Secours qui partagent quelque chose avec le principal", n('Dépendances', 'I', 'Secours commun'), "Ils peuvent tomber en même temps."), ("Secours jamais essayés", n('Dépendances', 'I', 'Jamais essayé'), "Le programme d'essais commence ici."),
+          ("Essais qui ont atteint leur objectif", n('Essais', 'I', 'Réussi*'), "Avec ou sans aide."), ("Dernier essai", f'=IF(COUNT(Essais!$A${L+1}:$A${F})=0,"Aucun",MAX(Essais!$A${L+1}:$A${F}))', "Plus d'un an ? Fixez une date.")]
+    for i, v in enumerate(li, start=L + 1):
+        for k, x in zip('ABC', v): sy[f'{k}{i}'] = x
+    sy[f'B{L+8}'].number_format = 'dd/mm/yyyy'; sy.freeze_panes = None
+    for w in (a, d, e): cadre(w, L + 1, F)
+    cadre(sy, L + 1, L + len(li))
+    liste(a, ['1', '2', '3', '4'], f'C{L+1}:F{F}'); liste(d, ['Personnes', 'Lieu', 'Informatique', 'Fournisseur', 'Énergie', 'Informations'], f'C{L+1}:C{F}'); liste(d, ['Oui', 'Non', 'À vérifier'], f'E{L+1}:E{F}')
+    liste(e, ['Relecture', 'Parcours du plan', 'Simulation', 'Essai en parallèle', 'Bascule complète'], f'C{L+1}:C{F}'); liste(e, ['Oui', 'Non'], f'H{L+1}:H{F}')
+    for v, c in ((4, 'FFD6C8'), (3, 'FBEBC2'), (2, 'CFF3F3')): a.conditional_formatting.add(f'C{L+1}:F{F}', CellIsRule(operator='equal', formula=[str(v)], fill=PatternFill('solid', fgColor=c)))
+    t(a, f'N{L+1}:N{F}', (('Cohérent', 'D7F5E3'), ('Limite trop longue', 'FFD6C8'), ('Reprise trop lente', 'FFD6C8'), ('Niveau minimal à décrire', 'FBEBC2'), ('Limite à fixer', 'FBEBC2'), ('Reprise à fixer', 'FBEBC2'), ('Perte à fixer', 'FBEBC2')))
+    t(d, f'I{L+1}:I{F}', (('Couvert', 'D7F5E3'), ('Sans secours', 'FFD6C8'), ('Secours commun', 'FFD6C8'), ('Trop lent', 'FFD6C8'), ('Jamais essayé', 'FBEBC2'), ('Partage à vérifier', 'FBEBC2')))
+    t(e, f'I{L+1}:I{F}', (('Réussi', 'D7F5E3'), ("Réussi, avec de l'aide", 'CFF3F3'), ('Objectif manqué', 'FFD6C8'), ('Mesure manquante', 'FBEBC2')))
+    mode_emploi(wb, ref, ["Interrogez chaque responsable d'activité pendant une heure. Parlez de son travail, sans citer de logiciel.",
+        "Notez le dommage après chaque durée : 1 négligeable, 2 gênant, 3 grave, 4 inacceptable.",
+        "La limite est l'heure à partir de laquelle le dommage devient inacceptable. Retenez le pire moment plausible.",
+        "La reprise visée reste sous la limite, avec une marge. Le fichier le vérifie.",
+        "Dans l'onglet Dépendances, reprenez exactement le nom de l'activité pour retrouver son objectif.",
+        "Un secours commun partage un bâtiment, un câble, un prestataire ou un compte avec le système principal.",
+        "Faites approuver l'ordre final par la direction, et relisez l'ensemble chaque année.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-17_analyse-dimpact.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur(); analyse_des_ecarts(); registre_des_incidents()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur(); analyse_des_ecarts(); registre_des_incidents(); analyse_dimpact()

@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-17-continuite/images/deux-durees.png"><script src="../schema.js"></script>
+<script>
+schema(560,540,()=>{let s='';const Y=250;
+ s+=txt(143,14,'La panne : 16 h',{p:'titre',t:28,a:'middle',c:'#fff'})+`<path d="M143 56V${Y-16}" stroke="${C.orange}" stroke-width="4" stroke-dasharray="8 6"/>`;
+ s+=`<path d="M52 ${Y}H143" stroke="${C.ambre}" stroke-width="16"/><path d="M143 ${Y}H508" stroke="${C.teal}" stroke-width="16"/>`;
+ [[52,C.ambre],[143,C.orange],[508,C.teal]].forEach(([x,c])=>{s+=`<circle cx="${x}" cy="${Y}" r="18" fill="${c}" stroke="${C.fond}" stroke-width="4"/>`;});
+ s+=txt(24,142,'Copie',{p:'fort',t:20.5,c:C.clair})+txt(24,172,'12 h',{p:'titre',t:28,c:'#fff'})+txt(536,142,'Reprise, le lendemain',{p:'fort',t:20.5,a:'end',c:C.clair})+txt(536,172,'8 h',{p:'titre',t:28,a:'end',c:'#fff'});
+ [[20,C.ambre,'4 heures','de données perdues','RPO','règle le rythme','des copies'],[290,C.teal,'16 heures','d’arrêt','RTO','règle les moyens','de secours']].forEach(([x,c,a,b,r,d,e])=>{s+=`<rect x="${x}" y="300" width="250" height="220" fill="${C.surface}" stroke="${c}" stroke-width="3"/>`+txt(x+20,316,a,{p:'titre',t:32,c:'#fff'})+txt(x+20,360,b,{t:21,p:'fort',c:C.clair})+`<path d="M${x+20} 400H${x+230}" stroke="${C.trait}" stroke-width="2"/>`+txt(x+20,412,r,{p:'titre',t:26,c:'#fff'})+txt(x+20,448,d,{t:20.5,c:C.clair})+txt(x+20,476,e,{t:20.5,c:C.clair});});return s;});
+</script></body></html>

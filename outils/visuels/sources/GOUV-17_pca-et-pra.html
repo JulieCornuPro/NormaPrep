@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-17-continuite/images/pca-et-pra.png"><script src="../schema.js"></script>
+<script>
+schema(560,600,()=>{let s=`<rect x="16" y="16" width="528" height="568" fill="${C.surface}" stroke="${C.ambre}" stroke-width="3"/>`+txt(40,34,'Plan de continuité (PCA)',{p:'titre',t:30,c:'#fff'})+txt(40,76,'Toute l’entreprise continue',{t:20.5,p:'fort',c:C.clair});
+ [['Personnes','Remplaçants, relais'],['Lieux','Second entrepôt'],['Fournisseurs','Contrats, secours'],['Messages','Clients, salariés']].forEach(([a,b],i)=>{const x=40+(i%2)*246,y=122+(i>>1)*110;s+=`<rect x="${x}" y="${y}" width="234" height="96" fill="${C.fond}" stroke="${C.trait}" stroke-width="2"/>`+txt(x+16,y+14,a,{p:'titre',t:24,c:'#fff'})+txt(x+16,y+52,b,{t:20,c:C.clair});});
+ s+=`<rect x="40" y="352" width="480" height="208" fill="${C.fond}" stroke="${C.teal}" stroke-width="3"/>`+txt(60,368,'Plan de reprise (PRA)',{p:'titre',t:27,c:'#fff'})+txt(60,406,'L’informatique redémarre, dans l’ordre',{t:20.5,p:'fort',c:C.clair});
+ ['1. Réseau et annuaire','2. Planification','3. Le reste'].forEach((t,i)=>s+=txt(60,448+i*34,t,{t:21,c:'#fff'}));return s;});
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-17-continuite/images/le-cout-par-jour.png"><script src="../schema.js"></script>
+<script>
+schema(560,560,()=>{let s=txt(20,14,'Coût cumulé de l’arrêt des expéditions',{p:'titre',t:26,c:'#fff',l:520})+`<path d="M20 480H540" stroke="${C.clair}" stroke-width="2"/>`;
+ [[10,'1 jour'],[30,'2 jours'],[70,'3 jours'],[120,'4 jours']].forEach(([v,j],i)=>{const x=36+i*130,h=v*3.05;s+=`<path d="M${x} 480V${480-h+4}q0 -4 4 -4h90q4 0 4 4V480z" fill="${C.teal}"/>`+txt(x+49,480-h-34,v+' 000 €',{p:'titre',t:22,a:'middle',c:'#fff'})+txt(x+49,494,j,{p:'fort',t:21,a:'middle',c:C.clair});});return s;});
+</script></body></html>
