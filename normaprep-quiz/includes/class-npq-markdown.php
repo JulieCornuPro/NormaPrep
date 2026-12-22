@@ -430,6 +430,9 @@ class NPQ_Markdown {
             return $garder( $this->lien( $this->e( $m[1] ), $m[1], '', true ) );
         }, $texte );
 
+        // Espaces insécables : « ? », « : » ou « » » ne passent jamais seuls à la ligne.
+        $texte = preg_replace( '/ (?=[?!:;»%€](?![\w:]))|(?<=«) /u', "\xC2\xA0", $texte ) ?? $texte;
+
         $texte = $this->e( $texte );
 
         $texte = preg_replace( '/\*\*(?=\S)(.+?)(?<=\S)\*\*/s', '<strong>$1</strong>', $texte );

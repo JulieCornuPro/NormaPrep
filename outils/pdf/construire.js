@@ -77,7 +77,7 @@ function word({ meta, corps }, sortie) {
     '--reference-doc', path.join(ICI, 'reference.docx'), '-o', sortie,
     '--metadata', 'title=' + meta.titre, '--metadata', 'subtitle=' + meta.type, '--metadata', 'date=' + entete],
     // Sans locale UTF-8, Pandoc lit les arguments en ASCII et abîme les accents du titre.
-    { input: res.join('\n'), stdio: ['pipe', 'inherit', 'inherit'], env: { ...process.env, LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8' } });
+    { input: res.map(l => l.replace(/(?<=\S) (?=[?!:;»%€](?![\p{L}\d:]))|(?<=«) /gu, '\u00A0')).join('\n'), stdio: ['pipe', 'inherit', 'inherit'], env: { ...process.env, LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8' } });
 }
 
 (async () => {
