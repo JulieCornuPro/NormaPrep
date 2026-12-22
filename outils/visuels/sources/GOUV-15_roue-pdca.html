@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-15-amelioration/images/roue-pdca.gif"><script src="../schema.js"></script>
+<script>
+animation(560,620,[2800,2800,2800,3600],(k,u)=>{const cx=280,cy=226,R=196,r=92,N=['Prévoir','Faire','Vérifier','Ajuster'],P=(a,d)=>[cx+d*Math.cos(a),cy+d*Math.sin(a)];let s='';
+ N.forEach((n,i)=>{const g=.035,a=-Math.PI/2+i*Math.PI/2+g,b=a+Math.PI/2-2*g,v=k>i?1:k===i?Math.min(1,u*2):0,on=k===i;const [A,B,D,E]=[P(a,R),P(b,R),P(b,r),P(a,r)];
+  s+=`<path d="M${A.join(' ')}A${R} ${R} 0 0 1 ${B.join(' ')}L${D.join(' ')}A${r} ${r} 0 0 0 ${E.join(' ')}Z" fill="${on?mix(C.surface,C.teal,v):v?C.tealFonce:C.surface}" stroke="${v?C.teal:C.trait}" stroke-width="2"/>`;const m=P((a+b)/2,146);s+=txt(m[0],m[1]-16,n,{p:'titre',t:25,a:'middle',c:on&&v>.5?C.encre:'#fff'});});
+ const t=['20 h','20 h','15 h','15 h'][k];s+=txt(cx,cy-46,'Reprise',{t:19.5,p:'fort',a:'middle',c:C.clair})+txt(cx,cy-20,t,{p:'titre',t:50,a:'middle',c:'#fff'});
+ const T=[['Viser 14 heures','Sept heures sont perdues à chercher des clés'],['Préparer une enveloppe','Les clés et l’ordre de redémarrage, au coffre'],['Mesurer au test de janvier','15 heures : trois perdues chez un éditeur'],['Garder et compléter','Une règle, et le numéro d’urgence de l’éditeur']][k];
+ return s+`<rect x="20" y="452" width="520" height="150" fill="${C.surface}" stroke="${C.teal}" stroke-width="2.5"/>`+txt(280,468,T[0],{p:'titre',t:28,a:'middle',c:'#fff'})+txt(280,514,T[1],{t:21,p:'fort',a:'middle',c:C.clair,l:470});});
+</script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-15-amelioration/images/cinq-niveaux.png"><script src="../schema.js"></script>
+<script>
+schema(560,630,()=>{let s='';[['5','Optimisé','Amélioré sans cesse'],['4','Mesuré','Piloté par des chiffres'],['3','Défini','La même façon partout'],['2','Géré','Suivi dans une équipe'],['1','Initial','Cela dépend des gens']].forEach(([n,t,q],i)=>{const x=20+(4-i)*42,y=14+i*122,v=n==='3';
+  s+=`<rect x="${x}" y="${y}" width="${540-x}" height="110" fill="${v?C.tealFonce:C.surface}" stroke="${v?C.teal:C.trait}" stroke-width="${v?3:2}"/>`+txt(x+20,y+20,n,{p:'titre',t:58,c:v?C.teal:'#fff'})+txt(x+74,y+16,t,{p:'titre',t:28,c:'#fff'})+txt(x+74,y+60,q,{t:20,p:'fort',c:C.clair,l:290});});return s;});
+</script></body></html>

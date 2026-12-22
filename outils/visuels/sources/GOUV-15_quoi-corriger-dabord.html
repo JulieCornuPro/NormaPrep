@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-15-amelioration/images/quoi-corriger-dabord.png"><script src="../schema.js"></script>
+<script>
+schema(560,610,()=>{const X=j=>122+j*25.5;let s=`<circle cx="32" cy="26" r="11" fill="${C.teal}"/>`+txt(52,12,'Cette année',{t:20,p:'fort',c:'#fff'})+`<circle cx="202" cy="26" r="10" fill="${C.fond}" stroke="${C.ambre}" stroke-width="4"/>`+txt(222,12,'Plus tard, ou accepté',{t:20,p:'fort',c:'#fff'});
+ s+=txt(20,58,'RISQUE',{p:'mono',t:18,c:C.clair});
+ [['Élevé',[[3,'Comptes de partants',1,0],[12,'Copies isolées',1,0]]],['Moyen',[[4,'Inventaire des logiciels',1,0],[10,'Journaux trop courts',0,0]]],['Faible',[[1,'Accueil des visiteurs',1,0],[15,'Archives papier',0,1]]]].forEach(([n,L],i)=>{const y=90+i*142;
+  s+=`<rect x="110" y="${y}" width="430" height="130" fill="${C.surface}"/>`+txt(20,y+50,n,{t:21,p:'fort',c:'#fff'});
+  L.forEach(([j,t,o,e],k)=>{const Y=y+(k?96:34);s+=o?`<circle cx="${X(j)}" cy="${Y}" r="11" fill="${C.teal}"/>`:`<circle cx="${X(j)}" cy="${Y}" r="10" fill="${C.surface}" stroke="${C.ambre}" stroke-width="4"/>`;const g=j>8;s+=txt(X(j)+(g?-20:20),Y-14,t,{t:20,p:'fort',a:g?'end':undefined,c:'#fff'});});});
+ [0,5,10,15].forEach(j=>{s+=`<path d="M${X(j)} 504V512" stroke="${C.clair}" stroke-width="2"/>`+txt(X(j),516,String(j),{t:20,p:'fort',a:'middle',c:C.clair});});
+ return s+`<path d="M110 504H540" stroke="${C.clair}" stroke-width="2"/>`+txt(325,554,'Travail, en jours du RSSI',{t:20,p:'fort',a:'middle',c:'#fff'});});
+</script></body></html>

@@ -778,5 +778,60 @@ def calculateur():
         "N'additionnez pas les pertes évitées par deux projets qui réduisent le même risque.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-14_calculateur-business-case.xlsx')
 
+def analyse_des_ecarts():
+    from datetime import datetime
+    ref = 'NP-REG-15'; wb = Workbook(); L, F, G = 5, 125, 20
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    sy = wb.active; sy.title = 'Synthèse'; bandeau(sy, 'Écarts et maturité', ref, 0)
+    entetes(sy, L, [('Résultat', 46), ('Nombre', 12), ('À savoir', 60)])
+    ec = wb.create_sheet('Écarts'); bandeau(ec, 'Analyse des écarts', ref, 0)
+    entetes(ec, L, [('Référence', 13), ('Exigence, en une phrase', 44), ('Statut', 13), ('Ce que montre la preuve, date', 40), ('Ce qui manque, ou justification', 40), ('Risque', 11), ('Travail (jours)', 10), ('Priorité', 20), ('Décision', 16), ('Responsable (fonction)', 24), ('Échéance', 13), ('Constat', 26)])
+    ma = wb.create_sheet('Maturité'); bandeau(ma, 'Maturité par domaine', ref, 0)
+    Q = ['Fait régulièrement ?', 'Responsable et suivi ?', 'Pareil partout, règle connue ?', 'Un remplaçant y arrive ?', 'Mesuré, avec réaction ?', 'Amélioré cette année ?']
+    entetes(ma, L, [('Domaine', 32)] + [(q, 13) for q in Q] + [('Niveau constaté', 12), ('Cible', 9), ('Écart', 9), ('Preuve, ou lieu qui fixe le niveau', 50), ('Constat', 26)])
+    d = lambda j, m: datetime(2027, m, j)
+    ex = [
+        ['A.8.13', 'Sauvegarder et tester la restauration', 'Partiel', '3 applications sur 5, test du 3 octobre', 'Deux applications sans copie isolée', 'Élevé', 12, None, 'Corriger', 'DSI', d(31, 3)],
+        ['A.5.18', "Retirer les accès au départ d'une personne", 'Partiel', 'Extrait des comptes', 'Comptes fermés avec retard', 'Élevé', 3, None, 'Corriger', 'DSI', d(29, 1)],
+        ['A.8.15', 'Conserver les journaux', 'Partiel', 'Réglage constaté : sept jours', 'Durée trop courte pour enquêter', 'Moyen', 10, None, 'Reporter', 'RSSI', d(31, 12)],
+        ['A.5.9', 'Tenir un inventaire', 'Partiel', 'Inventaire des matériels', 'Les logiciels manquent', 'Moyen', 4, None, 'Corriger', 'DSI', d(30, 4)],
+        ['A.7.2', "Contrôler l'entrée des visiteurs", 'Partiel', 'Registre à l\'accueil', 'La règle n\'est pas écrite', 'Faible', 1, None, 'Corriger', 'Services généraux', d(30, 6)],
+        ['A.8.5', 'Authentifier de façon sûre', 'En place', '45 comptes sur 45', None, None, None, None, None, None, None],
+        ['A.8.28', 'Coder de façon sûre', 'Sans objet', None, 'Aucun développement, confirmé par la DSI', None, None, None, None, None, None]]
+    for i, v in enumerate(ex, start=L + 1): exemple(ec, i, v)
+    mx = [['Reprise', 'Oui', 'Oui', 'Oui', 'Oui', 'Non', 'Non', None, 4, None, 'Tests trimestriels'], ['Accès à distance', 'Oui', 'Oui', 'Oui', 'Oui', 'Non', 'Non', None, 3, None, 'Relevé mensuel'], ['Correctifs', 'Oui', 'Oui', 'Non', 'Oui', 'Oui', 'Non', None, 3, None, "Les équipements industriels échappent à la règle"],
+          ['Fournisseurs', 'Oui', 'Oui', 'Oui', 'Non', 'Non', 'Non', None, 3, None, 'Tout repose sur une personne'], ['Sensibilisation', 'Oui', 'Oui', 'Non', 'Oui', 'Non', 'Non', None, 3, None, "Pratiques différentes à l'entrepôt"], ['Détection', 'Non', 'Oui', 'Non', 'Non', 'Non', 'Non', None, 2, None, 'Surveillance démarrée récemment']]
+    for i, v in enumerate(mx, start=L + 1): exemple(ma, i, v)
+    for r in range(L + 1, F + 1):
+        ec[f'H{r}'] = f'=IF(OR(C{r}="",C{r}="En place",C{r}="Sans objet"),"",IF(OR(F{r}="",G{r}=""),"À estimer",IF(F{r}="Élevé",IF(G{r}<=5,"1. Tout de suite","2. À planifier"),IF(F{r}="Moyen",IF(G{r}<=5,"2. À planifier","3. Ensuite"),IF(G{r}<=5,"3. Ensuite","4. Accepter ?")))))'
+        ec[f'L{r}'] = f'=IF(B{r}="","",IF(C{r}="","Statut à donner",IF(C{r}="En place",IF(D{r}="","Preuve manquante","Complet"),IF(E{r}="",IF(C{r}="Sans objet","Justification manquante","Écart à décrire"),IF(C{r}="Sans objet","Complet",IF(I{r}="","Décision à prendre",IF(J{r}="","Responsable manquant",IF(K{r}="","Échéance manquante","Complet"))))))))'
+        ec[f'K{r}'].number_format = 'dd/mm/yyyy'
+    for r in range(L + 1, G + 1):
+        # Le niveau s'arrête à la première réponse négative.
+        ma[f'H{r}'] = f'=IF(OR(A{r}="",COUNTA(B{r}:G{r})<6),"",IF(OR(B{r}="Non",C{r}="Non"),1,IF(OR(D{r}="Non",E{r}="Non"),2,IF(F{r}="Non",3,IF(G{r}="Non",4,5)))))'
+        ma[f'J{r}'] = f'=IF(OR(H{r}="",I{r}=""),"",MAX(0,I{r}-H{r}))'
+        ma[f'L{r}'] = f'=IF(A{r}="","",IF(H{r}="","Questions à compléter",IF(K{r}="","Preuve manquante",IF(I{r}="","Cible à fixer",IF(I{r}-H{r}>1,"Cible lointaine : par étapes",IF(J{r}=0,"Cible atteinte","À faire progresser"))))))'
+    c = lambda k, v: f"COUNTIF(Écarts!${k}${L+1}:${k}${F},\"{v}\")"
+    lignes = [('Exigences examinées', f'=COUNTA(Écarts!$C${L+1}:$C${F})', 'Lignes qui ont reçu un statut.')] + [(n, '=' + c('C', n), x) for n, x in (('En place', 'Constaté, avec une preuve.'), ('Partiel', "Une partie du périmètre ou de l'année manque."), ('Absent', "Rien, ou seulement une intention."), ('Sans objet', 'Relisez les justifications une fois par an.'))] + [
+        ('Écarts à risque élevé encore ouverts', f'=COUNTIFS(Écarts!$F${L+1}:$F${F},"Élevé",Écarts!$C${L+1}:$C${F},"Partiel")+COUNTIFS(Écarts!$F${L+1}:$F${F},"Élevé",Écarts!$C${L+1}:$C${F},"Absent")', 'Le premier chiffre à donner à la direction.'),
+        ('Jours nécessaires pour les écarts à corriger', f'=SUMIFS(Écarts!$G${L+1}:$G${F},Écarts!$I${L+1}:$I${F},"Corriger")', 'À comparer avec les jours disponibles.'),
+        ('Jours disponibles cette année', 28, 'À remplacer par les vôtres.'), ('Marge', f'=B{L+8}-B{L+7}', "Une marge négative impose un choix : moins d'écarts, ou davantage de moyens."),
+        ('Domaines sous leur cible de maturité', f'=COUNTIF(Maturité!$J${L+1}:$J${G},">0")', "Aucune moyenne n'est calculée : regardez les domaines un par un."), ('Lignes incomplètes', f'=COUNTIF(Écarts!$L${L+1}:$L${F},"*manquant*")+COUNTIF(Écarts!$L${L+1}:$L${F},"*à donner")+COUNTIF(Écarts!$L${L+1}:$L${F},"*à décrire")+COUNTIF(Écarts!$L${L+1}:$L${F},"*à prendre")', 'À terminer avant de présenter le résultat.')]
+    for i, v in enumerate(lignes, start=L + 1):
+        for k, x in zip('ABC', v): sy[f'{k}{i}'] = x
+    cadre(sy, L + 1, L + len(lignes)); cadre(ec, L + 1, F); cadre(ma, L + 1, G); sy.freeze_panes = None
+    liste(ec, ['En place', 'Partiel', 'Absent', 'Sans objet'], f'C{L+1}:C{F}'); liste(ec, ['Élevé', 'Moyen', 'Faible'], f'F{L+1}:F{F}'); liste(ec, ['Corriger', 'Reporter', 'Accepter'], f'I{L+1}:I{F}'); liste(ma, ['Oui', 'Non'], f'B{L+1}:G{G}'); liste(ma, list('12345'), f'I{L+1}:I{G}')
+    t(ec, f'C{L+1}:C{F}', (('En place', 'D7F5E3'), ('Partiel', 'FBEBC2'), ('Absent', 'FFD6C8'))); t(ec, f'H{L+1}:H{F}', (('1. Tout de suite', 'FFD6C8'), ('2. À planifier', 'FBEBC2')))
+    t(ec, f'L{L+1}:L{F}', (('Complet', 'D7F5E3'),)); t(ma, f'L{L+1}:L{G}', (('Cible atteinte', 'D7F5E3'), ('À faire progresser', 'FBEBC2'), ('Cible lointaine : par étapes', 'FFD6C8'), ('Preuve manquante', 'FFD6C8')))
+    mode_emploi(wb, ref, ["Écrivez d'abord la cible, le périmètre et le niveau de preuve attendu.",
+        "Une ligne par exigence, reformulée avec vos mots. Le texte des normes ISO est protégé : achetez-le et ne le recopiez pas ici.",
+        "« En place » demande une preuve datée. « Sans objet » demande une justification.",
+        "La priorité combine le risque et le travail. Une obligation avec une date peut passer devant : la décision vous appartient.",
+        "Dans l'onglet Maturité, répondez par oui ou par non. Le niveau s'arrête au premier non.",
+        "Si deux sites répondent différemment, notez le plus faible et écrivez lequel, ou créez une ligne par site.",
+        "Dans la Synthèse, remplacez les 28 jours par le temps dont vous disposez.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-15_analyse-des-ecarts.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur(); analyse_des_ecarts()

@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-15-amelioration/images/pourquoi.png"><script src="../schema.js"></script>
+<script>
+schema(560,680,()=>{let s=`<rect x="20" y="14" width="520" height="80" fill="${C.orangeFonce}" stroke="${C.orange}" stroke-width="3"/>`+txt(280,34,'Un serveur sans correctif depuis cinq mois',{p:'titre',t:25,a:'middle',c:'#fff',l:510});
+ ['Il n’était pas dans l’outil','Il a été livré avec un convoyeur','La fiche de réception n’en parle pas','L’achat industriel se fait sans la DSI'].forEach((t,i)=>{const y=124+i*112;s+=fleche([[280,y-28],[280,y-4]],{c:C.clair,e:3.5})+`<rect x="20" y="${y}" width="520" height="82" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(38,y+8,'Pourquoi ?',{t:19,p:'fort',c:C.teal})+txt(38,y+38,t,{t:21,p:'fort',c:'#fff',l:490});});
+ return s+fleche([[280,544],[280,568]],{c:C.clair,e:3.5})+`<rect x="20" y="572" width="520" height="94" fill="${C.tealFonce}" stroke="${C.teal}" stroke-width="3"/>`+txt(280,582,'Action sur la cause',{p:'titre',t:25,a:'middle',c:'#fff'})+txt(280,622,'Déclarer tout équipement avant de le brancher',{t:20,p:'fort',a:'middle',c:C.clair,l:500});});
+</script></body></html>

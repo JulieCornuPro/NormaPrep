@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-15-amelioration/images/actuel-et-cible.png"><script src="../schema.js"></script>
+<script>
+schema(560,600,()=>{const X=v=>206+(v-1)*80;let s=`<circle cx="32" cy="26" r="11" fill="${C.teal}"/>`+txt(52,12,'Aujourd’hui',{t:20,p:'fort',c:'#fff'})+`<circle cx="202" cy="26" r="10" fill="${C.fond}" stroke="${C.ambre}" stroke-width="4"/>`+txt(222,12,'Cible de l’année',{t:20,p:'fort',c:'#fff'});
+ [1,2,3,4,5].forEach(v=>{s+=`<path d="M${X(v)} 92V520" stroke="${C.trait}" stroke-width="1.5"/>`+txt(X(v),58,String(v),{t:20,p:'fort',a:'middle',c:C.clair});});
+ [['Reprise',3,4],['Accès à distance',3,3],['Correctifs',2,3],['Fournisseurs',2,3],['Sensibilisation',2,3],['Détection',1,2]].forEach(([t,a,b],i)=>{const y=126+i*72;s+=txt(20,y-14,t,{t:20,p:'fort',c:'#fff'});
+  if(b>a)s+=`<path d="M${X(a)} ${y}H${X(b)-14}" stroke="${C.clair}" stroke-width="3"/><circle cx="${X(b)}" cy="${y}" r="12" fill="${C.fond}" stroke="${C.ambre}" stroke-width="4"/>`;else s+=`<circle cx="${X(a)}" cy="${y}" r="18" fill="${C.fond}" stroke="${C.ambre}" stroke-width="4"/>`+txt(X(a)+30,y-14,'Atteinte',{t:19,p:'fort',c:C.clair});
+  s+=`<circle cx="${X(a)}" cy="${y}" r="11" fill="${C.teal}"/>`;});
+ return s+txt(280,546,'Niveau de maturité, de 1 à 5',{t:19.5,p:'fort',a:'middle',c:C.clair});});
+</script></body></html>
