@@ -1,0 +1,38 @@
+/* Compléments de charte.css pour les cours complets. */
+@page{margin:16mm 0 18mm 0}
+@page :first{margin-top:0}
+p,li{orphans:3;widows:3}
+.couverture{padding:20mm 16mm 13mm;margin-bottom:7mm}
+.couverture .type{margin-top:12mm}
+.resume{color:#C9D3E6;font-size:11pt;max-width:150mm;margin:0 0 6mm}
+.sommaire{padding:0 16mm}
+.sommaire h2{font-family:Rajdhani;font-weight:700;font-size:16pt;margin:0 0 3mm;color:var(--marine)}
+.sommaire h3{font-family:Inconsolata;font-weight:700;font-size:9pt;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-txt);margin:4.5mm 0 1mm}
+.sommaire a{display:flex;align-items:baseline;gap:2mm;color:var(--texte);text-decoration:none;padding:1mm 0}
+.sommaire a i{flex:1;border-bottom:1px dotted #A9B3C6}
+.note{margin:7mm 16mm 0;font-size:8.5pt;color:var(--doux)}
+/* Un chapitre par page de départ ; ses sections s'enchaînent, sans couper les blocs. */
+.section{padding:0 16mm;margin-top:15mm}
+.section.debut{break-before:page;margin-top:0}
+.section-tete{break-inside:avoid;break-after:avoid;margin-bottom:5mm;padding-bottom:3mm;border-bottom:2px solid var(--teal)}
+.section-tete .chap{font-family:Inconsolata;font-weight:700;font-size:8.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-txt)}
+.section-tete h1{font-family:Rajdhani;font-weight:700;font-size:23pt;line-height:1.08;margin:1.5mm 0 2mm;color:var(--marine)}
+.section-tete .refs{font-family:Inconsolata;font-size:8.5pt;color:var(--doux)}
+.contenu{padding:0}
+.contenu h2{border:0;padding:0;margin-top:7mm}
+.garde,.contenu p:has(+ .npq-tableau),.contenu p:has(+ .npq-figure){break-after:avoid}
+.contenu p,.contenu li,.npq-tableau,.npq-encadre,.npq-figure,.etapes{break-inside:avoid}
+.npq-encadre p+p{margin-top:2mm}
+.npq-encadre-a-faire{display:block;border:1px dashed #A9B3C6;border-left:3px solid #A9B3C6;background:#F6F8FB;color:#3C475C}
+.npq-encadre-a-faire .npq-encadre-titre::before{content:"À faire : "}
+body.apprenant .npq-encadre-a-faire{display:none}
+.npq-encadre-retenir{border-left-color:var(--teal);background:var(--teal-fond)}
+blockquote::before{content:none}
+.npq-figure{margin:4mm 0 5mm;text-align:center}
+.npq-figure img{display:block;margin:0 auto;max-width:108mm;max-height:142mm;width:auto;height:auto}
+figcaption{font-size:8.5pt;color:var(--doux);margin-top:2mm}
+.etapes{margin:0 0 5mm}
+.etapes p{font-size:8.5pt;color:var(--doux);margin:0 0 1.5mm}
+.etapes div{display:grid;grid-template-columns:repeat(var(--colonnes),1fr);gap:2.5mm}
+.etapes img{display:block;width:100%}
+.document{font-weight:600;color:var(--teal-txt)}

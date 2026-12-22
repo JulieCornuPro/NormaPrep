@@ -20,9 +20,8 @@ La plupart des organisations travaillent en qualitatif et passent au quantitatif
 
 Pour un risque donné, on estime la perte à chaque occurrence, puis la perte moyenne par an :
 
-```latex
-\text{SLE} = \text{valeur de l'actif} \times \text{facteur d'exposition} \qquad \text{ALE} = \text{SLE} \times \text{ARO}
-```
+- **SLE** = valeur de l'actif × facteur d'exposition
+- **ALE** = SLE × ARO
 
 La SLE (*single loss expectancy*) est la perte attendue pour un incident ; le facteur d'exposition est la part de la valeur perdue. L'ARO (*annualized rate of occurrence*) est le nombre d'incidents attendus par an. L'ALE (*annualized loss expectancy*) est la perte annuelle attendue.
 
