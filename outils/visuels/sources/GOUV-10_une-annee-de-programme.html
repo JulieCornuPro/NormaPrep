@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-10-programme/images/une-annee-de-programme.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2600,2600,2600,2600,3400],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['JANV · FÉVR · MARS','Choix des projets de l’année',C.teal,C.tealFonce],['AVR · MAI · JUIN','Revue des risques',C.ambre,C.ambreFonce],['JUIL · AOÛT · SEPT','Demande de budget',C.teal,C.tealFonce],['OCT · NOV · DÉC','Pic des livraisons : gel des projets',C.orange,C.orangeFonce]].forEach(([m,t,c,f],i)=>{const y=16+i*136,v=vu(i);
+  s+=`<rect x="20" y="${y}" width="520" height="124" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(38,y+12,m,{p:'mono',t:18,c:mix(C.gris,c,v)})+txt(38,y+36,t,{p:'titre',t:25,c:mix(C.gris,'#FFFFFF',v),l:480});
+  ['Test','Accès','Direction'].forEach((g,j)=>{const a=Math.max(0,Math.min(1,v*3-j)),x=38+j*164;s+=`<rect x="${x}" y="${y+76}" width="154" height="36" fill="${mix(C.fond,C.surface,a)}" stroke="${mix(C.trait,C.clair,a)}" stroke-width="1.5"/>`+(a>.05?txt(x+77,y+83,g,{t:18.5,p:'fort',a:'middle',op:a}):'');});});
+ const v=vu(4);return s+txt(280,574,'Chaque trimestre : test de restauration, revue des accès et point avec la direction',{t:19,p:'fort',a:'middle',l:490,op:v,c:C.clair});});
+</script></body></html>

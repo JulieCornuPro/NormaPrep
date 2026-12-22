@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-10-programme/images/zones-et-passages.png"><script src="../schema.js"></script>
+<script>
+schema(560,650,()=>{let s='';const Z=[['Internet','Clients, prestataires, attaquants',C.orange,C.orangeFonce],['Bureautique','Postes, messagerie, documents',C.clair,C.surface],['Expéditions','Application, scanners, étiquettes',C.ambre,C.ambreFonce],['Sauvegardes','Copies isolées',C.teal,C.tealFonce]],P=['Second facteur, pare-feu','Personnes autorisées seulement','Copie à heure fixe, puis coupure'];
+ Z.forEach(([t,q,c,f],i)=>{const y=16+i*166;s+=`<rect x="20" y="${y}" width="520" height="92" fill="${f}" stroke="${c}" stroke-width="2.5"/>`+txt(42,y+12,t,{p:'titre',t:28,c})+txt(42,y+52,q,{t:19.5,p:'fort',l:480});
+  if(i<3){const Y=y+92;s+=fleche([[76,Y+2],[76,Y+71]],{c:C.clair,e:3.5})+`<rect x="104" y="${Y+16}" width="436" height="42" fill="${C.fond}" stroke="${C.gris}" stroke-width="2" stroke-dasharray="7 5"/>`+txt(322,Y+26,P[i],{t:19,p:'fort',a:'middle',c:C.clair,l:420});}});return s;});
+</script></body></html>

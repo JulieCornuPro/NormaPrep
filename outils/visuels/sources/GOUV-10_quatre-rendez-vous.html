@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-10-programme/images/quatre-rendez-vous.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s=txt(540,12,'EFFORT POUR CORRIGER',{p:'mono',t:18,a:'end',c:C.orange});
+ [['Idée','De quoi avons-nous besoin ?',.1,C.teal],['Choix du fournisseur','Qu’exige-t-on au contrat ?',.24,C.teal],['Construction','La conception tient-elle ?',.55,C.ambre],['Mise en service','Que reste-t-il comme risque ?',1,C.orange]].forEach(([t,q,e,c],i)=>{const y=46+i*148;
+  s+=`<rect x="20" y="${y}" width="520" height="132" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/><circle cx="60" cy="${y+42}" r="22" fill="${c}"/>`+txt(60,y+27,String(i+1),{p:'titre',t:28,a:'middle',c:C.encre})+txt(100,y+12,t,{p:'titre',t:27,c:'#fff'})+txt(100,y+50,q,{t:20,p:'fort',l:420,c:C.clair})+`<rect x="38" y="${y+94}" width="484" height="18" fill="${C.fond}"/><rect x="38" y="${y+94}" width="${484*e}" height="18" fill="${c}"/>`;});return s;});
+</script></body></html>

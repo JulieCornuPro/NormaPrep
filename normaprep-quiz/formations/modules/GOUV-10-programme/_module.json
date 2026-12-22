@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-10",
+  "titre": "Programme, architecture et changements",
+  "resume": "Faire vivre la stratégie toute l'année, penser la sécurité dès la conception et changer les systèmes sans se mettre en danger.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": ["GOUV-04", "GOUV-09"]
+}

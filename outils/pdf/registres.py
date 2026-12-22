@@ -518,5 +518,78 @@ def registre_des_mesures():
         "Les seuils et fréquences sont à adapter à vos risques. Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-08_registre-des-mesures.xlsx')
 
+def calendrier_du_programme():
+    ref = 'NP-REG-09'; wb = Workbook(); ws = wb.active; ws.title = 'Tâches'; L, F = 5, 65
+    bandeau(ws, 'Calendrier du programme de sécurité', ref, 0)
+    M = ['Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc']; col = 'GHIJKLMNOPQR'
+    entetes(ws, L, [('Tâche régulière', 40), ('Objectif ou exigence', 30), ('Responsable (fonction)', 22), ('Jours par fois', 9), ('Fois par an', 9), ('Jours par an', 9)] + [(m, 9) for m in M] + [('Constat', 24)])
+    P = 'Prévu'
+    for i, (t, o, resp, j, n, mois) in enumerate([
+        ('Suivi des alertes et des écarts', 'Repérer une attaque dans la journée', 'RSSI', 1, 12, range(12)),
+        ('Veille et réponses aux clients', 'Rester conforme, gagner les appels d\'offres', 'RSSI', 1, 12, range(12)),
+        ('Point au comité de direction', 'Décisions et moyens', 'RSSI', 1.5, 4, (2, 5, 8, 11)),
+        ('Revue des accès', 'Retirer les accès inutiles', 'RSSI et propriétaires', 1, 4, (1, 4, 7, 10)),
+        ('Test de restauration', 'Redémarrer en moins de 24 heures', 'DSI et RSSI', 1, 4, (0, 3, 6, 9)),
+        ('Revue des risques, des exigences et de la politique', 'ISO 27001 §8.2, §9.3', 'RSSI', 8, 1, (4,)),
+        ('Session de sensibilisation', 'ISO 27001 A.6.3', 'RSSI et ressources humaines', 3, 2, (2, 8))], start=L + 1):
+        exemple(ws, i, [t, o, resp, j, n, None] + [P if k in mois else None for k in range(12)])
+    for r in range(L + 1, F + 1):
+        ws[f'F{r}'] = f'=IF(OR(D{r}="",E{r}=""),"",D{r}*E{r})'
+        ws[f'S{r}'] = f'=IF(A{r}="","",IF(C{r}="","Responsable manquant",IF(COUNTIF(G{r}:R{r},"Reporté")>1,"À présenter au comité",IF(COUNTA(G{r}:R{r})<>E{r},"Placer "&E{r}&" fois","Planifié"))))'
+    cadre(ws, L + 1, F); liste(ws, ['Prévu', 'Fait', 'Reporté'], f'G{L+1}:R{F}')
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    t(ws, f'G{L+1}:R{F}', (('Prévu', 'CFF3F3'), ('Fait', 'D7F5E3'), ('Reporté', 'FFD6C8'))); t(ws, f'S{L+1}:S{F}', (('Responsable manquant', 'FFD6C8'), ('À présenter au comité', 'FFD6C8')))
+    b = wb.create_sheet('Temps disponible'); bandeau(b, 'Combien de temps pour les projets ?', ref, 0)
+    for r, (a, v) in enumerate([("Jours de travail de l'équipe sécurité par an", 90), ('Tâches régulières (calculé)', f'=SUM(Tâches!F{L+1}:F{F})'), ('Réserve pour les imprévus', 10), ('Jours restants pour les projets', '=B5-B6-B7')], start=5):
+        b[f'A{r}'] = a; b[f'B{r}'] = v; b[f'A{r}'].border = b[f'B{r}'].border = BORD
+    b['A8'].font = b['B8'].font = Font(bold=True); b.column_dimensions['A'].width = 48; b.column_dimensions['B'].width = 14
+    b.conditional_formatting.add('B8', CellIsRule(operator='lessThan', formula=['0'], fill=PatternFill('solid', fgColor='FFD6C8')))
+    entetes(b, 11, [("Projet de l'année", 48), ('Jours de l\'équipe sécurité', 14), ('Cumul', 12), ('Constat', 28)]); b.freeze_panes = None
+    for i, v in enumerate([['Clauses de sécurité chez les fournisseurs', 10], ['Réseau du nouvel entrepôt', 10], ['Préparation de la certification', 8]], start=12): exemple(b, i, v)
+    for r in range(12, 32):
+        b[f'C{r}'] = f'=IF(B{r}="","",SUM(B$12:B{r}))'; b[f'D{r}'] = f'=IF(B{r}="","",IF(C{r}>$B$8,"Dépasse le temps disponible","Tient dans l\'année"))'
+    cadre(b, 12, 31); t(b, 'D12:D31', (('Dépasse le temps disponible', 'FFD6C8'),))
+    mode_emploi(wb, ref, ["Notez d'abord les tâches qui reviennent, avec leur durée réelle de l'an dernier.",
+        "Placez chaque tâche dans l'année selon l'activité de l'entreprise : évitez les périodes de pointe, et préparez les décisions avant le budget.",
+        "Dans l'onglet Temps disponible, indiquez les jours de l'équipe. Le reste s'affiche avant que vous acceptiez des projets.",
+        "Au fil de l'année, remplacez « Prévu » par « Fait » ou « Reporté ». Un deuxième report remonte au comité.",
+        "Classez les projets par priorité : ceux qui ne tiennent plus dans l'année sont signalés.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-09_calendrier-du-programme.xlsx')
+
+def registre_des_changements():
+    from datetime import date
+    ref = 'NP-REG-10'; wb = Workbook(); ws = wb.active; ws.title = 'Changements'; L, F = 5, 305
+    bandeau(ws, 'Registre des changements', ref, 0)
+    entetes(ws, L, [('N°', 8), ('Demandé le', 12), ('Ce qui change, et pourquoi', 42), ('Système touché', 24), ('Type', 12), ('Qui serait touché', 28), ('Testé avant ?', 11), ('Retour arrière : comment, en combien de temps', 40),
+        ('Approuvé par (fonction)', 24), ('Approuvé le', 12), ('Réalisé le', 12), ('Résultat', 16), ('Vérifié par', 20), ('Constat', 28)])
+    d = date
+    for i, v in enumerate([
+        ['C-001', d(2026, 11, 2), 'Comptes de huit intérimaires, avec une date de fin', 'Annuaire', 'Standard', 'Personne', 'Sans objet', 'Supprimer les comptes', '', '', d(2026, 11, 5), 'Réussi', 'DSI'],
+        ['C-002', d(2026, 11, 3), "Nouvelle version de l'application : écran de statistiques", "Application d'expédition", 'Normal', 'Toutes les expéditions', 'Non', '', '', '', '', '', ''],
+        ['C-003', d(2026, 11, 3), 'Correctif : faille exploitée selon le CERT-FR', 'Messagerie', 'Urgent', 'Tous les salariés, dix minutes', 'Oui', 'Revenir à la copie de 18 h, en trente minutes', '', '', d(2026, 11, 3), 'Réussi', 'DSI']], start=L + 1): exemple(ws, i, v)
+    for r in range(L + 1, F + 1):
+        for c in 'BJK': ws[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+        ws[f'N{r}'] = (f'=IF(C{r}="","",IF(E{r}="","Type à choisir",IF(AND(E{r}<>"Standard",H{r}=""),"Retour arrière à écrire",IF(AND(E{r}<>"Standard",I{r}=""),IF(K{r}<>"",IF(E{r}="Urgent","Examen après coup à faire","Réalisé sans accord"),"En attente d\'accord"),'
+            f'IF(K{r}="","À réaliser",IF(L{r}="","Résultat à noter",IF(M{r}="","À vérifier","Clôturé")))))))')
+    cadre(ws, L + 1, F); liste(ws, ['Standard', 'Normal', 'Majeur', 'Urgent'], f'E{L+1}:E{F}'); liste(ws, ['Oui', 'Non', 'Sans objet'], f'G{L+1}:G{F}'); liste(ws, ['Réussi', 'Partiel', 'Retour arrière'], f'L{L+1}:L{F}'); ws.auto_filter.ref = f'A{L}:N{F}'
+    for v, c in (('Réalisé sans accord', 'FFD6C8'), ('Retour arrière à écrire', 'FFD6C8'), ('Examen après coup à faire', 'FBEBC2'), ('Type à choisir', 'FBEBC2'), ('Clôturé', 'D7F5E3')):
+        ws.conditional_formatting.add(f'N{L+1}:N{F}', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    ty = wb.create_sheet('Types et bilan'); bandeau(ty, 'Types de changement', ref, 0)
+    entetes(ty, L, [('Type', 14), ('Définition', 46), ('Qui approuve', 44), ('Nombre', 10), ('Part', 9), ('Retours arrière', 11)]); ty.freeze_panes = None
+    for k, v in enumerate([['Standard', 'Courant, sans risque notable, méthode approuvée une fois pour toutes', "Personne ; une trace suffit"], ['Normal', "Peut toucher une activité, retour arrière possible", "[Responsable de l'activité et DSI]"],
+        ['Majeur', 'Touche une activité essentielle, ou retour arrière impossible', '[Direction, après avis des services concernés]'], ['Urgent', 'Ne peut pas attendre : panne ou faille exploitée', "[Personne désignée, tout de suite ; examen complet sous cinq jours]"]]):
+        r = L + 1 + k
+        for j, x in enumerate(v, start=1): ty.cell(r, j, x)
+        ty[f'D{r}'] = f'=COUNTIF(Changements!$E${L+1}:$E${F},A{r})'; ty[f'E{r}'] = f'=IF(SUM($D${L+1}:$D${L+4})=0,"",D{r}/SUM($D${L+1}:$D${L+4}))'; ty[f'E{r}'].number_format = '0%'
+        ty[f'F{r}'] = f'=COUNTIFS(Changements!$E${L+1}:$E${F},A{r},Changements!$L${L+1}:$L${F},"Retour arrière")'
+    cadre(ty, L + 1, L + 4)
+    mode_emploi(wb, ref, ["Une ligne par changement, y compris les changements standards et urgents.",
+        "Complétez l'onglet « Types et bilan » avec les personnes qui approuvent chez vous.",
+        "Le retour arrière s'écrit avant l'accord. S'il est impossible, classez le changement comme majeur.",
+        "La colonne Constat signale un changement réalisé sans accord ou un changement urgent à examiner après coup.",
+        "Surveillez la part des changements urgents : si elle monte, cherchez pourquoi.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-10_registre-des-changements.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements()

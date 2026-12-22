@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-10-programme/images/circuit-dun-changement.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2200,2400,2200,2200,2600,3600],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['Demande','Quoi, pourquoi, pour quand'],['Analyse','Qui est touché, comment revenir en arrière'],['Accord','Responsable de l’activité et DSI'],['Réalisation','À l’heure prévue, équipe prévenue'],['Vérification','Avec un utilisateur, puis clôture']].forEach(([t,q],i)=>{const y=16+i*126,v=vu(i),c=i===1?C.ambre:C.teal,f=i===1?C.ambreFonce:C.tealFonce;
+  s+=`<rect x="20" y="${y}" width="440" height="98" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/><circle cx="58" cy="${y+49}" r="22" fill="${mix(C.trait,c,v)}"/>`+txt(58,y+34,String(i+1),{p:'titre',t:28,a:'middle',c:C.encre})+txt(96,y+11,t,{p:'titre',t:26,c:mix(C.gris,'#FFFFFF',v)})+txt(96,y+45,q,{t:18.5,p:'fort',l:350,op:v,c:C.clair});
+  if(i<4)s+=fleche([[240,y+100],[240,y+123]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});});
+ const r=vu(5);if(r>.02)s+=`<g opacity="${r}">`+fleche([[462,569],[504,569],[504,65],[463,65]],{c:C.orange,e:4})+`<g transform="rotate(-90 532 317)">${txt(532,307,'Échec : retour arrière',{t:20,p:'fort',a:'middle',c:C.orange})}</g></g>`;return s;});
+</script></body></html>
