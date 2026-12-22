@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-07-referentiels/images/signaler-un-incident.gif"><script src="../schema.js"></script>
+<script>
+animation(560,620,[2200,2600,2600,3000,3400],(k,u)=>{const vu=i=>k>i?1:k===i?u:0,Y=[60,212,364,516],E=[['Lundi, 9 h','Découverte','L’incident est jugé important',C.orange,C.orangeFonce],['Avant mardi, 9 h','Alerte précoce','Ce que l’on sait déjà, en quelques lignes',C.ambre,C.ambreFonce],['Avant jeudi, 9 h','Notification','Gravité, conséquences, premiers indices',C.ambre,C.ambreFonce],['Un mois après la notification','Rapport final','Cause probable, mesures prises',C.teal,C.tealFonce]];
+ const h=k===0?Y[0]:k>3?Y[3]:Y[k-1]+(Y[k]-Y[k-1])*u;let s=`<line x1="60" y1="${Y[0]}" x2="60" y2="${Y[3]}" stroke="${C.trait}" stroke-width="6"/><line x1="60" y1="${Y[0]}" x2="60" y2="${h}" stroke="${C.orange}" stroke-width="6"/>`;
+ E.forEach(([d,t,q,c,f],i)=>{const v=vu(i),y=Y[i]-46,l=['0','24 h','72 h','1 mois'][i];s+=`<circle cx="60" cy="${Y[i]}" r="38" fill="${mix(C.surface,c,v)}" stroke="${mix(C.gris,c,v)}" stroke-width="2.5"/>`+txt(60,Y[i]-12,l,{p:'titre',t:i===3?21:24,a:'middle',c:v>.5?C.encre:C.doux})
+  +`<rect x="116" y="${y}" width="424" height="112" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(136,y+12,d,{p:'mono',t:18,c:mix(C.gris,c,v)})+txt(136,y+38,t,{p:'titre',t:27,c:mix(C.doux,'#FFFFFF',v)})+txt(136,y+76,q,{t:18.5,p:'fort',op:v,l:395});});return s;});
+</script></body></html>

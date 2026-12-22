@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-07-referentiels/images/cinq-sortes-de-textes.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s=txt(20,12,'OBLIGATOIRE',{p:'mono',t:18,c:C.orange});
+ [['Loi, règlement','Imposé par l’État ou l’Union européenne','Sanction de l’autorité',C.orange,C.orangeFonce],['Contrat','Accepté en signant','Litige, perte du client',C.orange,C.orangeFonce],['Règle interne','Décidée par l’entreprise','Écart en audit, mesure interne',C.ambre,C.ambreFonce],['Norme','Volontaire, sauf loi ou contrat','Pas de certificat',C.teal,C.tealFonce],['Guide','Recommandé','Aucune sanction directe',C.teal,C.tealFonce]].forEach(([t,q,r,c,f],i)=>{const y=42+i*110+(i>2?28:0);
+ s+=`<rect x="20" y="${y}" width="520" height="100" fill="${f}" stroke="${c}" stroke-width="2"/><rect x="20" y="${y}" width="12" height="100" fill="${c}"/>`+txt(50,y+10,t,{p:'titre',t:27,c})+txt(50,y+44,q,{t:18.5,l:470})+txt(50,y+70,r,{t:18.5,p:'fort',c:C.clair,l:470});});
+ return s+txt(20,376,'VOLONTAIRE AU DÉPART',{p:'mono',t:18,c:C.teal});});
+</script></body></html>

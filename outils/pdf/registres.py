@@ -419,5 +419,59 @@ def inventaire_des_actifs():
         "Ce fichier décrit vos points faibles : limitez-en l'accès.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-06_inventaire-des-actifs.xlsx')
 
+def registre_des_exigences():
+    from datetime import date
+    ref = 'NP-REG-07'; wb = Workbook(); ws = wb.active; ws.title = 'Exigences'; L, F = 5, 155
+    bandeau(ws, 'Registre des exigences', ref, 0)
+    entetes(ws, L, [('N°', 8), ('Texte', 28), ('Nature', 16), ('Article ou clause', 16), ("Ce qu'il demande, reformulé en une phrase", 44), ("S'applique ?", 12), ('Pourquoi', 34), ('Responsable (fonction)', 22),
+        ('Mesure en place ou prévue', 36), ('État', 13), ('Preuve', 30), ('Échéance', 12), ('Revu le', 12), ('Constat', 26)])
+    for i, v in enumerate([
+        ['E-001', 'NIS2', 'Loi ou règlement', 'Art. 21, chaîne d\'approvisionnement', 'Les fournisseurs importants ont des exigences de sécurité écrites et suivies', 'À confirmer', "Activité d'expédition de colis, 300 salariés ; textes français attendus", 'Responsable des achats', 'Clause de sécurité dans les contrats', 'Partiel', '3 contrats signés sur 10', date(2027, 6, 30), date(2026, 12, 22)],
+        ['E-002', 'Contrat du client A', 'Contrat', 'Annexe 3', "Tout incident touchant ses données lui est signalé sous 24 heures", 'Oui', 'Contrat signé en 2025', 'RSSI', "Procédure d'incident, numéro d'astreinte", 'Conforme', 'Procédure approuvée, test de mars', '', date(2026, 12, 22)],
+        ['E-003', 'ISO 27001', 'Norme', 'A.5.9', "Un inventaire des actifs est tenu à jour, avec des propriétaires", 'Oui', 'Certification visée en année 3', 'RSSI', 'Inventaire (modèle NP-REG-06)', 'Conforme', 'Inventaire daté de novembre', '', date(2026, 12, 22)],
+        ['E-004', 'DORA', 'Loi ou règlement', 'Art. 2', "Appliquer le règlement aux entités financières", 'Non', "L'entreprise n'est pas une entité financière et n'a pas de client financier", 'RSSI', '', '', '', '', date(2026, 12, 22)]], start=L + 1): exemple(ws, i, v)
+    for r in range(L + 1, F + 1):
+        for c in 'LM': ws[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+        ws[f'N{r}'] = (f'=IF(B{r}="","",IF(F{r}="","Applicabilité à étudier",IF(F{r}="Non",IF(G{r}="","Exclusion à justifier","Non applicable"),IF(H{r}="","Responsable manquant",'
+            f'IF(J{r}="Conforme",IF(K{r}="","Preuve manquante","En ordre"),IF(L{r}="","Échéance à fixer",IF(L{r}<TODAY(),"En retard","En cours")))))))')
+    cadre(ws, L + 1, F); nat = ['Loi ou règlement', 'Contrat', 'Norme', 'Guide', 'Règle interne']
+    liste(ws, nat, f'C{L+1}:C{F}'); liste(ws, ['Oui', 'Non', 'À confirmer'], f'F{L+1}:F{F}'); liste(ws, ['Conforme', 'Partiel', 'Non conforme'], f'J{L+1}:J{F}'); ws.auto_filter.ref = f'A{L}:N{F}'
+    for v, c in (('Applicabilité à étudier', 'FBEBC2'), ('Exclusion à justifier', 'FFD6C8'), ('Responsable manquant', 'FFD6C8'), ('Preuve manquante', 'FFD6C8'), ('Échéance à fixer', 'FBEBC2'), ('En retard', 'FFD6C8'), ('En ordre', 'D7F5E3')):
+        ws.conditional_formatting.add(f'N{L+1}:N{F}', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    sy = wb.create_sheet('Synthèse'); bandeau(sy, 'Synthèse pour la direction', ref, 0)
+    entetes(sy, L, [('Nature du texte', 28), ('Exigences applicables ou à confirmer', 18), ('Conformes', 13), ('Partielles', 13), ('Non conformes', 14), ('État à renseigner', 14), ('Part conforme', 13)]); sy.freeze_panes = None
+    X = lambda c: f'Exigences!${c}${L+1}:${c}${F}'
+    for k, n in enumerate(nat + ['Total']):
+        r = L + 1 + k; sy.cell(r, 1, n)
+        if n == 'Total':
+            for c in 'BCDEF': sy[f'{c}{r}'] = f'=SUM({c}{L+1}:{c}{r-1})'
+        else:
+            sy[f'B{r}'] = f'=COUNTIFS({X("C")},A{r},{X("F")},"Oui")+COUNTIFS({X("C")},A{r},{X("F")},"À confirmer")'
+            for c, e in (('C', 'Conforme'), ('D', 'Partiel'), ('E', 'Non conforme')): sy[f'{c}{r}'] = f'=COUNTIFS({X("C")},A{r},{X("F")},"Oui",{X("J")},"{e}")+COUNTIFS({X("C")},A{r},{X("F")},"À confirmer",{X("J")},"{e}")'
+            sy[f'F{r}'] = f'=B{r}-C{r}-D{r}-E{r}'
+        sy[f'G{r}'] = f'=IF(B{r}=0,"",C{r}/B{r})'; sy[f'G{r}'].number_format = '0%'
+    cadre(sy, L + 1, L + 6)
+    co = wb.create_sheet('Correspondances'); bandeau(co, 'Une mesure, plusieurs textes', ref, 0)
+    entetes(co, L, [('Notre mesure', 40), ('NIS2, article 21 (domaine)', 34), ('ISO 27001, annexe A', 20), ('Autre texte ou client', 30), ('Exigence la plus stricte', 34), ('Preuve commune', 34)])
+    for i, v in enumerate([['Second facteur sur les accès à distance', 'Authentification à plusieurs facteurs', 'A.8.5', 'Questionnaire du client A', '', 'Rapport mensuel des comptes'],
+        ['Sauvegardes testées chaque trimestre', "Continuité d'activité", 'A.8.13', 'Contrat du client A : test annuel', 'Notre règle : chaque trimestre', 'Compte rendu de test'],
+        ['Inventaire des actifs', 'Gestion des actifs', 'A.5.9', '', '', 'Inventaire daté'],
+        ['Clauses chez les fournisseurs', "Chaîne d'approvisionnement", 'A.5.19, A.5.20', '', '', 'Contrats signés'],
+        ['Session annuelle de sensibilisation', 'Hygiène informatique et formation', 'A.6.3', '', '', 'Liste des participants']], start=L + 1): exemple(co, i, v)
+    cadre(co, L + 1, 60)
+    ve = wb.create_sheet('Veille'); bandeau(ve, 'Journal de veille', ref, 0)
+    entetes(ve, L, [('Date', 12), ('Texte ou information', 44), ('Source', 28), ('Sommes-nous concernés ?', 16), ('Conséquence pour nous', 40), ('Suite donnée, responsable', 34), ('À revoir le', 12)])
+    exemple(ve, L + 1, [date(2026, 12, 15), 'Adoption définitive de la loi Résilience par le Parlement', 'Site du Sénat', 'À confirmer', "Décrets attendus ; note d'analyse déjà rédigée", 'RSSI : point au comité de direction', date(2027, 1, 31)])
+    for r in range(L + 1, 61):
+        for c in 'AG': ve[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+    cadre(ve, L + 1, 60); liste(ve, ['Oui', 'Non', 'À confirmer'], f'D{L+1}:D60')
+    mode_emploi(wb, ref, ["Une ligne par exigence, reformulée en une phrase que l'on peut confier à une personne. Ne recopiez pas le texte des normes : il est protégé.",
+        "Gardez aussi les textes qui ne vous concernent pas, avec la raison : la question reviendra.",
+        "La colonne Constat signale une exclusion sans raison, une preuve absente ou une date dépassée.",
+        "L'onglet Synthèse compte les exigences par nature de texte. Il sert au point avec la direction.",
+        "L'onglet Correspondances relie chaque mesure aux textes auxquels elle répond, pour ne constituer la preuve qu'une fois.",
+        "Vérifiez les articles dans les textes officiels, et demandez l'avis d'un juriste pour les questions d'interprétation.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-07_registre-des-exigences.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences()

@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-07-referentiels/images/la-famille-iso.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s=`<rect x="20" y="16" width="520" height="148" fill="${C.tealFonce}" stroke="${C.teal}" stroke-width="4"/>`+txt(280,30,'ISO 27001',{p:'titre',t:38,a:'middle',c:C.teal})+txt(280,82,'Les exigences du système de management',{t:20,p:'fort',a:'middle',l:490})+txt(280,120,'CERTIFIABLE',{p:'mono',t:18,a:'middle',c:C.teal});
+ s+=`<path d="M280 166V196M105 196H455" stroke="${C.clair}" stroke-width="3" fill="none"/>`;
+ [['27002','Comment appliquer les mesures'],['27005','Comment gérer les risques'],['27014','Comment gouverner']].forEach(([n,q],i)=>{const x=20+i*177,m=x+83;s+=fleche([[m,196],[m,228]],{c:C.clair,e:3})+`<rect x="${x}" y="232" width="166" height="176" fill="${C.surface}" stroke="${C.ambre}" stroke-width="2"/>`+txt(m,246,n,{p:'titre',t:32,a:'middle',c:C.ambre})+txt(m,294,q,{t:19,p:'fort',a:'middle',l:145})+txt(m,374,'GUIDE',{p:'mono',t:18,a:'middle',c:C.clair});});
+ return s+`<rect x="20" y="452" width="520" height="148" fill="${C.surface}" stroke="${C.teal}" stroke-width="2"/>`+txt(280,466,'ISO 22301',{p:'titre',t:32,a:'middle',c:'#fff'})+txt(280,512,'La continuité d’activité, avec la même structure',{t:19,p:'fort',a:'middle',l:490})+txt(280,554,'CERTIFIABLE',{p:'mono',t:18,a:'middle',c:C.teal});});
+</script></body></html>

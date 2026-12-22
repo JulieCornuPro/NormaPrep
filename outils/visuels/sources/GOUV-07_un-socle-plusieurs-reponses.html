@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-07-referentiels/images/un-socle-plusieurs-reponses.gif"><script src="../schema.js"></script>
+<script>
+animation(560,620,[2200,2200,2200,2200,2400,3600],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s=`<rect x="20" y="16" width="520" height="116" fill="${C.tealFonce}" stroke="${C.teal}" stroke-width="4"/>`+txt(280,30,'UNE MESURE',{p:'mono',t:18,a:'middle',c:C.teal})+txt(280,56,'Second facteur sur les accès à distance',{p:'titre',t:27,a:'middle',l:490})+txt(280,96,'42 comptes sur 42',{t:19,a:'middle',c:C.clair})+`<line x1="50" y1="134" x2="50" y2="482" stroke="${C.trait}" stroke-width="4"/>`;
+ [['NIS2, article 21','Authentification à plusieurs facteurs'],['ISO 27001, mesure A.8.5','Authentification sécurisée'],['Guide d’hygiène de l’ANSSI','Authentification forte'],['Questionnaire d’un client','« Protégez-vous les accès distants ? »']].forEach(([t,q],i)=>{const y=152+i*90,v=vu(i+1);
+  s+=`<path d="M50 ${y+38}H${50+44*v}" stroke="${C.teal}" stroke-width="4"/><rect x="96" y="${y}" width="444" height="78" fill="${mix(C.fond,C.surface,v)}" stroke="${mix(C.trait,C.ambre,v)}" stroke-width="${k===i+1?4:2}"/>`+txt(114,y+9,t,{p:'titre',t:24,c:mix(C.gris,'#FFFFFF',v)})+txt(114,y+43,q,{t:18.5,op:v,l:360,c:C.clair})
+  +`<path d="M494 ${y+40}l10 11l18 -23" fill="none" stroke="${C.teal}" stroke-width="5" opacity="${v}"/>`;});
+ const v=vu(5);return s+`<rect x="20" y="524" width="520" height="80" fill="${mix(C.fond,C.ambreFonce,v)}" stroke="${mix(C.trait,C.ambre,v)}" stroke-width="2"/>`+txt(280,536,'UNE SEULE PREUVE',{p:'mono',t:18,a:'middle',c:C.ambre,op:v})+txt(280,563,'Le rapport mensuel des comptes',{t:21,p:'fort',a:'middle',op:v,l:490});});
+</script></body></html>

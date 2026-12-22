@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-07",
+  "titre": "Référentiels et réglementations",
+  "resume": "Distinguer ce qui est obligatoire de ce qui est utile, se repérer dans NIS2, DORA, l'ISO 27001 et les guides de l'ANSSI, puis choisir son cadre.",
+  "niveau": 2,
+  "seuil": 80,
+  "prerequis": ["GOUV-01", "GOUV-05"]
+}
