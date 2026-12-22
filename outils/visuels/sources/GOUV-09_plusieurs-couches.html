@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-09-mesures/images/plusieurs-couches.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2000,2200,2200,2200,2800,3600],(k,u)=>{const E=[['Filtre de messagerie','Le courriel piégé passe'],['Salarié','Pressé, il clique'],['Antivirus','Programme inconnu, il se lance'],['Réseau segmenté','Aucun chemin vers les serveurs'],['Sauvegardes isolées','Intactes, prêtes à servir']];let s=txt(50,8,'ATTAQUE',{p:'mono',t:18,a:'middle',c:C.orange});
+ const Y=i=>40+i*122,fin=k>=4?Y(3)-4:k===0?Y(0)-6+0*u:Y(k-1)+(Y(k)-Y(k-1))*u-4,dep=30;
+ E.forEach(([t,q],i)=>{const passe=i<3&&(k>i+1||(k===i+1&&u>.5)),tient=i===3&&(k>4||(k===4&&u>.4)),sauf=i===4&&k>=5;const v=sauf?u:1,c=passe?C.orange:tient||sauf?C.teal:C.gris,f=passe?C.orangeFonce:tient||sauf?mix(C.fond,C.tealFonce,v):C.surface;
+  s+=`<rect x="20" y="${Y(i)}" width="520" height="98" fill="${f}" stroke="${c}" stroke-width="${tient?5:2.5}"/>`+txt(96,Y(i)+14,t,{p:'titre',t:27,c:passe||tient||sauf?'#FFFFFF':C.doux})+(passe||tient||sauf?txt(96,Y(i)+54,q,{t:19.5,p:'fort',c:C.clair,l:420,op:v}):'');});
+ const cx=50;s+=`<line x1="${cx}" y1="${dep}" x2="${cx}" y2="${fin-10}" stroke="${C.orange}" stroke-width="7"/><polygon points="${cx-14},${fin-14} ${cx+14},${fin-14} ${cx},${fin+4}" fill="${C.orange}"/>`;
+ if(k>4||(k===4&&u>.4))s+=`<path d="M36 ${Y(3)+34}l28 28m0 -28l-28 28" stroke="${C.teal}" stroke-width="6"/>`;return s;});
+</script></body></html>

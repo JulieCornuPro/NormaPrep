@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-09-mesures/images/evaluer-corriger-reevaluer.gif"><script src="../schema.js"></script>
+<script>
+animation(560,620,[3000,3200,4200],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['1','Évaluer','40 comptes protégés sur 42',42,40,C.orange,C.orangeFonce],['2','Corriger','Les 2 comptes, et la procédure qui oubliait les prestataires',0,0,C.ambre,C.ambreFonce],['3','Réévaluer','45 sur 45, nouveaux prestataires compris',45,45,C.teal,C.tealFonce]].forEach(([n,t,q,N,ok,c,f],i)=>{const y=[16,240,412][i],h=[192,140,192][i],v=vu(i);
+  s+=`<rect x="20" y="${y}" width="520" height="${h}" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/><circle cx="62" cy="${y+44}" r="24" fill="${mix(C.trait,c,v)}"/>`+txt(62,y+29,n,{p:'titre',t:30,a:'middle',c:C.encre})+txt(104,y+14,t,{p:'titre',t:28,c:mix(C.gris,c,v)})+txt(104,y+54,q,{t:20,p:'fort',op:v,l:420});
+  for(let j=0;j<N;j++){const a=j<N*v,x=46+(j%23)*20.8,Y=y+(N>42?104:104)+Math.floor(j/23)*32;s+=`<rect x="${x}" y="${Y}" width="15" height="22" fill="${a?(j<ok?C.teal:C.orange):C.trait}"/>`;}
+  if(i<2)s+=fleche([[280,y+h+3],[280,y+h+29]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});});return s;});
+</script></body></html>

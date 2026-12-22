@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-09-mesures/images/du-risque-a-la-preuve.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>[['RISQUE','Un escroc envoie de fausses coordonnées bancaires au nom d’un fournisseur',C.orange,C.orangeFonce],['OBJECTIF','Aucun changement sans confirmation par un moyen que l’escroc ne contrôle pas',C.ambre,C.ambreFonce],['MESURE','Rappeler le fournisseur au numéro déjà connu',C.teal,C.tealFonce],['PREUVE','Journal des rappels comparé chaque trimestre aux coordonnées modifiées',C.clair,C.surface]].map(([m,t,c,f],i)=>{const y=16+i*156;
+ return`<rect x="20" y="${y}" width="520" height="124" fill="${f}" stroke="${c}" stroke-width="2.5"/>`+txt(42,y+16,m,{p:'mono',t:20,c})+txt(42,y+50,t,{t:21,p:'fort',l:480})+(i<3?fleche([[280,y+126],[280,y+153]],{c:C.clair,e:3.5}):'');}).join(''));
+</script></body></html>

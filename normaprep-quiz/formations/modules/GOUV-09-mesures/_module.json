@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-09",
+  "titre": "Choisir et évaluer les mesures",
+  "resume": "Combiner les bonnes mesures, les choisir pour un risque précis et vérifier, preuves à l'appui, qu'elles tiennent leurs promesses.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": ["GOUV-03", "GOUV-08"]
+}

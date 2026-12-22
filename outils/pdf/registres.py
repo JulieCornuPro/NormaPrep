@@ -473,5 +473,50 @@ def registre_des_exigences():
         "Vérifiez les articles dans les textes officiels, et demandez l'avis d'un juriste pour les questions d'interprétation.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-07_registre-des-exigences.xlsx')
 
+def registre_des_mesures():
+    from datetime import date
+    ref = 'NP-REG-08'; wb = Workbook(); ws = wb.active; ws.title = 'Mesures'; L, F = 5, 125
+    bandeau(ws, 'Registre des mesures de sécurité', ref, 0)
+    entetes(ws, L, [('N°', 8), ('Mesure', 34), ('Risque(s) visé(s)', 16), ('Objectif : le résultat attendu', 42), ('Moment', 13), ('Nature', 15), ('Responsable (fonction)', 22), ('Statut', 14),
+        ('Tâche régulière', 28), ('Preuve attendue', 32), ('Dernière évaluation', 12), ('Conclusion', 14), ('Fréquence (mois)', 11), ('Prochaine évaluation', 12), ('Constat', 28)])
+    for i, v in enumerate([
+        ['M-001', 'Second facteur sur les accès à distance', 'R1', "Un mot de passe volé ne suffit pas pour entrer dans le réseau", 'Prévenir', 'Technique', 'DSI', 'En service', 'Contrôle mensuel des comptes couverts', 'Extrait daté des comptes', date(2026, 11, 30), 'Partielle', 6],
+        ['M-002', 'Sauvegardes isolées et testées', 'R1', "Les expéditions redémarrent en moins de 24 heures", 'Corriger', 'Technique', 'DSI', 'En service', 'Test de restauration chaque trimestre', 'Compte rendu de test', date(2026, 10, 3), 'Efficace', 3],
+        ['M-003', 'Rappel des fournisseurs avant tout changement de coordonnées bancaires', 'R7', 'Aucun changement appliqué sans confirmation par un moyen fiable', 'Prévenir', 'Organisation', 'Directeur financier', 'En service', 'Journal des rappels', 'Journal comparé aux changements', '', '', 6],
+        ['M-004', "Lecture des alertes de sécurité", 'R1', "Une attaque est repérée dans la journée", 'Détecter', 'Organisation', '', 'Prévue', '', '', '', '', 6]], start=L + 1): exemple(ws, i, v)
+    for r in range(L + 1, F + 1):
+        for c in 'KN': ws[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+        ws[f'N{r}'] = f'=IF(OR(K{r}="",M{r}=""),"",EDATE(K{r},M{r}))'
+        ws[f'O{r}'] = (f'=IF(OR(B{r}="",H{r}="Retirée"),"",IF(C{r}="","Aucun risque visé",IF(G{r}="","Responsable manquant",IF(H{r}<>"En service","À mettre en service",IF(J{r}="","Preuve à définir",'
+            f'IF(K{r}="","Jamais évaluée",IF(N{r}<TODAY(),"Évaluation en retard",IF(L{r}="Efficace","En ordre","Correction à suivre"))))))))')
+    cadre(ws, L + 1, F)
+    for c, v in (('E', ['Prévenir', 'Détecter', 'Corriger', 'Dissuader']), ('F', ['Organisation', 'Personnes', 'Technique', 'Locaux']), ('H', ['Prévue', 'En cours', 'En service', 'Retirée']), ('L', ['Efficace', 'Partielle', 'Sous condition', 'Inefficace'])): liste(ws, v, f'{c}{L+1}:{c}{F}')
+    ws.auto_filter.ref = f'A{L}:O{F}'
+    def teintes(w, plage, couples):
+        for v, c in couples: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    teintes(ws, f'O{L+1}:O{F}', (('Aucun risque visé', 'FFD6C8'), ('Responsable manquant', 'FFD6C8'), ('Preuve à définir', 'FFD6C8'), ('Évaluation en retard', 'FFD6C8'), ('Jamais évaluée', 'FBEBC2'), ('Correction à suivre', 'FBEBC2'), ('À mettre en service', 'E7EAF0'), ('En ordre', 'D7F5E3')))
+    teintes(ws, f'L{L+1}:L{F}', (('Efficace', 'D7F5E3'), ('Partielle', 'FBEBC2'), ('Sous condition', 'FBEBC2'), ('Inefficace', 'FFD6C8')))
+    co = wb.create_sheet('Couverture'); bandeau(co, 'Couverture : où sont les trous ?', ref, 0)
+    entetes(co, L, [('Mesures en service', 24)] + [(m, 14) for m in ('Prévenir', 'Détecter', 'Corriger', 'Dissuader')] + [('Total', 12)]); co.freeze_panes = None
+    for k, n in enumerate(['Organisation', 'Personnes', 'Technique', 'Locaux', 'Total']):
+        r = L + 1 + k; co.cell(r, 1, n)
+        for c in 'BCDE': co[f'{c}{r}'] = f'=SUM({c}{L+1}:{c}{r-1})' if n == 'Total' else f'=COUNTIFS(Mesures!$F${L+1}:$F${F},$A{r},Mesures!$E${L+1}:$E${F},{c}${L},Mesures!$H${L+1}:$H${F},"En service")'
+        co[f'F{r}'] = f'=SUM(B{r}:E{r})'
+    cadre(co, L + 1, L + 5); co.conditional_formatting.add(f'B{L+1}:E{L+4}', CellIsRule(operator='equal', formula=['0'], fill=PatternFill('solid', fgColor='FFD6C8')))
+    ac = wb.create_sheet('Actions'); bandeau(ac, 'Actions correctives', ref, 0)
+    entetes(ac, L, [('N°', 8), ('Mesure (n°)', 11), ('Constat', 38), ('Cause', 38), ('Action immédiate', 34), ('Action sur la cause', 34), ('Niveau de risque', 11), ('Responsable (fonction)', 20), ('Échéance', 12), ('Preuve de clôture', 32), ('Clôturée le', 12), ('Constat de suivi', 20)])
+    exemple(ac, L + 1, ['A-001', 'M-001', 'Deux comptes de prestataires sans second facteur', "La procédure d'ouverture ne parle que des salariés", 'Suspendre puis rouvrir avec un second facteur', 'Ajouter les prestataires à la procédure', 'Élevé', 'DSI', date(2027, 1, 31), 'Extrait des comptes et procédure mise à jour', ''])
+    for r in range(L + 1, 86):
+        for c in 'IK': ac[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+        ac[f'L{r}'] = f'=IF(C{r}="","",IF(K{r}<>"",IF(J{r}="","Preuve manquante","Clôturée"),IF(OR(H{r}="",I{r}=""),"À attribuer",IF(I{r}<TODAY(),"En retard","En cours"))))'
+    cadre(ac, L + 1, 85); liste(ac, ['Faible', 'Moyen', 'Élevé'], f'G{L+1}:G85'); teintes(ac, f'L{L+1}:L85', (('Preuve manquante', 'FFD6C8'), ('En retard', 'FFD6C8'), ('À attribuer', 'FBEBC2'), ('Clôturée', 'D7F5E3')))
+    mode_emploi(wb, ref, ["Commencez par les mesures qui réduisent vos risques les plus élevés. Une vingtaine suffit au départ.",
+        "Reprenez les numéros du registre des risques. Une mesure sans risque visé est à justifier ou à retirer.",
+        "Écrivez l'objectif sans nommer d'outil : il servira de critère à l'évaluation.",
+        "L'onglet Couverture compte les mesures en service par moment et par nature. Une case à zéro pose une question, elle ne crée pas une obligation.",
+        "Une conclusion autre que « Efficace » appelle une ligne dans l'onglet Actions, avec la cause et pas seulement le constat.",
+        "Les seuils et fréquences sont à adapter à vos risques. Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-08_registre-des-mesures.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures()

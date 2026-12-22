@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-09-mesures/images/grille-des-mesures.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{const N=[['Organisation',C.teal],['Technique',C.ambre],['Locaux',C.clair]],T=[['PRÉVENIR',['Deux signatures par sortie','Sortie bloquée sans bon','Quai fermé la nuit']],['DÉTECTER',[null,'Alarme si le quai s’ouvre la nuit','Caméras, si on les regarde']],['CORRIGER',['Plainte et assurance','Traceur sur la palette','Serrures changées']]];let s='';
+ N.forEach(([n,c],j)=>s+=txt(20+j*177+83,14,n,{p:'titre',t:25,a:'middle',c}));
+ T.forEach(([m,q],i)=>{const y=54+i*192;s+=txt(20,y,m,{p:'mono',t:18,c:C.orange});q.forEach((x,j)=>{const X=20+j*177,Y=y+28;
+  s+=x?`<rect x="${X}" y="${Y}" width="166" height="138" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/><rect x="${X}" y="${Y}" width="166" height="7" fill="${N[j][1]}"/>`+txt(X+83,Y+(145-haut(x,142,'fort',19.5))/2,x,{t:19.5,p:'fort',a:'middle',l:142}):
+  `<rect x="${X}" y="${Y}" width="166" height="138" fill="${C.orangeFonce}" stroke="${C.orange}" stroke-width="3" stroke-dasharray="8 6"/>`+txt(X+83,Y+30,'?',{p:'titre',t:42,a:'middle',c:C.orange})+txt(X+83,Y+90,'Personne',{t:19.5,p:'fort',a:'middle',c:C.orange});});});return s;});
+</script></body></html>
