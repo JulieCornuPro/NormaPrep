@@ -12,8 +12,6 @@ Au début de ce parcours, la PME de logistique découvrait un matin que ses cami
 
 Une faiblesse demeurait. La salle informatique était en zone inondable. L'analyse des risques l'avait noté, et la direction avait reporté le déménagement d'un an. Le compte rendu porte sa signature et la date. Elle assume ce choix, et vote les travaux.
 
-Le reste a tenu, grâce au travail des mois précédents.
-
 | Le jour de la crue | Préparé par |
 |---|---|
 | La direction décide en dix minutes | Gouvernance, rôles, comités (GOUV-01 et 02) |
@@ -26,15 +24,13 @@ Le reste a tenu, grâce au travail des mois précédents.
 
 ## Cinq questions pour votre entreprise
 
-Si vous ne deviez garder qu'une chose de ce parcours, prenez ces questions. Posez-les lundi.
-
 1. Qui décide, et qui le remplace ?
 2. Qu'est-ce qui ne peut pas s'arrêter plus d'une journée ?
 3. Quels risques avons-nous acceptés, et qui a signé ?
 4. Quand avons-nous restauré pour la dernière fois ?
 5. Qu'avons-nous promis à nos clients et aux autorités, et pouvons-nous le prouver ?
 
-Une réponse hésitante vous indique le module à rouvrir.
+Posez-les lundi. Une réponse hésitante vous indique le module à rouvrir.
 
 ## Votre plan pour les trente prochains jours
 
@@ -47,9 +43,7 @@ Une réponse hésitante vous indique le module à rouvrir.
 
 ## La suite du parcours
 
-Le tronc commun donne la vue d'ensemble. Les spécialisations approfondissent un métier : mettre en place ou auditer un système ISO 27001, gérer les risques avec l'ISO 27005 ou EBIOS RM, sécuriser les applications. Elles supposent connus les mots et les réflexes acquis ici.
-
-Choisissez celle qui sert votre prochaine décision. Les autres peuvent attendre.
+Le tronc commun donne la vue d'ensemble. Les spécialisations approfondissent un métier : mettre en place ou auditer un système ISO 27001, gérer les risques avec l'ISO 27005 ou EBIOS RM, sécuriser les applications. Elles supposent connus les mots et les réflexes acquis ici. Commencez par celle qui sert votre prochaine décision.
 
 :::retenir
 La gouvernance se juge le jour où tout se dérègle, et elle se construit les autres jours. Posez les cinq questions, choisissez une activité, restaurez un fichier et demandez une décision. Puis recommencez le trimestre suivant.
