@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-08-risque/images/synthese-direction.png"><script src="../schema.js"></script>
+<script>
+schema(560,800,()=>{const N=['EEEE','MMEE','FMME','FFFM'],K={E:[C.orangeFonce,C.orange],M:[C.ambreFonce,C.ambre],F:[C.vertFonce,C.vert]},c=52;
+ let s=txt(20,12,'Risques numériques',{p:'titre',t:30,c:'#fff'})+txt(20,48,'Synthèse pour le comité de direction (exemple fictif)',{t:18,c:C.clair,l:520});
+ const carte=(x,t,R)=>{let g=txt(x+2*c,92,t,{p:'fort',t:18,a:'middle'});N.forEach((l,j)=>[...l].forEach((n,i)=>g+=`<rect x="${x+i*c+1.5}" y="${122+j*c+1.5}" width="${c-3}" height="${c-3}" fill="${K[n][0]}" stroke="${K[n][1]}" stroke-width="1.5"/>`));
+  R.forEach(([n,G,V])=>{const X=x+(V-.5)*c,Y=122+(4-G+.5)*c;g+=`<circle cx="${X}" cy="${Y}" r="17" fill="#fff"/>`+txt(X,Y-7,'R'+n,{p:'fort',t:16,a:'middle',c:C.fond});});return g+txt(x+2*c,338,'Vraisemblance →',{t:16,a:'middle',c:C.clair});};
+ s+=carte(48,'Avant traitement',[[1,4,3],[2,3,3],[3,2,4]])+carte(320,'Aujourd’hui',[[1,3,2],[2,3,3],[3,2,2]]);
+ [30,302].forEach(x=>s+=`<g transform="rotate(-90 ${x} 226)">${txt(x,219,'Gravité →',{t:16,a:'middle',c:C.clair})}</g>`);
+ s+=fleche([[266,226],[288,226]],{c:C.teal,e:3});
+ [['E','Élevé'],['M','Moyen'],['F','Faible']].forEach(([n,t],i)=>s+=`<rect x="${140+i*105}" y="371" width="16" height="16" fill="${K[n][0]}" stroke="${K[n][1]}" stroke-width="1.5"/>`+txt(163+i*105,372,t,{t:16,c:C.clair}));
+ s+=txt(20,406,'R1 rançongiciel · R2 fournisseur unique · R3 hameçonnage',{t:16.5,l:530,c:C.texte});
+ [['1','risque élevé','▼ 3 au départ',C.vert],['2','actions en retard','▲ 1 au dernier point',C.orange],['20 h','pour tout restaurer','▼ objectif : 24 h',C.vert]].forEach(([n,t,e,k],i)=>{const x=20+i*177;s+=`<rect x="${x}" y="444" width="166" height="140" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(x+83,460,n,{p:'titre',t:42,a:'middle',c:'#fff'})+txt(x+83,512,t,{p:'fort',t:16.5,a:'middle',l:156})+txt(x+83,545,e,{t:15.5,a:'middle',c:k,l:160});});
+ s+=`<rect x="20" y="606" width="520" height="176" fill="${C.tealFonce}" stroke="${C.teal}" stroke-width="2"/>`+txt(40,622,'Décisions attendues aujourd’hui',{p:'titre',t:26,c:C.teal})
+ +txt(40,662,'1.',{p:'fort',t:18})+txt(64,662,'R2 : financer un second fournisseur (25 000 €), ou accepter le risque jusqu’au 30 juin.',{t:18,l:455})
+ +txt(40,716,'2.',{p:'fort',t:18})+txt(64,716,'Actions en retard : fixer une nouvelle échéance, ou renforcer l’équipe pendant deux mois.',{t:18,l:455});return s;});
+</script></body></html>

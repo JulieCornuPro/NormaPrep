@@ -23,9 +23,7 @@ Elle poursuit avec une approche **par scénarios** : on imagine comment un attaq
 | 4. Scénarios opérationnels | Concrètement, comment l'attaque se déroulerait-elle ? | Modes opératoires techniques, vraisemblance de chaque scénario | Responsable de la sécurité, DSI, experts techniques |
 | 5. Traitement du risque | Que décide-t-on ? | Stratégie de traitement, mesures retenues, risques résiduels, plan d'amélioration continue de la sécurité, cadre de suivi | Direction, métiers, responsable de la sécurité, DSI |
 
-:::a-faire Schéma
-Les cinq ateliers en frise, avec pour chacun une icône, sa question et son livrable principal. Faire apparaître les deux boucles : le cycle stratégique (ateliers 1 à 3 et 5) et le cycle opérationnel (ateliers 4 et 5).
-:::
+![Les cinq ateliers EBIOS RM avec leur question et leur résultat. Le cycle stratégique reprend toute l'étude, le cycle opérationnel les ateliers 4 et 5](../images/ateliers-ebios-rm.png "Les cinq ateliers et les deux rythmes de mise à jour")
 
 ## Où la direction est indispensable
 
@@ -42,7 +40,7 @@ Entre les deux, la direction n'a pas à assister aux ateliers techniques, mais e
 La méthode distingue un **cycle stratégique**, qui revoit le cadrage, la menace et les scénarios stratégiques à un rythme pluriannuel, et un **cycle opérationnel**, plus fréquent, qui actualise les scénarios techniques et le suivi des mesures. Le guide de l'ANSSI donne des ordres de grandeur pour ces deux rythmes ; l'essentiel est de les fixer dès le départ et de déclencher une revue en cas de changement important.
 
 :::a-faire Vérification
-Citer les rythmes indicatifs des cycles stratégique et opérationnel tels qu'ils figurent dans la version en vigueur du guide EBIOS Risk Manager, avec le lien vers la page de l'ANSSI.
+Citer les rythmes indicatifs des cycles stratégique et opérationnel et les ateliers que chacun reprend, tels qu'ils figurent dans la version en vigueur du guide EBIOS Risk Manager, avec le lien vers la page de l'ANSSI. Contrôler que le schéma ci-dessus y correspond.
 :::
 
 ## Ce que le décideur doit demander à la fin

@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-05-politique/images/socle-et-complements.png"><script src="../schema.js"></script>
+<script>
+schema(560,520,()=>{let s=txt(280,14,'Chaque entité ajoute ses propres exigences',{p:'fort',t:18,a:'middle',l:520});
+ [['Filiale française','NIS2, entité|essentielle'],['Services financiers','DORA'],['Filiale hors UE','Loi locale']].forEach(([t,d],i)=>{const x=20+i*178;
+  s+=boite(x,54,164,176,t,d,{f:C.tealFonce,b:C.teal,t:18,tt:23,m:12});
+  s+=`<circle cx="${x+82}" cy="265" r="17" fill="${C.teal}"/><path d="M${x+74} 265h16M${x+82} 257v16" stroke="${C.encre}" stroke-width="3.5"/>`;});
+ s+=`<line x1="0" y1="306" x2="560" y2="306" stroke="${C.ambre}" stroke-width="3" stroke-dasharray="9 6"/>`+txt(280,320,'Aucune entité ne descend sous cette ligne',{p:'fort',t:18,a:'middle',c:C.ambre,l:520});
+ return s+boite(20,356,520,144,'Socle commun du groupe','Les mêmes règles minimales pour toutes les entités, fixées par le siège',{f:C.teal,b:C.teal,ct:C.encre,c:C.encre,tt:30,t:19});});
+</script></body></html>

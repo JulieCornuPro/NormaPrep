@@ -43,9 +43,7 @@ L'ISO 27001 (clause 7.5) encadre toute « information documentée ». Pour une p
 
 Ce dernier point est souvent négligé. Après un incident ou lors d'un litige, la question posée sera : **quelle version s'appliquait à telle date, et qui l'avait approuvée ?** Seul un historique tenu permet d'y répondre.
 
-:::a-faire Schéma
-Frise du cycle de vie d'une politique sur trois ans : approbation de la version 1.0, revue annuelle sans changement, révision 1.1 déclenchée par un incident, revue annuelle, version 2.0 après l'entrée dans le champ de NIS2. Faire figurer les versions archivées sous la frise.
-:::
+![Sur trois ans : version 1.0 approuvée, revue annuelle sans changement, version 1.1 après un incident majeur, revue annuelle, version 2.0 après l'entrée dans le champ de NIS2. Les versions 1.0 et 1.1 sont archivées](../images/frise-des-versions.png "Trois ans de la vie d'une politique")
 
 :::retenir
 Une politique se revoit à intervalles planifiés et à chaque changement important, sur quatre critères : pertinence, exactitude, exhaustivité, clarté. Chaque version est identifiée, approuvée et archivée, pour pouvoir prouver quelle règle s'appliquait à une date donnée.

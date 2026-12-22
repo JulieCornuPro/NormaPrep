@@ -38,9 +38,7 @@ L'ISO 27001 (mesure A.5.1) demande que le personnel et les parties intéressées
 
 Deux indicateurs simples suivent l'efficacité de la diffusion : la part des salariés qui ont accusé réception de la version en vigueur, et le délai moyen entre une arrivée et cet accusé de réception.
 
-:::a-faire Schéma
-Circuit de vie d'une nouvelle version : rédaction, consultation des métiers, approbation par la direction, publication, accusé de réception, sensibilisation. Faire apparaître les preuves produites à chaque étape (compte rendu, signature, journal de suivi).
-:::
+![Six étapes et leurs preuves : rédaction, consultation des métiers, approbation par la direction, publication, accusé de réception, sensibilisation](../images/circuit-dapprobation.png "Le circuit d'une nouvelle version, et la preuve gardée à chaque étape")
 
 :::retenir
 Approuver, publier, faire accuser réception : trois étapes qui laissent chacune une trace. Ces traces sont ce que l'auditeur demandera.

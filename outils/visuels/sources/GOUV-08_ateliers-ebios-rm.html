@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-08-risque/images/ateliers-ebios-rm.png"><script src="../schema.js"></script>
+<script>
+schema(560,700,()=>{const E=[['Cadrage et socle','Que protège-t-on ?','Événements redoutés'],['Sources de risque','Qui pourrait attaquer, pour quoi ?','Couples source / objectif'],['Scénarios stratégiques','Par quels chemins ?','Carte de l’écosystème'],['Scénarios opérationnels','Comment, concrètement ?','Vraisemblance des attaques'],['Traitement du risque','Que décide-t-on ?','Plan et risques résiduels']];let s='';
+ E.forEach(([t,q,l],i)=>{const y=14+i*136,d=i===0||i===4;s+=`<rect x="20" y="${y}" width="410" height="112" fill="${d?C.tealFonce:C.surface}" stroke="${d?C.teal:C.gris}" stroke-width="2"/><circle cx="58" cy="${y+56}" r="24" fill="${d?C.teal:C.gris}"/>`+txt(58,y+45,String(i+1),{p:'titre',t:28,a:'middle',c:d?C.encre:'#fff'})+txt(98,y+15,t,{p:'titre',t:25,c:'#fff',l:320})+txt(98,y+47,q,{t:18,l:320})+txt(98,y+77,'→ '+l,{p:'fort',t:17.5,c:C.teal,l:320});if(i<4)s+=fleche([[225,y+113],[225,y+134]]);});
+ const ac=(x,a,b,c,t)=>`<path d="M${x-10} ${a}h10v${b-a}h-10" fill="none" stroke="${c}" stroke-width="3"/><g transform="rotate(90 ${x+20} ${(a+b)/2})">${txt(x+20,(a+b)/2-8,t,{p:'mono',t:19,a:'middle',c,l:600})}</g>`;
+ s+=ac(452,424,668,C.ambre,'CYCLE OPÉRATIONNEL')+ac(512,16,668,C.teal,'CYCLE STRATÉGIQUE : TOUTE L’ÉTUDE');return s;});
+</script></body></html>

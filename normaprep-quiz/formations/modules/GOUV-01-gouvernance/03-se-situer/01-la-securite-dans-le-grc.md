@@ -24,9 +24,7 @@ Ces piliers dépendent les uns des autres. Prenons une nouvelle obligation de no
 
 La sécurité de l'information est donc **une partie** du GRC. Dans certaines entreprises, elle est rattachée à une direction des risques ; dans d'autres, à la direction informatique. Le module suivant examine ce que change ce rattachement.
 
-:::a-faire Schéma
-Un grand cercle « GRC » contenant plusieurs domaines : finance, éthique, santé et sécurité au travail, environnement, sécurité de l'information (mis en évidence). Autour, les trois piliers.
-:::
+![La sécurité de l'information au centre des domaines du GRC, avec la finance, l'éthique, la santé et sécurité au travail et l'environnement, entourés des trois piliers : gouvernance, gestion des risques, conformité](../images/perimetre-grc.png "La sécurité de l'information, un domaine parmi d'autres du GRC")
 
 ## Conforme ne veut pas dire protégé
 

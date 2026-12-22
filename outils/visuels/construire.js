@@ -15,10 +15,14 @@ const MODULES=path.join(__dirname,'../../normaprep-quiz/formations/modules'),PAS
 (async()=>{
   const src=process.argv.length>2?process.argv.slice(2):fs.readdirSync(path.join(__dirname,'sources')).filter(f=>f.endsWith('.html')).map(f=>path.join(__dirname,'sources',f));
   const nav=await chromium.launch(),page=await nav.newPage({deviceScaleFactor:2});
+  page.on('console',m=>m.type()==='warning'&&console.log('  ATTENTION',m.text()));page.on('pageerror',e=>{console.error(e);process.exitCode=1;});
   for(const f of src){
-    await page.goto('file://'+path.resolve(f));await page.evaluate(()=>document.fonts.ready);
+    await page.goto('file://'+path.resolve(f));await page.evaluate(async()=>{await document.fonts.ready;await window.pret;});
     const sortie=path.join(MODULES,await page.getAttribute('body','data-sortie'));fs.mkdirSync(path.dirname(sortie),{recursive:true});
     const vue=page.locator('#visuel'),scenes=await page.evaluate(()=>window.scenes||null);
+    // Contrôle : aucun texte hors cadre, aucun texte sur un autre.
+    for(const a of await page.evaluate(()=>{const S=document.getElementById('visuel').getBoundingClientRect(),T=[...document.querySelectorAll('#visuel text')].filter(t=>!t.querySelector('textPath')).map(t=>[t.textContent,t.getBoundingClientRect()]),r=[];
+      T.forEach(([n,b],i)=>{if(b.left<S.left+4||b.right>S.right-4||b.top<S.top||b.bottom>S.bottom)r.push('hors cadre : '+n);T.slice(i+1).forEach(([m,c])=>{if(Math.min(b.right,c.right)-Math.max(b.left,c.left)>2&&Math.min(b.bottom,c.bottom)-Math.max(b.top,c.top)>7)r.push('superposés : '+n+' / '+m);});});return r;}))console.log('  ATTENTION',a);
     if(!scenes){await vue.screenshot({path:sortie});}
     else{
       const dir=fs.mkdtempSync(path.join(os.tmpdir(),'visuel-')),durees=[];let n=0;

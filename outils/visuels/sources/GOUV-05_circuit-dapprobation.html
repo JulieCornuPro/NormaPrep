@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-05-politique/images/circuit-dapprobation.png"><script src="../schema.js"></script>
+<script>
+schema(560,690,()=>{const E=[['Rédaction','Projet versionné, auteur identifié'],['Consultation des métiers','Remarques et réponses consignées'],['Approbation par la direction','Compte rendu daté, version approuvée'],['Publication','Date de mise en ligne'],['Accusé de réception','Journal de suivi'],['Sensibilisation','Liste des participants']];
+ let s=txt(145,8,'ÉTAPE',{p:'mono',t:18,a:'middle',c:C.teal})+txt(420,8,'PREUVE GARDÉE',{p:'mono',t:18,a:'middle',c:C.ambre});
+ E.forEach(([t,p],i)=>{const y=38+i*109,d=i===2;s+=boite(20,y,250,80,t,'',{f:d?C.teal:C.tealFonce,b:C.teal,ct:d?C.encre:'#fff',tt:24});
+  s+=`<line x1="270" y1="${y+40}" x2="300" y2="${y+40}" stroke="${C.ambre}" stroke-width="2" stroke-dasharray="4 4"/>`+boite(300,y,240,80,'',p,{b:C.ambre,f:C.surface,tirets:true,t:18,c:C.texte});
+  if(i<5)s+=fleche([[145,y+81],[145,y+107]]);});return s;});
+</script></body></html>

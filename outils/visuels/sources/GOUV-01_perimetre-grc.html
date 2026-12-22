@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-01-gouvernance/images/perimetre-grc.png"><script src="../schema.js"></script>
+<script>
+schema(560,560,()=>{const cx=280,cy=280,R=244;let s='<defs>';
+ const P=[['Gouvernance',-206,-94,1],['Gestion des risques',-86,26,1],['Conformité',146,34,0]];
+ P.forEach(([,a,b,d],i)=>s+=`<path id="p${i}" d="${arc(cx,cy,d?R-8:R+8,a,b,d)}"/>`);s+='</defs>';
+ P.forEach(([n,a,b,d],i)=>s+=`<path d="${arc(cx,cy,R,a,b,d)}" fill="none" stroke="${C.teal}" stroke-width="46"/><path d="${arc(cx,cy,R,a,b,d)}" fill="none" stroke="${C.tealFonce}" stroke-width="42"/><text font-family="Rajdhani" font-weight="700" font-size="25" fill="#fff"><textPath href="#p${i}" startOffset="50%" text-anchor="middle">${n}</textPath></text>`);
+ const rond=(x,y,r,t,o)=>{const h=haut(t,r*1.75,o.p,o.t,1.15);return`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.f}" stroke="${o.b}" stroke-width="2"/>`+txt(x,y-h/2,t,{l:r*1.75,p:o.p,t:o.t,c:o.c,a:'middle',i:1.15});};
+ [['Finance',-135],['Éthique',-45],['Santé et sécurité au travail',135],['Environ-|nement',45]].forEach(([t,a])=>{const[x,y]=pt(cx,cy,151,a);s+=rond(x,y,59,t,{f:C.surface,b:C.gris,c:C.clair,p:'fort',t:17});});
+ return s+rond(cx,cy,84,'Sécurité de l’information',{f:C.teal,b:C.teal,c:C.encre,p:'titre',t:25});});
+</script></body></html>

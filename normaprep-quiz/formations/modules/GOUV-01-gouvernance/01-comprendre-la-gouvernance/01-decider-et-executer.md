@@ -26,9 +26,7 @@ Le **management** met cette direction en œuvre. Il revient à l'équipe dirigea
 
 Le référentiel COBIT, très utilisé pour la gouvernance informatique, fait de cette séparation l'un de ses principes. L'ISO 27014 la reprend pour la sécurité de l'information.
 
-:::a-faire Schéma
-Deux étages reliés par deux flèches. En haut, la gouvernance (« Quoi, pourquoi, jusqu'où ») ; en bas, le management (« Comment, avec quels moyens »). Flèche descendante : orientations et limites. Flèche montante : résultats et alertes. Bon candidat pour une animation : la décision descend, l'exécution se fait, l'information remonte.
-:::
+![Animation : la gouvernance transmet au management des orientations, des limites et des moyens ; le management renvoie des résultats, des difficultés et des demandes d'arbitrage](../images/gouvernance-et-management.gif "Une relation dans les deux sens")
 
 ## Et dans une petite structure ?
 

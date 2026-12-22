@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-08-risque/images/appetit-tolerance-capacite.png"><script src="../schema.js"></script>
+<script>
+schema(560,650,()=>{const Z=[['Survie menacée','À éviter|dans tous les cas','Perdre le client qui fait la moitié du chiffre d’affaires',C.orangeFonce,C.orange],['Risque excessif','À remonter et à traiter','Expéditions arrêtées quatre jours',C.ambreFonce,C.ambre],['Marge tolérée','À suivre de près','Expéditions arrêtées une demi-journée',C.tealFonce,C.teal],['Zone voulue','Accepté pour atteindre les objectifs','Une livraison en retard d’une heure',C.teal,C.teal]];
+ const L=[['CAPACITÉ',C.orange],['TOLÉRANCE',C.ambre],['APPÉTIT',C.teal]];
+ let s=txt(170,8,'NIVEAU DE RISQUE',{p:'mono',t:18,a:'middle',c:C.doux})+txt(434,8,'EXEMPLE : LOGISTIQUE',{p:'mono',t:18,a:'middle',c:C.doux,l:300});
+ Z.forEach(([t,d,e,f,b],i)=>{const y=40+i*153,k=i===3;s+=boite(20,y,296,114,t,d,{f,b,ct:k?C.encre:'#fff',c:k?C.encre:C.texte,tt:25,t:18})+txt(336,y+57-haut(e,204,'texte',18)/2,e,{l:204,t:18});
+  if(i<3){const Y=y+133.5;s+=`<line x1="20" y1="${Y}" x2="${188-60}" y2="${Y}" stroke="${L[i][1]}" stroke-width="3"/>`+txt(140,Y-8,'LIMITE : '+L[i][0],{p:'mono',t:19,c:L[i][1],l:400})+`<line x1="352" y1="${Y}" x2="540" y2="${Y}" stroke="${L[i][1]}" stroke-width="3"/>`;}});return s;});
+</script></body></html>

@@ -16,9 +16,7 @@ La solution est un **processus de dérogation** formel, annoncé dans la politiq
 4. **L'enregistrement.** La dérogation entre dans un registre, avec sa date d'expiration.
 5. **La revue.** À l'échéance, on la lève, on la renouvelle après une nouvelle analyse, ou on corrige enfin la situation. Une dérogation expirée et non renouvelée ne vaut plus rien : l'activité concernée se met en conformité, est restreinte ou s'arrête.
 
-:::a-faire Schéma
-Logigramme du circuit : demande, analyse, décision avec deux branches (accordée avec mesures compensatoires et date d'expiration, ou refusée), enregistrement, revue à l'échéance qui reboucle vers la décision.
-:::
+![Demande écrite, analyse du risque, décision, enregistrement, revue à l'échéance. Un renouvellement repasse par l'analyse ; une dérogation terminée ou non renouvelée rend la règle applicable de nouveau](../images/circuit-derogation.png "Le circuit d'une dérogation")
 
 ## Le registre des dérogations
 

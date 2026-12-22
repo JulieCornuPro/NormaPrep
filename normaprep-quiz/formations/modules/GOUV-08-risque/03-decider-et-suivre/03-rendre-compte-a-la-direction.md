@@ -26,9 +26,7 @@ La direction approuve les critères, arbitre les risques majeurs et, pour les en
 
 Chaque séance se termine par des décisions consignées dans un compte rendu : c'est la preuve de la supervision exercée par la direction. Pour un système certifié ISO 27001, ces éléments alimentent aussi la **revue de direction** (clause 9.3).
 
-:::a-faire Schéma
-Maquette d'une page de synthèse pour un comité de direction : cartographie initiale et résiduelle côte à côte, trois indicateurs avec tendance, la liste des décisions attendues en bas de page.
-:::
+![Exemple de synthèse : cartographies avant traitement et aujourd'hui, trois indicateurs avec leur tendance, deux décisions attendues](../images/synthese-direction.png "Une page pour décider")
 
 ## Les pièges
 

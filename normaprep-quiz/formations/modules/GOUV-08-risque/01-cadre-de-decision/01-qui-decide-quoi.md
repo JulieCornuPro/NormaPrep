@@ -17,9 +17,7 @@ La gestion des risques produit des décisions : investir dans une mesure, renonc
 
 Les décisions doivent respecter l'appétit et la tolérance, et ne jamais dépasser la capacité. Ces trois notions restent souvent implicites. Les écrire, même en quelques phrases, donne aux équipes un repère pour savoir quand un risque doit remonter.
 
-:::a-faire Schéma
-Trois cercles concentriques ou trois jauges : appétit (zone confortable), tolérance (marge autour), capacité (limite de survie, en rouge). Placer deux ou trois exemples de risques dans chaque zone.
-:::
+![Échelle de risque à quatre zones, de la zone voulue à la survie menacée, séparées par trois limites : appétit, tolérance, capacité](../images/appetit-tolerance-capacite.png "Trois limites, quatre zones")
 
 ## Les rôles
 

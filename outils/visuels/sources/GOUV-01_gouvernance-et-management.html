@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-01-gouvernance/images/gouvernance-et-management.gif"><script src="../schema.js"></script>
+<script>
+animation(560,560,[2800,2200,2800,2200,3600],(k,u)=>{const tout=k===4,on=i=>tout?(i===k-1?1:Math.max(u,i<k?.0:0)):i===k?u:i===k-1?1-u:0,vu=i=>tout||i<k?1:i===k?u:0;
+ const bloc=(i,y,t,q,ex)=>{const o=on(i),v=vu(i);return`<rect x="20" y="${y}" width="520" height="160" fill="${mix(C.surface,C.tealFonce,v)}" stroke="${mix(C.trait,C.teal,v)}" stroke-width="${2+o*2}"/>`
+  +txt(280,y+20,t,{p:'titre',t:28,a:'middle',c:mix('#FFFFFF',C.teal,o),l:480})+txt(280,y+58,q,{t:18,a:'middle',c:C.clair,l:480})+txt(280,y+94,ex,{t:18,p:'fort',a:'middle',c:'#fff',l:470,op:.25+.75*v});};
+ const fl=(i,x,a,b)=>{const v=vu(i);return fleche([[x,a],[x,b]],{c:C.gris,e:3})+(v>.12?fleche([[x,a],[x,a+(b-a)*v]],{c:C.teal,e:4}):'');};
+ return bloc(0,20,'Gouvernance','Que voulons-nous, et jusqu’où ?','« Les expéditions ne doivent pas|s’arrêter plus d’une journée. »')
+ +bloc(2,380,'Management','Comment y arriver, avec quels moyens ?','« Nous sauvegardons chaque nuit|et testons chaque mois. »')
+ +fl(1,60,192,368)+txt(84,246,'Orientations, limites, moyens',{t:19,p:'fort',l:180,c:mix(C.doux,'#FFFFFF',vu(1))})
+ +fl(3,500,368,192)+txt(476,246,'Résultats, difficultés, demandes d’arbitrage',{t:19,p:'fort',l:180,a:'end',c:mix(C.doux,'#FFFFFF',vu(3))});});
+</script></body></html>

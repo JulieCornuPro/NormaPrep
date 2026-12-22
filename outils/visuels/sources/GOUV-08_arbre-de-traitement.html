@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-08-risque/images/arbre-de-traitement.png"><script src="../schema.js"></script>
+<script>
+schema(560,800,()=>{const x=20,w=300,m=170,Q={f:C.ambreFonce,b:C.ambre,tt:22},A={f:C.tealFonce,b:C.teal,tt:25,t:17.5};const oui=(X,Y,t,a='start')=>txt(X,Y,t,{p:'fort',t:18,c:C.clair,a});
+ return boite(x,14,w,92,'Le risque dépasse-t-il le seuil fixé ?','',Q)+fleche([[320,60],[378,60]])+oui(348,34,'Non','middle')+boite(380,14,160,92,'Accepter','et surveiller',A)
+ +fleche([[m,107],[m,150]])+oui(m+14,119,'Oui')
+ +boite(x,152,w,108,'Peut-on l’éviter sans renoncer à un objectif essentiel ?','',Q)+fleche([[320,206],[378,206]])+oui(348,180,'Oui','middle')+boite(380,152,160,108,'Éviter','renoncer ou modifier le projet',{...A,m:8})
+ +fleche([[m,261],[m,304]])+oui(m+14,273,'Non')
+ +boite(x,306,520,92,'Réduire','par des mesures proportionnées à ce qu’elles protègent',A)+fleche([[m,399],[m,428]])
+ +boite(x,430,520,92,'Transférer une partie, si c’est utile','assurance, contrat ; la responsabilité reste à l’organisation',A)+fleche([[m,523],[m,552]])
+ +boite(x,554,520,92,'Accepter ce qui reste','par écrit, au bon niveau : propriétaire du risque ou direction',A)+fleche([[m,647],[m,686]])
+ +boite(x,688,520,92,'Suivre au registre','un risque accepté reste surveillé, et l’acceptation a une fin',{b:C.gris,tt:25,t:17.5});});
+</script></body></html>

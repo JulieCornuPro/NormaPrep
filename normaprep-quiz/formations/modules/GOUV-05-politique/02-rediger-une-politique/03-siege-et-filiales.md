@@ -16,9 +16,7 @@ Dès qu'une organisation compte plusieurs entités (filiales, établissements, p
 
 La plupart des groupes retiennent l'approche hybride, avec une règle simple : **une entité peut renforcer le socle commun, jamais l'affaiblir**.
 
-:::a-faire Schéma
-Un bloc central « socle groupe » partagé par trois entités, chacune avec son propre complément : « filiale française, entité essentielle NIS2 », « filiale de services financiers, DORA », « filiale hors UE, loi locale ». Montrer que les compléments ajoutent des exigences sans en retirer.
-:::
+![Un socle commun du groupe, sur lequel chaque entité ajoute ses exigences : NIS2 pour la filiale française, DORA pour les services financiers, la loi locale pour la filiale hors UE. Aucune ne descend sous le socle](../images/socle-et-complements.png "L'approche hybride : on ajoute, on ne retire pas")
 
 ## Pourquoi le local doit pouvoir renforcer
 

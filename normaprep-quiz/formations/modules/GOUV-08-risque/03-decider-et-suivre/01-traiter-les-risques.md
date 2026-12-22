@@ -38,9 +38,7 @@ Le niveau de décision suit la grille approuvée par la direction : le propriét
 
 [Télécharger le modèle de formulaire d'acceptation du risque](../documents/formulaire-acceptation-risque.docx)
 
-:::a-faire Schéma
-Arbre de décision du traitement : le risque est-il au-dessus du seuil ? Si non, accepter et surveiller. Si oui, peut-on l'éviter sans renoncer à un objectif essentiel ? Sinon, réduire par des mesures, puis transférer éventuellement une partie, puis accepter formellement le résidu au bon niveau.
-:::
+![Arbre de décision : sous le seuil, accepter et surveiller ; au-dessus, éviter si possible, sinon réduire, transférer une partie, accepter ce qui reste et suivre au registre](../images/arbre-de-traitement.png "Choisir la réponse à un risque")
 
 :::retenir
 Quatre options : réduire, éviter, transférer ou partager, accepter. Le transfert ne transfère jamais la responsabilité. Toute acceptation est formelle, décidée par le propriétaire du risque ou la direction selon le niveau, et le risque accepté reste suivi.

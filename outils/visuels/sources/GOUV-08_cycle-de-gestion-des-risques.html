@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-08-risque/images/cycle-de-gestion-des-risques.gif"><script src="../schema.js"></script>
+<script>
+const E=[['Contexte','Livrer chaque jour. Un arrêt ne doit pas dépasser une journée.'],['Identifier','Un rançongiciel pourrait bloquer les expéditions.'],['Analyser','Gravité critique ; très vraisemblable, car les sauvegardes ne sont pas testées.'],['Évaluer','Niveau élevé : ce risque est à traiter en priorité.'],['Traiter','Moderniser et tester les sauvegardes : 40 000 €.'],['Surveiller','Test de restauration chaque mois, analyse revue chaque année.'],['Un cycle continu','La surveillance porte sur toutes les étapes et relance l’analyse quand la situation change.']];
+animation(560,690,[2800,2800,3000,2800,2800,2800,4200],(k,u)=>{const cx=280,cy=278,R=250,r=163,rn=53,tout=k===6;const on=i=>tout?(i===5?1:u):i===k?u:i===k-1?1-u:0,vu=i=>tout||i<k?1:i===k?u:0;
+ const ap=k>=1&&k<=3?(k===1?u:1):k===4?1-u:tout?u:0;
+ let s=`<defs><path id="h" d="${arc(cx,cy,R-8,-170,-10)}"/></defs><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.trait}" stroke-width="42"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.surface}" stroke-width="38"/><text font-family="Rajdhani" font-weight="700" font-size="24" fill="${C.clair}"><textPath href="#h" startOffset="50%" text-anchor="middle">Communication et concertation</textPath></text>`;
+ s+=`<path d="${arc(cx,cy,r,-30,90)}" fill="none" stroke="${mix('#171F31','#4A3D1C',ap)}" stroke-width="122" stroke-linecap="round"/>`;
+ for(let i=0;i<6;i++){const a=-90+i*60+22,b=a+14,v=i===5?(tout?u:0):vu(i+1),c=mix(C.gris,C.teal,v);s+=`<path d="${arc(cx,cy,r,a,b)}" fill="none" stroke="${c}" stroke-width="3.5"/>`+pointe(cx,cy,r,b,c);}
+ for(let i=0;i<6;i++){const[x,y]=pt(cx,cy,r,-90+i*60),o=on(i),v=vu(i);s+=`<circle cx="${x}" cy="${y}" r="${rn}" fill="${mix(v>.5?C.tealFonce:C.surface,C.teal,o)}" stroke="${mix(C.gris,C.teal,v)}" stroke-width="2.5"/>`+txt(x,y-7,E[i][0],{p:'titre',t:22,a:'middle',l:110,c:o>.45?C.encre:v>.5?'#FFFFFF':C.clair});}
+ s+=txt(cx,cy-30,'Appréciation des risques : étapes 2 à 4',{p:'fort',t:18,a:'middle',l:130,c:mix(C.doux,C.ambre,ap)});
+ s+=`<rect x="20" y="562" width="520" height="112" fill="${C.surface}"/><rect x="20" y="562" width="4" height="112" fill="${C.teal}"/>`+txt(42,576,(k<6?(k+1)+'. ':'')+E[k][0],{p:'titre',t:25,c:C.teal,op:u})+txt(42,610,E[k][1],{t:18.5,l:480,op:u});return s;});
+</script></body></html>

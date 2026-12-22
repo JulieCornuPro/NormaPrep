@@ -22,9 +22,7 @@ La **communication** accompagne toutes les étapes : les métiers apportent leur
 
 Les étapes 2 à 4 forment ce qu'on appelle l'**appréciation des risques**. Le chapitre 2 de ce module y est consacré ; le chapitre 3 traite des étapes 5 et 6.
 
-:::a-faire Schéma
-Cycle circulaire des six étapes, avec « communication et concertation » en anneau autour et « surveillance et revue » reliée à chaque étape. Mettre en évidence le bloc « appréciation » (identifier, analyser, évaluer).
-:::
+![Cycle animé : contexte, identifier, analyser, évaluer, traiter, surveiller. Les étapes 2 à 4 forment l'appréciation des risques ; la communication entoure l'ensemble](../images/cycle-de-gestion-des-risques.gif "Le cycle de gestion des risques, dans la PME de logistique")
 
 ## Quel référentiel pour quoi ?
 

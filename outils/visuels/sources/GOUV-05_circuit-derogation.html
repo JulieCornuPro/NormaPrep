@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-05-politique/images/circuit-derogation.png"><script src="../schema.js"></script>
+<script>
+schema(560,810,()=>{const x=92,w=270,m=x+w/2;const T={f:C.tealFonce,b:C.teal,tt:23,t:17};
+ let s=boite(x,14,w,84,'1. Demande écrite','Exigence, périmètre, motif, durée',T)+fleche([[m,99],[m,132]])
+ +boite(x,134,w,84,'2. Analyse du risque','Par le responsable de la sécurité',T)+fleche([[m,219],[m,252]])
+ +boite(x,254,w,108,'3. Décision','Par le propriétaire du risque ou la direction, jamais par le demandeur',{...T,f:C.ambreFonce,b:C.ambre})
+ +fleche([[x+w,308],[418,308]])+boite(420,264,120,88,'Refusée','La règle s’applique',{b:C.gris,m:8})
+ +fleche([[m,363],[m,406]])+txt(m+12,374,'Accordée',{p:'fort',c:C.clair})
+ +boite(x,408,w,108,'4. Enregistrement','Mesures compensatoires et date d’expiration au registre',T)+fleche([[m,517],[m,550]])
+ +boite(x,552,w,84,'5. Revue à l’échéance','Le besoin existe-t-il encore ?',{...T,f:C.ambreFonce,b:C.ambre});
+ s+=fleche([[x,594],[46,594],[46,176],[x-2,176]],{c:C.ambre})+`<g transform="rotate(-90 28 385)">${txt(28,378,'Renouvelée : nouvelle analyse',{p:'fort',a:'middle',c:C.ambre,l:400})}</g>`;
+ s+=fleche([[m,637],[m,694]])+txt(m+12,656,'Terminée ou non renouvelée',{p:'fort',c:C.clair});
+ return s+boite(20,696,520,96,'La règle s’applique de nouveau','L’activité est mise en conformité, restreinte ou arrêtée',{b:C.gris,tt:24,t:18});});
+</script></body></html>
