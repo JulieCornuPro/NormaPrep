@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-03-notions-cles/images/triade-cid.png"><script src="../schema.js"></script>
+<script>
+schema(560,560,()=>[['C','Confidentialité','Qui peut voir ?','Un tarif part chez un concurrent',C.teal],['I','Intégrité','Peut-on s’y fier ?','Une adresse de livraison est fausse',C.ambre],['D','Disponibilité','L’aurons-nous à temps ?','L’application est en panne',C.orange]].map(([l,t,q,e,c],i)=>{const y=16+i*180;
+ return`<rect x="20" y="${y}" width="520" height="166" fill="${C.surface}" stroke="${c}" stroke-width="2"/><rect x="20" y="${y}" width="110" height="166" fill="${c}"/>`+txt(75,y+42,l,{p:'titre',t:86,a:'middle',c:C.encre})+txt(152,y+18,t,{p:'titre',t:31,c:'#fff',l:370})+txt(152,y+62,q,{t:20,c:C.clair,l:370})+`<line x1="152" y1="${y+100}" x2="522" y2="${y+100}" stroke="${C.trait}" stroke-width="2"/>`+txt(152,y+116,e,{t:19,p:'fort',l:374});}).join(''));
+</script></body></html>

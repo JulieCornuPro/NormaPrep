@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-03-notions-cles/images/construire-un-risque.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2600,2600,2600,2600,4200],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;
+ const B=[['Menace','Un groupe criminel',C.orange,C.orangeFonce],['Vulnérabilité','Un accès distant sans second facteur',C.ambre,C.ambreFonce],['Actif','L’application d’expédition',C.teal,C.tealFonce],['Conséquence','Quatre jours sans livraison',C.clair,C.surface]];
+ let s='';B.forEach(([t,q,c,f],i)=>{const y=16+i*108,v=vu(i);s+=`<rect x="20" y="${y}" width="520" height="80" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(38,y+25,t,{p:'titre',t:26,c:mix(C.gris,c,v)})+txt(206,y+(i===1?17:29),q,{t:18.5,p:'fort',l:326,op:v});
+  if(i<3)s+=fleche([[280,y+82],[280,y+106]],{c:mix(C.trait,C.clair,vu(i+1)),e:3});});
+ const r=vu(4);return s+`<rect x="20" y="456" width="520" height="178" fill="${mix(C.fond,C.surface,r)}" stroke="${mix(C.trait,'#FFFFFF',r)}" stroke-width="3"/>`+txt(280,470,'LE RISQUE',{p:'mono',t:19,a:'middle',c:mix(C.gris,C.teal,r)})
+ +txt(280,503,'Un groupe criminel entre par l’accès distant sans second facteur et chiffre l’application d’expédition, ce qui arrête les livraisons quatre jours.',{t:19.5,p:'fort',a:'middle',l:480,op:r});});
+</script></body></html>

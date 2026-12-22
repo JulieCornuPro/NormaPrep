@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-03-notions-cles/images/prevenir-detecter-corriger.png"><script src="../schema.js"></script>
+<script>
+schema(560,600,()=>{let s=`<line x1="50" y1="24" x2="50" y2="566" stroke="${C.gris}" stroke-width="4"/>`+fleche([[50,540],[50,584]],{c:C.gris,e:4});
+ [['AVANT','Prévenir','Second facteur sur les accès à distance',C.teal,C.tealFonce,16],['PENDANT','Détecter','Alerte sur un chiffrement massif de fichiers',C.ambre,C.ambreFonce,246],['APRÈS','Corriger','Sauvegardes isolées, plan de redémarrage',C.orange,C.orangeFonce,430]].forEach(([m,t,q,c,f,y])=>{s+=`<circle cx="50" cy="${y+70}" r="15" fill="${c}"/>`+`<rect x="88" y="${y}" width="452" height="140" fill="${f}" stroke="${c}" stroke-width="2"/>`+txt(108,y+16,m,{p:'mono',t:18,c})+txt(108,y+40,t,{p:'titre',t:32,c:'#fff'})+txt(108,y+88,q,{t:19,p:'fort',l:420});});
+ return s+`<rect x="24" y="176" width="516" height="50" fill="${C.fond}" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>`+txt(282,190,'L’attaque réussit à entrer',{p:'fort',t:20,a:'middle',c:'#fff'});});
+</script></body></html>

@@ -282,5 +282,43 @@ def matrice_raci():
         "Relisez-la chaque année, et à chaque départ, réorganisation ou incident."])
     enregistrer(wb, 'NP-REG-03_matrice-raci.xlsx')
 
+def besoins_de_securite():
+    ref = 'NP-REG-04'; wb = Workbook(); ws = wb.active; ws.title = 'Besoins'; L, F = 5, 105
+    bandeau(ws, 'Besoins de sécurité des informations', ref, 0)
+    entetes(ws, L, [('N°', 7), ('Activité ou information', 34), ('Répondant métier (fonction)', 24), ('Confidentialité', 15), ('Raison', 34),
+        ('Intégrité', 11), ('Raison', 34), ('Disponibilité', 14), ('Raison', 34), ('Besoin le plus fort', 12), ('Critère(s) concerné(s)', 24), ('Date', 12)])
+    from datetime import date
+    for i, v in enumerate([
+        ['B-001', 'Planning des expéditions', 'Directeur des opérations', 2, 'Gêne interne si un tiers le lit', 3, 'Un planning faux envoie des camions au mauvais endroit', 3, 'Sans planning les camions restent à quai ; limite fixée à une journée'],
+        ['B-002', 'Grille tarifaire des clients', 'Directeur commercial', 3, "Un client serait lésé si un concurrent la lisait", 3, 'Une erreur de prix entraîne une perte', 2, 'Les tarifs en cours sont connus des commerciaux'],
+    ], start=L + 1): exemple(ws, i, v + [None, None, date(2026, 12, 1)])
+    for r in range(L + 1, F + 1):
+        ws[f'J{r}'] = f'=IF(COUNT(D{r},F{r},H{r})<3,"",MAX(D{r},F{r},H{r}))'
+        ws[f'K{r}'] = f'=IF(J{r}="","",TRIM(IF(D{r}=J{r},"C ","")&IF(F{r}=J{r},"I ","")&IF(H{r}=J{r},"D","")))'
+        ws[f'L{r}'].number_format = 'dd/mm/yyyy'
+    cadre(ws, L + 1, F)
+    dv = DataValidation(type='list', formula1='"1,2,3,4"', allow_blank=True); ws.add_data_validation(dv)
+    for c in 'DFH': dv.add(f'{c}{L+1}:{c}{F}')
+    for c in 'DFHJ':
+        for n, coul in ((4, 'FFD6C8'), (3, 'FBEBC2'), (2, 'D7F5E3')):
+            ws.conditional_formatting.add(f'{c}{L+1}:{c}{F}', CellIsRule(operator='equal', formula=[str(n)], fill=PatternFill('solid', fgColor=coul)))
+        for r in range(L + 1, F + 1): ws[f'{c}{r}'].alignment = Alignment(horizontal='center', vertical='top')
+    ws.auto_filter.ref = f'A{L}:L{F}'
+    ec = wb.create_sheet('Échelle'); bandeau(ec, 'Échelle des besoins', ref, 0)
+    entetes(ec, L, [('Niveau', 14), ("Confidentialité : si l'information fuite…", 40), ('Intégrité : si elle est fausse…', 40), ("Disponibilité : l'activité peut s'en passer…", 40)])
+    for i, v in enumerate([['1. Faible', 'Aucune gêne, elle est publique', "L'erreur se corrige sans conséquence", "Plus d'une semaine"],
+        ['2. Modéré', 'Gêne interne', 'Du travail est à refaire', 'Deux à sept jours'],
+        ['3. Fort', 'Un client ou un partenaire est lésé', "Une mauvaise décision ou une perte d'argent", 'Une journée'],
+        ['4. Très fort', "L'activité ou des personnes sont en danger", "L'activité ou des personnes sont en danger", 'Moins de quatre heures']], start=L + 1):
+        for j, x in enumerate(v, start=1): ec.cell(i, j, x)
+    cadre(ec, L + 1, L + 4)
+    mode_emploi(wb, ref, ["Faites remplir chaque ligne par le métier concerné. L'informatique et le responsable de la sécurité posent les questions, ils ne notent pas à sa place.",
+        "Partez des conséquences décrites dans l'onglet Échelle, que vous pouvez adapter à vos propres seuils avant de commencer.",
+        "Écrivez la raison de chaque note : elle permettra de savoir, à la prochaine revue, si le besoin a changé.",
+        "La colonne « Besoin le plus fort » sert à trier les lignes. C, I et D indiquent les critères qui atteignent ce niveau.",
+        "Si toutes les lignes sont à 4, l'échelle est trop vague : reprenez les seuils avec la direction.",
+        "Les deux lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-04_besoins-de-securite.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite()

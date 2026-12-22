@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-03",
+  "titre": "Notions clés du risque et de la sécurité",
+  "resume": "Confidentialité, intégrité, disponibilité, menace, vulnérabilité, risque : les mots justes pour décrire une situation et en décider.",
+  "niveau": 1,
+  "seuil": 80,
+  "prerequis": ["GOUV-01"]
+}

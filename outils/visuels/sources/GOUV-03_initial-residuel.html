@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-03-notions-cles/images/du-risque-initial-au-residuel.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[3000,1800,2600,1800,4200],(k,u)=>{const N=['EEEE','MMEE','FMME','FFFM'],K={E:[C.orangeFonce,C.orange],M:[C.ambreFonce,C.ambre],F:[C.vertFonce,C.vert]},c=96,X=90,Y=16;let s='';
+ N.forEach((l,j)=>[...l].forEach((n,i)=>s+=`<rect x="${X+i*c*1.12+2}" y="${Y+j*c+2}" width="${c*1.12-4}" height="${c-4}" fill="${K[n][0]}" stroke="${K[n][1]}" stroke-width="1.5"/>`));
+ [4,3,2,1].forEach((g,j)=>s+=txt(70,Y+j*c+36,'G'+g,{p:'fort',t:19,a:'middle'}));[1,2,3,4].forEach((v,i)=>s+=txt(X+(i+.5)*c*1.12,406,'V'+v,{p:'fort',t:19,a:'middle'}));
+ s+=`<g transform="rotate(-90 28 208)">${txt(28,199,'Gravité →',{t:18,a:'middle',c:C.clair})}</g>`+txt(X+2*c*1.12,432,'Vraisemblance →',{t:18,a:'middle',c:C.clair});
+ const P=(g,v)=>[X+(v-.5)*c*1.12,Y+(4-g+.5)*c],a=P(4,3),b=P(4,2),d=P(3,2),L=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+ const p=k===0?a:k===1?L(a,b,u):k===2?b:k===3?L(b,d,u):d;
+ const tr=(m,n)=>`<line x1="${m[0]}" y1="${m[1]}" x2="${n[0]}" y2="${n[1]}" stroke="#fff" stroke-width="4" stroke-dasharray="4 7"/>`,ro=q=>`<circle cx="${q[0]}" cy="${q[1]}" r="21" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+ if(k>=1)s+=ro(a)+tr(a,k===1?p:b);if(k>=3)s+=ro(b)+tr(b,p);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="23" fill="#fff"/>`+txt(p[0],p[1]-11,'R1',{p:'titre',t:22,a:'middle',c:C.fond});
+ const T=[['Risque initial : élevé','Un mot de passe suffit pour entrer. Arrêt possible : quatre jours.',C.orange],['Second facteur : la vraisemblance baisse','L’attaque est plus difficile. Les dégâts seraient les mêmes.',C.orange],['Sauvegardes testées : la gravité baisse','L’arrêt passe à une journée.',C.ambre],['Risque résiduel : moyen','Il reste à le faire accepter et à le suivre.',C.ambre]],[t,q,co]=T[[0,1,1,2,3][k]];
+ return s+`<rect x="20" y="476" width="520" height="158" fill="${C.surface}" stroke="${co}" stroke-width="2.5"/>`+txt(280,496,t,{p:'titre',t:27,a:'middle',c:'#fff',l:490})+txt(280,546,q,{t:20,a:'middle',l:460,c:C.texte});});
+</script></body></html>
