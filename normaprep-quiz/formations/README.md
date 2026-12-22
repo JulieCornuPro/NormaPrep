@@ -100,6 +100,8 @@ Le HTML écrit directement dans le texte est affiché tel quel, jamais interpré
 
 Images et documents : chemin relatif à la section (`../images/…`) ou au module (`images/…`). Formats acceptés : png, jpg, gif, webp ; pdf, docx, xlsx, pptx, odt, ods, odp ; 20 Mo au maximum. Le SVG est refusé (il peut contenir du script) : exportez en PNG.
 
+Les schémas à la charte se modifient dans `outils/visuels/sources/`, puis se régénèrent avec `node outils/visuels/construire.js` (PNG, ou GIF pour une animation).
+
 Les fichiers ne passent pas par la médiathèque WordPress. Ils sont copiés dans `wp-content/uploads/normaprep-prive/` et servis seulement aux apprenants qui possèdent la formation. Sous Nginx, ajoutez une règle qui interdit l'accès direct à ce dossier :
 
 ```

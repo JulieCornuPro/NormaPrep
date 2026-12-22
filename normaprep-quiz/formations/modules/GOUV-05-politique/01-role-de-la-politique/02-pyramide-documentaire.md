@@ -7,9 +7,7 @@ clauses: ["ISO 27002 5.1"]
 
 La politique générale ne suffit pas à guider le travail quotidien : elle est volontairement générale. Elle se décline donc en documents de plus en plus précis, qui forment ce qu'on appelle la pyramide documentaire.
 
-:::a-faire Schéma
-Pyramide à six niveaux, du haut vers le bas : politique générale, politiques thématiques, standards internes, socles minimaux, procédures, guides. Indiquer à droite « obligatoire » pour les cinq premiers niveaux et « facultatif » pour les guides. Une flèche verticale « du pourquoi au comment ».
-:::
+![Pyramide à six niveaux, du pourquoi au comment : politique générale, politiques thématiques, standards internes, socles minimaux et procédures, obligatoires ; guides, facultatifs](../images/pyramide-documentaire.png "La pyramide documentaire")
 
 ## Les six niveaux
 

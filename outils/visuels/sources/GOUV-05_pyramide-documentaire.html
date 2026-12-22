@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-05-politique/images/pyramide-documentaire.png">
+<svg id="visuel" width="640" height="560" viewBox="0 0 640 560"></svg>
+<script>
+const N=[['Politique générale','Les intentions de la direction'],['Politiques thématiques','Les principes, sujet par sujet'],
+['Standards internes','Les exigences mesurables'],['Socles minimaux','Le minimum par type de système'],
+['Procédures','Les étapes, dans l’ordre'],['Guides','Les conseils et bonnes pratiques']];
+const cx=286,h=74,gap=8,y0=24,haut=236,pas=34,F=['#00CFCF','#00B3B6','#04979D','#0A7B84','#10606B'];
+let s='<defs><marker id="f" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9AA7C0"/></marker></defs>';
+N.forEach(([n,d],i)=>{const y=y0+i*(h+gap),a=haut+i*pas,b=a+pas*h/(h+gap),g=i===5;
+ const pts=`${cx-a/2},${y} ${cx+a/2},${y} ${cx+b/2},${y+h} ${cx-b/2},${y+h}`;
+ s+=`<polygon points="${pts}" fill="${g?'none':F[i]}" ${g?'stroke="#9AA7C0" stroke-width="2" stroke-dasharray="7 6"':''}/>`;
+ const c=g?'#fff':i<3?'#04191C':'#fff', c2=g?'#C3CCDE':i<3?'#04191C':'#E3F3F4';
+ s+=`<text class="titre" x="${cx}" y="${y+33}" font-size="25" text-anchor="middle" style="fill:${c}">${n}</text>
+ <text x="${cx}" y="${y+56}" font-size="16" text-anchor="middle" fill="${c2}">${d}</text>`;});
+const yb=y0+5*(h+gap)-gap;
+s+=`<line x1="34" y1="58" x2="34" y2="506" stroke="#9AA7C0" stroke-width="2" marker-end="url(#f)"/>
+<text class="mono" x="20" y="44" font-size="17" fill="#fff">POURQUOI</text><text class="mono" x="20" y="538" font-size="17" fill="#fff">COMMENT</text>
+<path d="M516 ${y0}h14v${yb-y0}h-14" fill="none" stroke="#00CFCF" stroke-width="2.5"/>
+<text class="mono" x="560" y="${(y0+yb)/2}" font-size="18" fill="#00CFCF" text-anchor="middle" transform="rotate(90 560 ${(y0+yb)/2})">OBLIGATOIRE</text>
+<text class="mono" x="516" y="${yb+gap+h/2+6}" font-size="18" fill="#C3CCDE">FACULTATIF</text>`;
+document.getElementById('visuel').innerHTML=s;
+</script></body></html>

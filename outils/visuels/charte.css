@@ -1,0 +1,10 @@
+/* Charte des visuels de cours : fond sombre de l'espace membre. */
+@font-face{font-family:Rajdhani;font-weight:700;src:url(../pdf/node_modules/@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(../pdf/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../pdf/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inconsolata;font-weight:700;src:url(../pdf/node_modules/@fontsource/inconsolata/files/inconsolata-latin-700-normal.woff2)}
+:root{--fond:#0A0E1A;--surface:#111827;--trait:#2B3850;--teal:#00CFCF;--orange:#FF7A50;--ambre:#E8B84B;--texte:#E7ECF5;--doux:#9AA7C0}
+body{margin:0;background:var(--fond)}
+svg{display:block;font-family:Inter,sans-serif}
+.titre{font-family:Rajdhani;font-weight:700;fill:#fff}
+.mono{font-family:Inconsolata;font-weight:700;letter-spacing:.1em}

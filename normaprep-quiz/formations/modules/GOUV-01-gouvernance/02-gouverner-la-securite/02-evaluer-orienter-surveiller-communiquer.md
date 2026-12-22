@@ -7,9 +7,7 @@ clauses: ["ISO 27014"]
 
 L'ISO/IEC 27014 est la norme consacrée à la gouvernance de la sécurité de l'information. Elle décrit ce que fait concrètement un organe de gouvernance à travers quatre activités, qui s'enchaînent et se répètent.
 
-:::a-faire Schéma
-Cycle en quatre temps : évaluer, orienter, surveiller, puis retour à évaluer, avec « communiquer » en anneau tout autour. Sous chaque temps, l'exemple de la PME de logistique. Très bon candidat pour un GIF : les étapes s'allument l'une après l'autre.
-:::
+![Cycle animé : évaluer, orienter, surveiller, puis évaluer de nouveau. Le management met en œuvre entre orienter et surveiller. Communiquer entoure les trois autres activités](../images/cycle-de-gouvernance.gif "Les quatre activités de la gouvernance, dans la PME de logistique")
 
 | Activité | Ce que fait la direction | Dans la PME de logistique |
 |---|---|---|

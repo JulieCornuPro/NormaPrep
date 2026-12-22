@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-01-gouvernance/images/cycle-de-gouvernance.gif">
+<svg id="visuel" width="640" height="680" viewBox="0 0 640 680"></svg>
+<script>
+const E=[['Évaluer','Une panne majeure arrêterait','les expéditions quatre jours.'],
+['Orienter','Un arrêt ne doit pas dépasser une','journée : 40 000 € sont accordés.'],
+['Surveiller','Chaque trimestre, la direction reçoit','le résultat du test de restauration.'],
+['Communiquer','Les grands clients connaissent','les engagements de reprise.'],
+['Gouverner la sécurité','Quatre activités, puis le cycle','recommence.']];
+const cx=320,cy=278,R=248,r=150,A=[-90,30,150],rn=66;
+const P=(a,ra)=>[cx+ra*Math.cos(a*Math.PI/180),cy+ra*Math.sin(a*Math.PI/180)];
+const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=h(a),B=h(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t))})`};
+const arc=(a,b,ra)=>{const[x,y]=P(a,ra),[X,Y]=P(b,ra);return`M${x} ${y}A${ra} ${ra} 0 0 1 ${X} ${Y}`};
+// Scènes : 0 à 3 = une activité mise en avant ; 4 = vue complète. u = avancement de la transition (0 à 1).
+window.scenes=[2600,2800,2800,2800,3600];
+window.dessiner=(k,u)=>{const on=i=>k===4?(i===3?1:u):i===k?u:(i===k-1?1-u:0);
+ const vu=i=>k===4||i<k?1:i===k?u:0;
+ let s='<defs>';['a','b'].forEach((n,i)=>s+=`<marker id="${n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${i?'#00CFCF':'#46546F'}"/></marker>`);
+ s+=`<path id="haut" d="${arc(-150,-30,R-7)}"/></defs>`;
+ const c=on(3);
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${mix('#111827','#0B2B33',c)}" stroke-width="40"/>
+ <circle cx="${cx}" cy="${cy}" r="${R+20}" fill="none" stroke="${mix('#2B3850','#00CFCF',c)}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${R-20}" fill="none" stroke="${mix('#2B3850','#00CFCF',c)}" stroke-width="2"/>
+ <text class="titre" font-size="27" letter-spacing="1.5" style="fill:${mix('#9AA7C0','#FFFFFF',c)}"><textPath href="#haut" startOffset="50%" text-anchor="middle">Communiquer</textPath></text>`;
+ [[0,1],[1,2],[2,0]].forEach(([i,j])=>{const a=A[i]+30,b=A[i]+90,act=j===0?(k===4?u:0):vu(j);
+  s+=`<path d="${arc(a,b,r)}" fill="none" stroke="#46546F" stroke-width="3" marker-end="url(#a)"/>`;
+  if(act>.02)s+=`<path d="${arc(a,a+(b-a)*act,r)}" fill="none" stroke="#00CFCF" stroke-width="3.5" ${act>.6?'marker-end="url(#b)"':''}/>`;});
+ A.forEach((a,i)=>{const[x,y]=P(a,r),o=on(i),v=vu(i);
+  s+=`<circle cx="${x}" cy="${y}" r="${rn}" fill="${mix(v>.5?'#0B2B33':'#111827','#00CFCF',o)}" stroke="${mix('#2B3850','#00CFCF',v)}" stroke-width="2.5"/>
+  <text class="titre" x="${x}" y="${y+8}" font-size="26" text-anchor="middle" style="fill:${o>.45?'#04191C':v>.5?'#FFFFFF':'#9AA7C0'}">${E[i][0]}</text>`;});
+ s+=`<text x="${cx}" y="${cy+178}" font-size="16" fill="#C3CCDE" text-anchor="middle">Le management met en œuvre</text>`;
+ const t=k===4?E[4]:E[k];
+ s+=`<rect x="20" y="566" width="600" height="104" fill="#111827"/><rect x="20" y="566" width="4" height="104" fill="#00CFCF"/>
+ <g opacity="${u}"><text class="titre" x="44" y="${600}" font-size="25" style="fill:#00CFCF">${t[0]}</text>
+ <text x="44" y="628" font-size="19" fill="#E7ECF5">${t[1]}</text><text x="44" y="654" font-size="19" fill="#E7ECF5">${t[2]}</text></g>`;
+ document.getElementById('visuel').innerHTML=s;};
+dessiner(4,1);
+</script></body></html>
