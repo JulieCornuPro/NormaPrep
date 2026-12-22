@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-06",
+  "titre": "Actifs et données",
+  "resume": "Savoir ce que l'on possède, qui en décide et combien de temps on le garde, de la création à la destruction.",
+  "niveau": 2,
+  "seuil": 80,
+  "prerequis": ["GOUV-02", "GOUV-03"]
+}

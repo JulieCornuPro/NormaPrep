@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-06-actifs-et-donnees/images/detruire-selon-le-support.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s=txt(20,12,'SUPPORT',{p:'mono',t:18,c:C.teal})+txt(236,12,'CE QUI CONVIENT',{p:'mono',t:18,c:C.ambre});
+ [['Disque dur magnétique','Réécriture complète, démagnétisation ou broyage'],['SSD, téléphone, clé USB','Chiffré : détruire la clé|Non chiffré : broyer'],['Papier','Broyeur à coupe croisée'],['Cloud','Clause au contrat, clé détruite, attestation'],['Photocopieur loué','Effacement prévu au contrat, avant le retour']].forEach(([t,q],i)=>{const y=44+i*118;s+=boite(20,y,190,102,t,'',{f:C.tealFonce,b:C.teal,tt:24,m:12})+fleche([[212,y+51],[234,y+51]],{c:C.clair,e:3})+`<rect x="237" y="${y}" width="303" height="102" fill="${C.surface}" stroke="${C.ambre}" stroke-width="2"/>`+txt(255,y+(102-haut(q,270,'fort',20))/2,q,{t:20,p:'fort',l:270});});return s;});
+</script></body></html>

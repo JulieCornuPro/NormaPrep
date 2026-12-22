@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-06-actifs-et-donnees/images/circuit-dun-acces.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2600,2600,2600,2600,3800],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['1','Utilisatrice','Une commerciale demande l’accès aux tarifs, pour un an',C.clair,C.surface],['2','Propriétaire','Le directeur commercial accorde la lecture seule',C.ambre,C.ambreFonce],['3','Dépositaire','La DSI ouvre le droit et l’enregistre',C.teal,C.tealFonce],['4','Propriétaire','Chaque trimestre, il revoit la liste des accès',C.ambre,C.ambreFonce]].forEach(([n,t,q,c,f],i)=>{const y=16+i*158,v=vu(i);
+  s+=`<rect x="20" y="${y}" width="452" height="124" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/><circle cx="62" cy="${y+62}" r="24" fill="${mix(C.trait,c,v)}"/>`+txt(62,y+47,n,{p:'titre',t:30,a:'middle',c:C.encre})+txt(104,y+16,t,{p:'titre',t:27,c:mix(C.gris,c,v)})+txt(104,y+55,q,{t:19.5,p:'fort',l:352,op:v});
+  if(i<3)s+=fleche([[246,y+126],[246,y+155]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});});
+ const r=vu(4);if(r>.02)s+=`<g opacity="${r}">`+fleche([[474,552],[512,552],[512,394],[475,394]],{c:C.teal,e:4})+`<g transform="rotate(-90 536 473)">${txt(536,464,'À retirer',{t:19,p:'fort',a:'middle',c:C.teal})}</g></g>`;return s;});
+</script></body></html>

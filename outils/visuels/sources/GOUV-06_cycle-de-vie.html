@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-06-actifs-et-donnees/images/cycle-de-vie.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2000,2000,2000,2000,2000,2000,3400],(k,u)=>{const vu=i=>k>i?1:k===i?u:0,E=[['Création','Mention « Confidentiel » dès le modèle'],['Stockage','Disque chiffré, accès limités'],['Utilisation','Lecture seule, écran à l’abri des regards'],['Transfert','Lien protégé, qui expire'],['Archivage','Espace à part, date de fin'],['Destruction','Méthode adaptée, preuve gardée']],pas=104,Y=i=>16+i*pas+45;
+ let s=`<line x1="52" y1="${Y(0)}" x2="52" y2="${Y(5)}" stroke="${C.trait}" stroke-width="5"/>`;const h=k>5?Y(5):k===0?Y(0):Y(k-1)+(Y(k)-Y(k-1))*u;s+=`<line x1="52" y1="${Y(0)}" x2="52" y2="${h}" stroke="${C.teal}" stroke-width="5"/>`;
+ E.forEach(([t,q],i)=>{const v=vu(i),c=i===5?C.orange:C.teal,f=i===5?C.orangeFonce:C.tealFonce,y=16+i*pas;s+=`<circle cx="52" cy="${Y(i)}" r="21" fill="${mix(C.surface,c,v)}" stroke="${mix(C.gris,c,v)}" stroke-width="2.5"/>`+txt(52,Y(i)-13,String(i+1),{p:'titre',t:26,a:'middle',c:v>.5?C.encre:C.doux})
+  +`<rect x="92" y="${y}" width="448" height="90" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(112,y+13,t,{p:'titre',t:27,c:mix(C.doux,'#FFFFFF',v)})+txt(112,y+53,q,{t:19,p:'fort',l:415,op:v});});return s;});
+</script></body></html>

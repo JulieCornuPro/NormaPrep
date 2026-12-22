@@ -367,5 +367,57 @@ def feuille_de_route():
         "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-05_feuille-de-route.xlsx')
 
+def inventaire_des_actifs():
+    from datetime import date
+    ref = 'NP-REG-06'; wb = Workbook(); ws = wb.active; ws.title = 'Informations'; L, F = 5, 155
+    niv = ['Public', 'Interne', 'Confidentiel', 'Très confidentiel']; coul = (('Très confidentiel', 'FFD6C8'), ('Confidentiel', 'FBEBC2'), ('Interne', 'CFF3F3'))
+    def teinte(w, plage):
+        for v, c in coul: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    def dates(w, cols, fin):
+        for c in cols:
+            for r in range(L + 1, fin + 1): w[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+    bandeau(ws, 'Inventaire : informations et activités', ref, 0)
+    entetes(ws, L, [('N°', 8), ('Information ou activité', 36), ('Propriétaire (fonction)', 24), ('Dépositaire', 22), ('Classification', 17), ('Supports qui la portent (n°)', 24), ('Catégorie de conservation', 26), ('Vérifié le', 12), ('À vérifier avant le', 13), ('Constat', 24)])
+    for i, v in enumerate([['I-001', 'Planning des expéditions', 'Directeur des opérations', 'DSI', 'Interne', 'S-001, S-002', '', date(2026, 11, 16)],
+        ['I-002', 'Grille tarifaire des clients', 'Directeur commercial', 'DSI', 'Confidentiel', 'S-003', 'Grilles tarifaires', date(2026, 11, 17)],
+        ['I-003', 'Adresses de livraison', '', 'Éditeur du logiciel de tournées', 'Confidentiel', 'S-004', '', date(2026, 11, 20)]], start=L + 1): exemple(ws, i, v)
+    dates(ws, 'HI', F)
+    for r in range(L + 1, F + 1):
+        ws[f'I{r}'] = f'=IF(H{r}="","",EDATE(H{r},12))'
+        ws[f'J{r}'] = f'=IF(B{r}="","",IF(C{r}="","Propriétaire manquant",IF(E{r}="","Classification manquante",IF(H{r}="","Jamais vérifié",IF(I{r}<TODAY(),"Vérification en retard","À jour")))))'
+    cadre(ws, L + 1, F); liste(ws, niv, f'E{L+1}:E{F}'); teinte(ws, f'E{L+1}:E{F}'); ws.auto_filter.ref = f'A{L}:J{F}'
+    su = wb.create_sheet('Supports'); bandeau(su, 'Inventaire : supports', ref, 0)
+    entetes(su, L, [('N°', 8), ('Support', 36), ('Type', 18), ('Emplacement ou hébergeur', 30), ('Propriétaire (fonction)', 24), ('Dépositaire', 22), ('N° de série ou version', 20), ('Chiffré', 10), ('Fin de support', 13), ('Statut', 14), ('Constat', 26)])
+    for i, v in enumerate([['S-001', "Application d'expédition", 'Application', 'Serveur du siège', 'Directeur des opérations', 'DSI', '', 'Oui', date(2029, 12, 31), 'En service'],
+        ['S-002', 'Tablettes des conducteurs (lot de 40)', 'Matériel', 'Camions', 'Directeur des opérations', 'DSI', 'Voir liste du parc', 'Oui', '', 'En service'],
+        ['S-003', 'Serveur de fichiers', 'Matériel', 'Local technique du siège', 'DSI', 'DSI', '', 'Non', date(2027, 1, 31), 'En service'],
+        ['S-004', 'Logiciel de tournées en ligne', 'Service en ligne', 'Hébergé par son éditeur', 'Directeur des opérations', 'Éditeur', '', '', '', 'À régulariser']], start=L + 1): exemple(su, i, v)
+    dates(su, 'I', F)
+    for r in range(L + 1, F + 1):
+        su[f'K{r}'] = f'=IF(OR(B{r}="",J{r}="Retiré"),"",IF(E{r}="","Propriétaire manquant",IF(I{r}="","Fin de support à renseigner",IF(I{r}<TODAY(),"Support terminé",IF(I{r}<EDATE(TODAY(),6),"Fin dans moins de 6 mois","Pris en charge")))))'
+    cadre(su, L + 1, F); liste(su, ['Application', 'Matériel', 'Service en ligne', 'Réseau', 'Local', 'Papier', 'Personne', 'Prestataire'], f'C{L+1}:C{F}'); liste(su, ['Oui', 'Non', 'Sans objet'], f'H{L+1}:H{F}')
+    liste(su, ['En service', 'À régulariser', 'À retirer', 'Retiré'], f'J{L+1}:J{F}'); su.auto_filter.ref = f'A{L}:K{F}'
+    al = PatternFill('solid', fgColor='FFD6C8')
+    for w, c, vals in ((ws, 'J', ('Propriétaire manquant', 'Classification manquante', 'Jamais vérifié', 'Vérification en retard')), (su, 'K', ('Propriétaire manquant', 'Support terminé', 'Fin dans moins de 6 mois'))):
+        for v in vals: w.conditional_formatting.add(f'{c}{L+1}:{c}{F}', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=al))
+    co = wb.create_sheet('Conservation'); G = 65; bandeau(co, 'Calendrier de conservation', ref, 0)
+    entetes(co, L, [('Catégorie', 30), ('Propriétaire (fonction)', 24), ('Emplacement', 24), ('Point de départ', 28), ('Durée (années)', 10), ('Justification : loi, contrat, besoin', 40), ('À la fin', 20), ('Gel en cours', 10), ('Lot le plus ancien : point de départ', 18), ('Date de fin', 13), ('Constat', 22)])
+    for i, v in enumerate([['Factures clients', 'Directeur financier', 'Logiciel comptable', "Clôture de l'exercice", 10, 'Code de commerce, art. L123-22', 'Destruction', 'Non', date(2016, 12, 31)],
+        ['Contrats clients', 'Directeur commercial', "Coffre d'archives", 'Fin du contrat', 5, 'Délai pendant lequel un litige reste possible, à faire valider', 'Destruction', 'Oui', date(2020, 6, 30)],
+        ['Grilles tarifaires', 'Directeur commercial', 'Serveur de fichiers', 'Remplacement par une nouvelle version', 3, "Besoin de l'activité", 'Destruction', 'Non', date(2025, 1, 1)]], start=L + 1): exemple(co, i, v)
+    dates(co, 'IJ', G)
+    for r in range(L + 1, G + 1):
+        co[f'J{r}'] = f'=IF(OR(E{r}="",I{r}=""),"",EDATE(I{r},12*E{r}))'
+        co[f'K{r}'] = f'=IF(J{r}="","",IF(H{r}="Oui","Gel : ne pas détruire",IF(J{r}<TODAY(),"Échu : à traiter","À conserver")))'
+    cadre(co, L + 1, G); liste(co, ['Destruction', 'Archivage définitif', 'Décision du propriétaire'], f'G{L+1}:G{G}'); liste(co, ['Oui', 'Non'], f'H{L+1}:H{G}')
+    for v, c in (('Gel : ne pas détruire', 'FFD6C8'), ('Échu : à traiter', 'FBEBC2')): co.conditional_formatting.add(f'K{L+1}:K{G}', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    mode_emploi(wb, ref, ["Commencez par l'onglet Informations : cinq lignes par responsable d'activité suffisent pour démarrer.",
+        "Dans l'onglet Supports, inscrivez ce qui stocke, traite ou transporte ces informations, puis reportez les numéros dans la colonne prévue.",
+        "Le propriétaire décide et répond de la protection. Le dépositaire applique. Indiquez des fonctions, pas des noms.",
+        "Les colonnes Constat signalent un propriétaire absent, une vérification en retard ou un support bientôt abandonné par son éditeur.",
+        "Dans l'onglet Conservation, faites valider les durées par un juriste ou un expert-comptable. Un gel suspend toute destruction.",
+        "Ce fichier décrit vos points faibles : limitez-en l'accès.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-06_inventaire-des-actifs.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs()

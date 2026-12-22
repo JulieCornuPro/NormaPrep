@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-06-actifs-et-donnees/images/niveaux-de-classification.png"><script src="../schema.js"></script>
+<script>
+schema(560,620,()=>[['Très confidentiel','Projet de rachat','Liste nominative, fichier chiffré',C.orange,C.orangeFonce],['Confidentiel','Grille tarifaire','Accès limité, lien protégé',C.ambre,C.ambreFonce],['Interne','Planning des expéditions','Reste dans l’entreprise',C.teal,C.tealFonce],['Public','Horaires d’ouverture','Peut circuler, doit rester exact',C.clair,C.surface]].map(([t,e,r,c,f],i)=>{const y=16+i*150;
+ return`<rect x="20" y="${y}" width="520" height="136" fill="${f}" stroke="${c}" stroke-width="2"/><rect x="20" y="${y}" width="14" height="136" fill="${c}"/>`+txt(54,y+16,t,{p:'titre',t:30,c})+txt(54,y+58,e,{t:19,c:C.clair,l:470})+txt(54,y+92,r,{t:20,p:'fort',l:470});}).join(''));
+</script></body></html>
