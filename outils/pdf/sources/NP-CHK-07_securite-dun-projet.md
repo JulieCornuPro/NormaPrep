@@ -7,7 +7,7 @@ module: GOUV-10
 references: ISO 27001 A.5.8 · NIS2 art. 21
 ---
 
-> Modèle NormaPrep. Le chef de projet remplit la première page dès l'idée, en trente minutes avec le RSSI. La suite se complète au fil du projet.
+> Modèle NormaPrep. Le chef de projet remplit la première page dès l'idée, en trente minutes avec le RSSI. Comptez ensuite les oui du tri. Aucun : cette page suffit. Un ou deux : parties 3 à 5, en version courte. Trois ou plus : parties 3 à 5 et analyse de risques.
 
 # 1. Le projet
 
@@ -27,8 +27,6 @@ references: ISO 27001 A.5.8 · NIS2 art. 21
 | Un nouveau fournisseur accédera-t-il à nos systèmes ? | [Oui / Non] |
 | Une loi ou un contrat impose-t-il quelque chose ? | [Oui / Non, référence] |
 | Pourrait-il mettre des personnes en danger ? | [Oui / Non] |
-
-Aucun oui : cette page suffit. Un ou deux : parties 3 à 5, en version courte. Trois ou plus : parties 3 à 5 et analyse de risques.
 
 # 3. Les besoins et les exigences
 
