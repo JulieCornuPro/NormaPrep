@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-13-indicateurs/images/quatre-points-de-vue.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s='';[['Finances','Quelles pertes évitons-nous ?','Coût des interruptions'],['Clients','Leur confiance progresse-t-elle ?','Délai de réponse aux questionnaires'],['Fonctionnement interne','Nos mesures marchent-elles ?','Temps de reprise constaté'],['Compétences','Saurons-nous faire face demain ?','Fonctions avec un remplaçant formé']].forEach(([t,q,n],i)=>{const y=14+i*158;
+  s+=`<rect x="20" y="${y}" width="520" height="134" fill="${C.surface}" stroke="${C.teal}" stroke-width="2"/>`+txt(40,y+10,t,{p:'titre',t:28,c:'#fff'})+txt(40,y+48,q,{t:20.5,p:'fort',c:C.clair,l:480})+`<rect x="34" y="${y+84}" width="492" height="38" fill="${C.tealFonce}"/>`+txt(48,y+91,n,{t:20,p:'fort',c:'#fff',l:470});
+  if(i<3)s+=fleche([[280,y+157],[280,y+137]],{c:C.clair,e:3.5});});return s;});
+</script></body></html>

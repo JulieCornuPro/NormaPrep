@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-13-indicateurs/images/trois-indicateurs.png"><script src="../schema.js"></script>
+<script>
+schema(560,620,()=>{let s='';[['KCI','La mesure fonctionne-t-elle ?','30 / 30','nuits réussies','Oui',C.teal,30,30],['KRI','Le risque monte-t-il ?','2 / 5','applications sans copie isolée','À traiter',C.orange,2,5],['KPI','L’objectif est-il atteint ?','20 h','pour redémarrer, 24 h visées','Oui',C.teal,20,24]].forEach(([k,q,v,d,e,c,a,b],i)=>{const y=14+i*202;
+  s+=`<rect x="20" y="${y}" width="520" height="188" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(40,y+14,k,{p:'mono',t:20,c:C.teal})+txt(96,y+12,q,{t:21,p:'fort',c:C.clair,l:430})
+  +txt(40,y+50,v,{p:'titre',t:52,c:'#fff'})+txt(218,y+74,d,{t:20,p:'fort',c:C.clair,l:310});
+  s+=`<rect x="40" y="${y+128}" width="350" height="16" fill="${C.fond}"/><rect x="40" y="${y+128}" width="${350*a/b}" height="16" rx="3" fill="${c}"/>`+`<circle cx="416" cy="${y+136}" r="8" fill="${c}"/>`+txt(432,y+124,e,{t:20,p:'fort',c:'#fff'});});return s;});
+</script></body></html>

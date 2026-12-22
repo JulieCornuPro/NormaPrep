@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-13-indicateurs/images/lire-un-indicateur.png"><script src="../schema.js"></script>
+<script>
+schema(560,590,()=>{let s='';const N=(n,y)=>{s+=`<circle cx="42" cy="${y}" r="19" fill="${C.ambre}"/>`+txt(42,y-14,String(n),{p:'titre',t:24,a:'middle',c:C.encre});};
+ s+=`<rect x="78" y="14" width="462" height="562" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`;
+ const L=y=>{s+=`<path d="M98 ${y}H520" stroke="${C.trait}" stroke-width="1.5"/>`;};
+ N(1,66);s+=txt(98,30,'Deux comptes restent sans second facteur',{p:'titre',t:28,c:'#fff',l:425});L(122);
+ N(2,180);s+=txt(98,132,'40 / 42',{p:'titre',t:64,c:'#fff'})+txt(300,166,'comptes protégés',{t:21,p:'fort',c:C.clair});L(230);
+ N(3,274);s+=txt(98,244,'Cible : 42 sur 42',{t:21,p:'fort',c:'#fff'})+`<rect x="98" y="284" width="422" height="16" fill="${C.fond}"/><rect x="98" y="284" width="${422*40/42}" height="16" rx="3" fill="${C.teal}"/>`;L(326);
+ N(4,374);s+=txt(98,340,'Évolution',{t:20,p:'fort',c:C.clair})+txt(98,368,'38 au trimestre précédent, 40 aujourd’hui',{t:21,p:'fort',c:'#fff',l:420});L(430);
+ N(5,498);s+=txt(98,444,'Suite prévue',{t:20,p:'fort',c:C.clair})+txt(98,472,'Les deux comptes de prestataires passent au second facteur avant le 31 janvier. Responsable : DSI',{t:21,p:'fort',c:'#fff',l:420});return s;});
+</script></body></html>

@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-13-indicateurs/images/la-moyenne-cache.png"><script src="../schema.js"></script>
+<script>
+schema(560,600,()=>{const D=[1,1,1,2,2,2,2,3,3,96],X=v=>70+v*4.3;let s=txt(20,10,'DURÉE DE CHAQUE INTERRUPTION, EN HEURES',{p:'mono',t:18,c:C.clair,l:520});
+ D.forEach((v,i)=>{const y=60+i*34;s+=`<rect x="70" y="${y}" width="${Math.max(4,v*4.3)}" height="22" rx="3" fill="${i===9?C.orange:C.teal}"/>`+txt(58,y+1,String(i+1),{t:18.5,a:'end',c:C.clair})+(i===9?txt(X(96)-10,y+1,'96 h : l’attaque',{t:20,p:'fort',a:'end',c:C.encre}):'');});
+ s+=`<path d="M${X(11.3)} 48V398" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 5"/>`+txt(X(11.3)+12,130,'Moyenne : 11 h',{p:'titre',t:26,c:'#fff'})+txt(X(11.3)+12,164,'Aucune interruption n’a duré cela',{t:20,p:'fort',c:C.clair,l:380});
+ [['Médiane','2 h','Le cas ordinaire',C.teal],['Maximum','96 h','Le cas qui menace',C.orange]].forEach(([t,v,q,c],i)=>{const x=20+i*265;s+=`<rect x="${x}" y="424" width="255" height="156" fill="${C.surface}" stroke="${c}" stroke-width="2.5"/>`+txt(x+20,438,t,{t:20,p:'fort',c:C.clair})+txt(x+20,464,v,{p:'titre',t:52,c:'#fff'})+txt(x+20,538,q,{t:20,p:'fort',c:C.clair});});return s;});
+</script></body></html>

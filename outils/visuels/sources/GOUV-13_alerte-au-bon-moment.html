@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-13-indicateurs/images/alerte-au-bon-moment.gif"><script src="../schema.js"></script>
+<script>
+animation(560,560,[2600,2800,2800,3800],(k,u)=>{const D=[4,5,6,8,12,7,5,4],M=['J','F','M','A','M','J','J','A'],X=i=>74+i*62,Y=v=>420-v*31;let s='';
+ const n=[3,4,4,7],p=k===0?u*3:k===1?3+u:k===2?4:4+u*3;
+ [0,5,10].forEach(v=>{s+=(v===10?'':`<path d="M60 ${Y(v)}H536" stroke="${C.trait}" stroke-width="1.5"/>`)+txt(48,Y(v)-13,v+' %',{t:18.5,a:'end',c:C.clair});});
+ s+=`<path d="M60 ${Y(10)}H536" stroke="${C.orange}" stroke-width="2" stroke-dasharray="8 6"/>`+txt(66,Y(10)-32,'Seuil d’alerte',{t:19,p:'fort',c:C.clair});
+ M.forEach((m,i)=>{s+=txt(X(i),428,m,{t:18.5,a:'middle',c:C.clair});});
+ const P=[];for(let i=0;i<=Math.floor(p);i++)P.push([X(i),Y(D[i])]);const f=p-Math.floor(p),i=Math.floor(p);if(f>0&&i<7)P.push([X(i)+62*f,Y(D[i]+(D[i+1]-D[i])*f)]);
+ s+=`<path d="M${P.map(a=>a.join(' ')).join('L')}" fill="none" stroke="#fff" stroke-width="3"/>`;
+ for(let j=0;j<=Math.floor(p+1e-6);j++)s+=`<circle cx="${X(j)}" cy="${Y(D[j])}" r="${j===4?10:5}" fill="${j===4?C.orange:'#fff'}" stroke="${C.fond}" stroke-width="2"/>`;
+ if(p>=4)s+=txt(X(4)+18,Y(12)-14,'12 %',{p:'titre',t:28,c:'#fff'});if(k===3&&u>.98)s+=txt(X(7),Y(4)+10,'4 %',{p:'titre',t:28,a:'middle',c:'#fff'});
+ const T=[['La part monte depuis janvier','Sous le seuil, personne ne réagit encore',C.ambre],['Mai : seuil franchi','La fiche dit déjà quoi faire',C.orange],['La cause est cherchée','Un serveur de mises à jour saturé',C.ambre],['Réparé, puis vérifié','Retour à 4 % en août',C.teal]][k];
+ return s+`<rect x="20" y="466" width="520" height="82" fill="${C.surface}" stroke="${T[2]}" stroke-width="2.5"/>`+txt(280,474,T[0],{p:'titre',t:26,a:'middle',c:'#fff'})+txt(280,510,T[1],{t:20,p:'fort',a:'middle',c:C.clair,l:500});});
+</script></body></html>

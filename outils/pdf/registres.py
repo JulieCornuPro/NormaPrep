@@ -684,5 +684,50 @@ def registre_des_fournisseurs():
         "Ce registre ne remplace pas le registre d'informations exigé par DORA, dont le format est imposé.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-12_registre-des-fournisseurs.xlsx')
 
+def tableau_de_bord():
+    ref = 'NP-REG-13'; wb = Workbook(); L, F = 5, 25; M = ['Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc']
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    sy = wb.active; sy.title = 'Synthèse'; bandeau(sy, 'Tableau de bord de la sécurité', ref, 0)
+    entetes(sy, L, [('Point de vue', 22), ('Indicateur', 44), ('Unité', 12), ('Dernière valeur', 11), ('Valeur précédente', 11), ('Évolution', 14), ('Cible', 9), ("Seuil d'alerte", 9), ('État', 16), ('Ce que cela signifie, et la suite', 60)])
+    de = wb.create_sheet('Indicateurs'); bandeau(de, 'Définition des indicateurs', ref, 0)
+    entetes(de, L, [('N°', 7), ('Indicateur', 44), ('Point de vue', 22), ('Famille', 10), ('Unité', 12), ('Le bon sens', 13), ('Cible', 9), ("Seuil d'alerte", 10), ('Source', 32), ('Répond du résultat (fonction)', 24), ("Réaction en cas d'alerte", 44), ('Constat', 24)])
+    me = wb.create_sheet('Mesures'); bandeau(me, "Relevés de l'année", ref, 0)
+    entetes(me, L, [('N°', 7), ('Indicateur', 44)] + [(m, 8) for m in M] + [('Constat', 24)])
+    ex = [
+        ['I-01', 'Temps de remise en service constaté au dernier test', 'Fonctionnement interne', 'KPI', 'heures', 'Plus bas', 24, 24, 'Compte rendu de test', 'DSI', 'Nouveau test sous 30 jours', [31, None, None, 27, None, None, 24, None, None, 20]],
+        ['I-02', 'Applications essentielles sans copie isolée', 'Fonctionnement interne', 'KRI', 'sur 5', 'Plus bas', 0, 1, 'Inventaire', 'DSI', 'Date de couverture présentée au comité', [5, 5, 4, 4, 3, 3, 3, 2, 2, 2]],
+        ['I-03', 'Comptes distants avec second facteur', 'Fonctionnement interne', 'KCI', 'sur 42', 'Plus haut', 42, 40, 'Annuaire', 'DSI', 'Suspendre les comptes non couverts', [30, 30, 33, 36, 36, 38, 38, 38, 40, 40]],
+        ['I-04', 'Appareils sans mise à jour récente', 'Fonctionnement interne', 'KRI', '%', 'Plus bas', 5, 10, 'Outil de gestion du parc', 'DSI', 'Chercher la cause sous une semaine', [4, 5, 6, 8, 12, 7, 5, 4, 4, 4]],
+        ['I-05', 'Délai de réponse aux questionnaires des clients', 'Clients', 'KPI', 'jours', 'Plus bas', 10, 15, 'Suivi commercial', 'Directrice commerciale', 'Réunir le dossier type', [None, None, 24, None, None, 16, None, None, 12]],
+        ['I-06', "Heures d'interruption dues à un incident, cumul de l'année", 'Finances', 'KPI', 'heures', 'Plus bas', 24, 48, 'Registre des incidents', 'Directeur des opérations', 'Analyse présentée au comité', [0, 0, 1, 1, 3, 3, 4, 4, 6, 6]],
+        ['I-07', 'Fonctions essentielles avec un remplaçant formé', 'Compétences', 'KPI', 'sur 6', 'Plus haut', 6, 4, 'Ressources humaines', 'Directeur général', 'Désigner et former', [2, 2, 2, 3, 3, 3, 3, 3, 4, 4]]]
+    for i, v in enumerate(ex, start=L + 1): exemple(de, i, v[:11]); exemple(me, i, [None, None] + v[11])
+    for r in range(L + 1, F + 1):
+        de[f'L{r}'] = f'=IF(B{r}="","",IF(J{r}="","Responsable manquant",IF(OR(G{r}="",H{r}=""),"Cible ou seuil à fixer",IF(K{r}="","Réaction à écrire","Complet"))))'
+        me[f'A{r}'] = f'=IF(Indicateurs!A{r}="","",Indicateurs!A{r})'; me[f'B{r}'] = f'=IF(Indicateurs!B{r}="","",Indicateurs!B{r})'
+        g = f'Mesures!C{r}:N{r}'; n = f'COUNT({g})'
+        me[f'O{r}'] = f'=IF(B{r}="","",IF(COUNT(C{r}:N{r})=0,"Aucun relevé",IF(COUNT(C{r}:N{r})<3,"Point de départ à établir","Suivi")))'
+        for c, k in (('A', 'C'), ('B', 'B'), ('C', 'E')): sy[f'{c}{r}'] = f'=IF(Indicateurs!{k}{r}="","",Indicateurs!{k}{r})'
+        for c, k in (('G', 'G'), ('H', 'H')): sy[f'{c}{r}'] = f'=IF(Indicateurs!{k}{r}="","",Indicateurs!{k}{r})'
+        # Dernier relevé, puis le dernier avant lui : les mois sans mesure sont ignorés.
+        sy[f'D{r}'] = f'=IF({n}=0,"",INDEX({g},MATCH(9E+99,{g})))'
+        sy[f'E{r}'] = f'=IF({n}<2,"",LOOKUP(9E+99,Mesures!C{r}:INDEX({g},MATCH(9E+99,{g})-1)))'
+        b = f'Indicateurs!F{r}="Plus haut"'
+        sy[f'F{r}'] = f'=IF(OR(D{r}="",E{r}=""),"",IF(D{r}=E{r},"Stable",IF(({b})=(D{r}>E{r}),"S\'améliore","Se dégrade")))'
+        sy[f'I{r}'] = f'=IF(OR(D{r}="",G{r}="",H{r}=""),"",IF({b},IF(D{r}>=G{r},"Cible atteinte",IF(D{r}<H{r},"Alerte","À surveiller")),IF(D{r}<=G{r},"Cible atteinte",IF(D{r}>H{r},"Alerte","À surveiller"))))'
+    for i, x in enumerate(['Objectif tenu. Prochain test en janvier.', 'Deux applications restent exposées. Couverture prévue en mars.', 'Deux comptes de prestataires. Échéance : 31 janvier.', 'Situation normale depuis juillet.', 'En progrès. Le dossier type est prêt.', "Aucun arrêt long cette année.", "Deux fonctions sans remplaçant, dont l'administration des sauvegardes."], start=L + 1): exemple(sy, i, [None] * 9 + [x])
+    for w, a, z in ((sy, L + 1, F), (de, L + 1, F), (me, L + 1, F)): cadre(w, a, z)
+    liste(de, ['Finances', 'Clients', 'Fonctionnement interne', 'Compétences'], f'C{L+1}:C{F}'); liste(de, ['KPI', 'KRI', 'KCI'], f'D{L+1}:D{F}'); liste(de, ['Plus haut', 'Plus bas'], f'F{L+1}:F{F}')
+    t(sy, f'I{L+1}:I{F}', (('Alerte', 'FFD6C8'), ('À surveiller', 'FBEBC2'), ('Cible atteinte', 'D7F5E3'))); t(sy, f'F{L+1}:F{F}', (('Se dégrade', 'FFD6C8'), ("S'améliore", 'D7F5E3')))
+    t(de, f'L{L+1}:L{F}', (('Responsable manquant', 'FFD6C8'), ('Cible ou seuil à fixer', 'FBEBC2'), ('Réaction à écrire', 'FBEBC2'), ('Complet', 'D7F5E3')))
+    mode_emploi(wb, ref, ["Définissez d'abord les indicateurs, dix au maximum pour une direction. L'onglet accepte vingt lignes.",
+        "« Le bon sens » dit si la valeur doit monter ou descendre. L'alerte se déclenche au-delà du seuil, dans le mauvais sens.",
+        "Chaque mois, notez les valeurs dans l'onglet Mesures. Un mois sans mesure reste vide : n'y mettez pas zéro.",
+        "Pour un pourcentage, écrivez 95 et non 0,95. Pour un petit nombre, préférez l'unité « sur 42 » au pourcentage.",
+        "Dans la Synthèse, écrivez vous-même ce que le chiffre signifie. Aucune formule ne le fera à votre place.",
+        "Établissez trois relevés avant de fixer une cible définitive.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-13_tableau-de-bord.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord()
