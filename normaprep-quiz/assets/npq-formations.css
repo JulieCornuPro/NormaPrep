@@ -163,7 +163,9 @@
 .npq-app .npq-fo-contenu img{ max-width:100%; height:auto; }
 .npq-app .npq-fo-contenu figcaption{ margin-top:8px; font-size:14px; color:var(--text-lo); }
 .npq-app .npq-fo-contenu .npq-tableau{ overflow-x:auto; }
-.npq-app .npq-fo-contenu table{ width:100%; border-collapse:collapse; font-size:15px; }
+.npq-app .npq-fo-contenu table{ width:100%; border-collapse:collapse; font-size:15px; margin-bottom:0; }
+/* npq-espace.css retire la bordure de la dernière ligne : ici, la grille est fermée. */
+.npq-app .npq-fo-contenu tbody tr:last-child td{ border-bottom:1px solid var(--border); }
 .npq-app .npq-fo-contenu th,
 .npq-app .npq-fo-contenu td{ padding:10px 12px; border:1px solid var(--border); text-align:left; vertical-align:top; }
 .npq-app .npq-fo-contenu th{ background:var(--surface); color:#fff; font-weight:600; }
