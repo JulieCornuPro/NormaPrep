@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-14-business-case/images/du-refus-au-projet.gif"><script src="../schema.js"></script>
+<script>
+animation(560,560,[2600,2800,2800,3600],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['Projet complet : refusé','60 000 €. « Trop cher cette année »','✕',C.orange,C.orangeFonce],['Étape réduite : acceptée','33 000 €, cinq applications essentielles','1',C.teal,C.tealFonce],['Bilan à six mois','Ce qui marche, ce qui a dépassé','2',C.ambre,C.ambreFonce],['Extension décidée','Avec des chiffres de la maison','3',C.teal,C.tealFonce]].forEach(([t,q,n,c,f],i)=>{const y=16+i*136,v=vu(i);
+  s+=`<rect x="20" y="${y}" width="520" height="108" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/><circle cx="60" cy="${y+54}" r="23" fill="${mix(C.trait,c,v)}"/>`+txt(60,y+39,n,{p:'titre',t:28,a:'middle',c:C.encre})+txt(102,y+16,t,{p:'titre',t:27,c:mix(C.gris,'#FFFFFF',v)})+txt(102,y+58,q,{t:20,p:'fort',l:425,op:v,c:C.clair});
+  if(i<3)s+=fleche([[280,y+110],[280,y+133]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});});return s;});
+</script></body></html>

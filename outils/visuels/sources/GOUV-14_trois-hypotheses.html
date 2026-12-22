@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-14-business-case/images/trois-hypotheses.png"><script src="../schema.js"></script>
+<script>
+schema(560,520,()=>{const X=v=>40+v*8.2;let s=txt(20,8,'PERTE ÉVITÉE PAR AN, EN EUROS',{p:'mono',t:18,c:C.clair});
+ [['Favorable','60 000 € une fois en 10 ans',4,'4 000'],['Centrale','120 000 € une fois en 5 ans',16,'16 000'],['Défavorable','240 000 € une fois en 3 ans',53,'53 000']].forEach(([t,q,v,l],i)=>{const y=84+i*112;
+  s+=txt(40,y,t,{p:'titre',t:25,c:'#fff'})+txt(520,y+3,q,{t:19,p:'fort',a:'end',c:C.clair,l:340})+`<rect x="40" y="${y+38}" width="${v*8.2}" height="34" rx="3" fill="${C.teal}"/>`+(v>40?txt(X(v)-12,y+42,l,{t:21,p:'fort',a:'end',c:C.encre}):v>10?txt(X(v)-12,y+42,l,{t:21,p:'fort',a:'end',c:C.encre}):txt(X(v)+10,y+42,l,{t:21,p:'fort',c:'#fff'}));});
+ [118,230,342].forEach(y=>{s+=`<path d="M${X(20)} ${y}V${y+42}" stroke="${C.ambre}" stroke-width="4"/>`;});
+ s+=`<path d="M${X(20)} 46V74" stroke="${C.ambre}" stroke-width="4"/>`+txt(X(20)+12,47,'Coût : 20 000 par an',{t:20,p:'fort',c:'#fff'});
+ return s+`<rect x="20" y="424" width="520" height="80" fill="${C.surface}" stroke="${C.ambre}" stroke-width="2.5"/>`+txt(280,432,'Point d’équilibre',{p:'titre',t:25,a:'middle',c:'#fff'})+txt(280,467,'Une attaque à 120 000 € tous les quatre ans',{t:20,p:'fort',a:'middle',c:C.clair,l:500});});
+</script></body></html>

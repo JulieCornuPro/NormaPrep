@@ -1,0 +1,7 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-14-business-case/images/le-dossier.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s=`<rect x="20" y="14" width="520" height="104" fill="${C.tealFonce}" stroke="${C.teal}" stroke-width="3"/>`+txt(40,24,'1. La demande',{p:'titre',t:29,c:'#fff'})+txt(40,66,'Combien, pour quoi, décision pour quand',{t:20.5,p:'fort',c:C.clair,l:480});
+ [['2. Le problème','Un fait daté'],['3. Les options','Dont ne rien faire'],['4. Le coût','Complet, sur trois ans'],['5. Le bénéfice','Trois hypothèses'],['6. Les risques','Ceux du projet'],['7. Sans décision','Ce qui reste exposé']].forEach(([t,q],i)=>{const x=20+(i%2)*265,y=130+Math.floor(i/2)*130;s+=`<rect x="${x}" y="${y}" width="255" height="118" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(x+18,y+16,t,{p:'titre',t:26,c:'#fff'})+txt(x+18,y+62,q,{t:20,p:'fort',c:C.clair,l:225});});
+ return s+`<rect x="20" y="520" width="520" height="104" fill="${C.surface}" stroke="${C.ambre}" stroke-width="3"/>`+txt(40,530,'8. Le succès',{p:'titre',t:29,c:'#fff'})+txt(40,572,'Comment nous le vérifierons, et à quelle date',{t:20.5,p:'fort',c:C.clair,l:480});});
+</script></body></html>

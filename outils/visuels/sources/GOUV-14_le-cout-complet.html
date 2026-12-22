@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-14-business-case/images/le-cout-complet.png"><script src="../schema.js"></script>
+<script>
+schema(560,650,()=>{let s=txt(20,8,'COÛT SUR TROIS ANS, EN EUROS',{p:'mono',t:18,c:C.clair});
+ [['Outil suivi en interne','57 000 €',[['Mise en service',3000],['Abonnement',18000],['Temps interne',36000]],'Aucune lecture la nuit',C.orange],['Prestataire','60 000 €',[['Mise en service',5000],['Abonnement',45000],['Temps interne',10000]],'Lecture jour et nuit',C.teal]].forEach(([t,v,L,q,c],i)=>{const y=44+i*302;
+  s+=`<rect x="20" y="${y}" width="520" height="286" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(40,y+14,t,{p:'titre',t:26,c:'#fff'})+txt(522,y+12,v,{p:'titre',t:30,a:'end',c:'#fff'});
+  L.forEach(([n,m],j)=>{const Y=y+66+j*54;s+=txt(40,Y+2,n,{t:19.5,p:'fort',c:C.clair})+`<rect x="196" y="${Y}" width="${m/45000*230}" height="28" rx="3" fill="${C.teal}"/>`+txt(196+m/45000*230+10,Y+2,m.toLocaleString('fr-FR').replace(/\s/g,' '),{t:20,p:'fort',c:'#fff'});});
+  s+=`<path d="M40 ${y+234}H520" stroke="${C.trait}" stroke-width="1.5"/><circle cx="49" cy="${y+260}" r="8" fill="${c}"/>`+txt(68,y+247,q,{t:20.5,p:'fort',c:'#fff'});});return s;});
+</script></body></html>

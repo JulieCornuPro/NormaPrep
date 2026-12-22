@@ -729,5 +729,54 @@ def tableau_de_bord():
         "Établissez trois relevés avant de fixer une cible définitive.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-13_tableau-de-bord.xlsx')
 
+def calculateur():
+    ref = 'NP-REG-14'; wb = Workbook(); L = 5
+    sy = wb.active; sy.title = 'Comparaison'; bandeau(sy, "Calculateur de business case", ref, 0)
+    entetes(sy, L, [('Code', 8), ('Option', 34), ('Argent à dépenser, 3 ans', 14), ('Jours internes, 3 ans', 12), ('Coût complet, 3 ans', 14), ('Coût par an', 12), ('Part de la perte évitée', 12), ('Perte évitée par an : favorable', 14), ('Perte évitée par an : centrale', 14), ('Perte évitée par an : défavorable', 14), ('ROSI, hypothèse centrale', 13), ("Équilibre : un incident tous les … ans", 15), ('Lecture', 34), ('Ce que le calcul ne dit pas', 48)])
+    co = wb.create_sheet('Coûts'); bandeau(co, 'Coûts sur trois ans', ref, 0)
+    entetes(co, L, [('Option', 9), ('Poste', 40), ('Nature', 16), ('Année 1', 11), ('Année 2', 11), ('Année 3', 11), ('Total en euros', 14), ('Source du chiffre', 40), ('Constat', 22)])
+    hy = wb.create_sheet('Hypothèses'); bandeau(hy, 'Hypothèses', ref, 0)
+    entetes(hy, L, [('Hypothèse', 34), ("Coût d'un incident", 16), ('Un incident tous les … ans', 16), ('Perte attendue par an', 16), ("D'où vient ce chiffre ?", 46), ('Validé par (fonction)', 26)])
+    for i, v in enumerate([['Favorable', 60000, 10, None, 'Arrêt court, un seul site', 'Directeur financier'], ['Centrale', 120000, 5, None, 'Coûts constatés lors du dernier incident', 'Directeur financier'], ['Défavorable', 240000, 3, None, 'Arrêt long pendant le pic de livraisons', 'Directeur des opérations']], start=L + 1):
+        exemple(hy, i, v); hy[f'D{i}'] = f'=IF(OR(B{i}="",C{i}="",C{i}=0),"",B{i}/C{i})'
+    cadre(hy, L + 1, L + 3)
+    J = L + 6; hy[f'A{J}'] = "Coût d'une journée interne, en euros"; hy[f'A{J}'].font = Font(name='Calibri', bold=True); exemple(hy, J, [None, 400, None, None, 'Direction financière', 'Directeur financier']); cadre(hy, J, J)
+    ex = [['B', 'Mise en service', 'Argent', 3000, 0, 0, None, 'Devis'], ['B', 'Abonnement', 'Argent', 6000, 6000, 6000, None, 'Devis'], ['B', 'Lecture des alertes', 'Temps (jours)', 30, 30, 30, None, 'Estimation de la DSI'],
+          ['C', 'Mise en service', 'Argent', 5000, 0, 0, None, 'Devis'], ['C', 'Abonnement', 'Argent', 15000, 15000, 15000, None, 'Devis'], ['C', 'Installation, suivi du prestataire', 'Temps (jours)', 11, 7, 7, None, "Bilan de l'essai"],
+          ['D', 'Mise en service', 'Argent', 3000, 0, 0, None, 'Devis'], ['D', 'Abonnement', 'Argent', 8000, 8000, 8000, None, 'Devis'], ['D', 'Installation, suivi du prestataire', 'Temps (jours)', 5, 5, 5, None, "Bilan de l'essai"]]
+    F = 45
+    for i, v in enumerate(ex, start=L + 1): exemple(co, i, v)
+    for r in range(L + 1, F + 1):
+        co[f'G{r}'] = f'=IF(OR(A{r}="",C{r}=""),"",SUM(D{r}:F{r})*IF(C{r}="Argent",1,Hypothèses!$B${J}))'
+        co[f'I{r}'] = f'=IF(B{r}="","",IF(OR(A{r}="",C{r}=""),"Option ou nature manquante",IF(COUNT(D{r}:F{r})<3,"Année à compléter",IF(H{r}="","Source manquante","Complet"))))'
+    cadre(co, L + 1, F); liste(co, list('ABCDE'), f'A{L+1}:A{F}'); liste(co, ['Argent', 'Temps (jours)'], f'C{L+1}:C{F}')
+    op = [['A', 'Ne rien changer', 0, "Les alertes de nuit et de week-end restent sans lecture."], ['B', 'Outil suivi en interne', 0.33, "Aucune lecture la nuit. Il faut trouver 30 jours par an."], ['C', 'Prestataire, tout le parc', 2 / 3, "Répond à l'exigence d'un client visé, contrat non signé."], ['D', 'Prestataire, applications essentielles', 0.5, "Les postes de travail ne sont pas surveillés."], ['E', None, None, None]]
+    for i, (k, n, q, t) in enumerate(op, start=L + 1):
+        exemple(sy, i, [None, n, None, None, None, None, q, None, None, None, None, None, None, t]); sy[f'A{i}'] = k; r = i
+        c = lambda col, cond='': f"SUMIFS(Coûts!${col}${L+1}:${col}${F},Coûts!$A${L+1}:$A${F},$A{r}{cond})"
+        te = f',Coûts!$C${L+1}:$C${F},"Temps (jours)"'
+        sy[f'C{r}'] = f'=IF(B{r}="","",' + c('G', f',Coûts!$C${L+1}:$C${F},"Argent"') + ')'
+        sy[f'D{r}'] = f'=IF(B{r}="","",' + '+'.join(c(x, te) for x in 'DEF') + ')'
+        sy[f'E{r}'] = f'=IF(B{r}="","",' + c('G') + ')'; sy[f'F{r}'] = f'=IF(B{r}="","",E{r}/3)'
+        for x, h in zip('HIJ', (1, 2, 3)): sy[f'{x}{r}'] = f'=IF(OR(B{r}="",G{r}="",Hypothèses!$D${L+h}=""),"",G{r}*Hypothèses!$D${L+h})'
+        sy[f'K{r}'] = f'=IF(OR(B{r}="",I{r}="",F{r}=0),"",(I{r}-F{r})/F{r})'
+        sy[f'L{r}'] = f'=IF(OR(B{r}="",G{r}="",G{r}=0,F{r}=0),"",Hypothèses!$B${L+2}*G{r}/F{r})'
+        sy[f'M{r}'] = f'=IF(OR(B{r}="",J{r}=""),"",IF(F{r}=0,"Aucun coût saisi",IF(H{r}>=F{r},"Rentable dans les trois hypothèses",IF(I{r}>=F{r},"Rentable dès l\'hypothèse centrale",IF(J{r}>=F{r},"Rentable dans la seule hypothèse défavorable","Non rentable par ce seul calcul")))))'
+        for x in 'CEFHIJ': sy[f'{x}{r}'].number_format = '# ##0 "€"'
+        sy[f'G{r}'].number_format = '0%'; sy[f'K{r}'].number_format = '+0%;-0%;0%'; sy[f'L{r}'].number_format = '0.0'
+    cadre(sy, L + 1, L + 5)
+    for r in range(L + 1, L + 4): hy[f'B{r}'].number_format = hy[f'D{r}'].number_format = '# ##0 "€"'
+    hy[f'B{J}'].number_format = '# ##0 "€"'
+    for r in range(L + 1, F + 1): co[f'G{r}'].number_format = '# ##0 "€"'
+    for v, k in (('Option ou nature manquante', 'FFD6C8'), ('Année à compléter', 'FBEBC2'), ('Source manquante', 'FBEBC2'), ('Complet', 'D7F5E3')): co.conditional_formatting.add(f'I{L+1}:I{F}', CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=k)))
+    mode_emploi(wb, ref, ["Nommez d'abord vos options dans l'onglet Comparaison. Gardez l'option A : ne rien changer.",
+        "Dans l'onglet Coûts, une ligne par poste. Pour le temps, saisissez des jours : le tableur les convertit en euros.",
+        "Dans l'onglet Hypothèses, remplissez les trois scénarios avec la finance et les métiers, puis notez d'où viennent les chiffres.",
+        "La part de la perte évitée est une estimation. Si vous l'ignorez, essayez plusieurs valeurs et regardez si la conclusion change.",
+        "L'équilibre indique la fréquence à partir de laquelle l'option se paie, avec le coût d'incident de l'hypothèse centrale.",
+        "Un résultat négatif se montre. Une obligation, un événement rare ou un contrat possible peuvent justifier la dépense : écrivez-le dans la dernière colonne.",
+        "N'additionnez pas les pertes évitées par deux projets qui réduisent le même risque.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-14_calculateur-business-case.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs(); tableau_de_bord(); calculateur()

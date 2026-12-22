@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-14",
+  "titre": "Business case et adhésion de la direction",
+  "resume": "Vérifier qu'un projet tient debout, le chiffrer honnêtement, obtenir une décision et garder la confiance ensuite.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": ["GOUV-04", "GOUV-08", "GOUV-13"]
+}
