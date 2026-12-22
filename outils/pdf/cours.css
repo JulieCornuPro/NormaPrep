@@ -36,3 +36,20 @@ figcaption{font-size:8.5pt;color:var(--doux);margin-top:2mm}
 .etapes div{display:grid;grid-template-columns:repeat(var(--colonnes),1fr);gap:2.5mm}
 .etapes img{display:block;width:100%}
 .document{font-weight:600;color:var(--teal-txt)}
+
+/* Mode sombre (par défaut) : les couleurs de l'espace membre. --clair garde le fond blanc, pour imprimer. */
+body.sombre{--marine:#fff;--teal-txt:#00CFCF;--teal-fond:#0B2B33;--orange-txt:#FF9A75;--orange-fond:#33190F;--texte:#DCE3F0;--doux:#9AA7C0;--trait:#2B3850;color:var(--texte)}
+html:has(body.sombre){background:#0A0E1A}
+.sombre .couverture{background:#0A0E1A}
+.sombre th{background:#1A2438;color:#fff}
+.sombre td{border-bottom-color:#2B3850}
+.sombre tbody tr:nth-child(even) td{background:#111827}
+.sombre strong{color:#fff}
+.sombre .sommaire a i{border-bottom-color:#46546F}
+.sombre .npq-encadre{background:#111827}
+.sombre .npq-encadre-retenir{background:var(--teal-fond)}
+.sombre .npq-encadre-attention{background:var(--orange-fond)}
+.sombre .npq-encadre-exemple .npq-encadre-titre{color:#E8B84B}
+.sombre .npq-encadre-a-faire{background:#141B2B;border-color:#46546F;color:#B4C0D6}
+.sombre blockquote{color:#DCE3F0}
+.sombre .npq-figure img,.sombre .etapes img{outline:1px solid #2B3850}

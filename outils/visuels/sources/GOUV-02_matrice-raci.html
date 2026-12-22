@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-02-organisation/images/matrice-raci.gif"><script src="../schema.js"></script>
+<script>
+animation(560,620,[2400,2400,2400,2400,4000],(k,u)=>{const L=[['R','Techniciens et prestataire','Réalisent le test',C.teal],['A','Responsable informatique','Rend des comptes : un seul A',C.orange],['C','Directeur des opérations','Dit quelles données restaurer d’abord',C.ambre],['I','RSSI et direction générale','Reçoivent le résultat',C.doux]];
+ let s=txt(20,14,'ACTIVITÉ',{p:'mono',t:18,c:C.teal})+txt(20,40,'Tester la restauration des sauvegardes',{p:'titre',t:29,c:'#fff',l:520});
+ L.forEach(([l,t,q,c],i)=>{const y=96+i*130,v=k>i?1:k===i?u:0,on=k===i;s+=`<rect x="20" y="${y}" width="520" height="114" fill="${C.surface}" stroke="${mix(C.trait,c,v)}" stroke-width="${on?4:2}"/><rect x="38" y="${y+19}" width="76" height="76" fill="${mix(C.fond,c,v)}" stroke="${mix(C.gris,c,v)}" stroke-width="2"/>`
+  +txt(76,y+26,v>.5?l:'?',{p:'titre',t:54,a:'middle',c:v>.5?C.encre:C.gris})+txt(134,y+22,t,{p:'titre',t:26,c:'#fff',l:395})+txt(134,y+62,q,{t:18.5,l:395,c:C.texte,op:.0+v});});return s;});
+</script></body></html>

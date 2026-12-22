@@ -5,11 +5,12 @@ description: Exporte un ou plusieurs cours NormaPrep complets en PDF à la chart
 
 # Exporter les cours en PDF
 
-Arguments possibles : références de modules (`GOUV-01 GOUV-05`) et `apprenant`. Sans référence, exporter tous les modules de la formation.
+Arguments possibles : références de modules (`GOUV-01 GOUV-05`), `apprenant` et `clair`. Sans référence, exporter tous les modules de la formation.
 
-1. Depuis `outils/pdf`, installer les polices si `node_modules` manque : `npm install`.
+1. Depuis `outils/pdf`, installer les polices si `node_modules` manque : `npm install`. Le fond sombre demande aussi `pip install pypdf`.
 2. Lancer l'export :
    - copie de relecture (par défaut, avec les encadrés « À faire ») : `node cours.js GOUV-01 GOUV-05`
+   - le fond est sombre par défaut, comme les visuels ; pour une version à imprimer sur fond blanc, ajouter `--clair` (fichier suffixé `-clair`)
    - version telle que la voit l'apprenant : ajouter `--apprenant`
 3. Le script contrôle les images manquantes, les blocs coupés entre deux pages ou plus hauts qu'une page, et les numéros du sommaire. S'il échoue, corriger la cause (réduire l'image, scinder l'encadré) plutôt que le contrôle.
 4. Regarder le résultat avant de l'envoyer : `pdftoppm -r 45 -png` puis une planche des pages. Vérifier qu'aucun titre n'est seul en bas de page et qu'aucune image n'est coupée.

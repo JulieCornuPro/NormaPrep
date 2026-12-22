@@ -4,13 +4,13 @@ titre: Repérer une gouvernance fragile
 validation: lu
 ---
 
-Une gouvernance absente ne se voit pas tout de suite. Elle se devine à des situations qui se répètent, et que chacun finit par trouver normales.
+Une gouvernance fragile se devine à des situations qui se répètent et que chacun finit par trouver normales.
 
 ## Six signes à reconnaître
 
 | Ce que l'on observe | Ce que cela révèle | Par où commencer |
 |---|---|---|
-| La sécurité n'arrive à l'ordre du jour qu'après un incident | La direction réagit, elle ne pilote pas | Inscrire un point de sécurité trimestriel, avec une décision attendue |
+| La sécurité n'arrive à l'ordre du jour qu'après un incident | La direction n'agit que sous la contrainte | Inscrire un point de sécurité trimestriel, avec une décision attendue |
 | Personne ne sait dire qui a accepté tel risque | Les risques sont acceptés sans décideur | Nommer un propriétaire pour chaque risque majeur |
 | Le RSSI apprend les nouveaux projets la veille de leur lancement | La sécurité est absente des décisions | L'associer dès la validation des projets |
 | Le budget de sécurité est celui de l'an dernier, plus 2 % | Les moyens ne suivent pas les priorités | Relier chaque dépense à une activité ou à une obligation |

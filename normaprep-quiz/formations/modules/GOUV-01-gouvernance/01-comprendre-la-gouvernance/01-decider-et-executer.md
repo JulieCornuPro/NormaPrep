@@ -7,9 +7,7 @@ clauses: ["COBIT 2019", "ISO 27014"]
 
 Une PME de logistique de 300 personnes subit une cyberattaque. Pendant quatre jours, aucun camion ne part. L'enquête montre que les sauvegardes n'avaient jamais été testées. Le responsable informatique l'avait signalé un an plus tôt et demandé un budget. Il n'avait jamais reçu de réponse.
 
-À qui revient la faute ? Le service informatique n'a pas testé les sauvegardes. Mais personne, à la direction, n'avait décidé si quatre jours d'arrêt étaient acceptables, ni qui devait trancher la demande de budget. Il manquait une décision avant de manquer un test.
-
-Cette différence entre décider et exécuter est le point de départ de tout ce parcours.
+À qui revient la faute ? Le service informatique n'a pas testé les sauvegardes. Mais personne, à la direction, n'avait décidé si quatre jours d'arrêt étaient acceptables, ni qui devait trancher la demande de budget. Ces deux décisions ne revenaient pas au service informatique.
 
 ## Deux rôles
 

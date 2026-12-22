@@ -19,7 +19,7 @@ C'est ce qu'on appelle l'**alignement stratégique**. Il se vérifie facilement 
 
 ## La loi désigne les dirigeants
 
-L'Union européenne a tiré les conséquences de cette évolution.
+Deux textes européens visent directement les dirigeants.
 
 | Texte | Qui est concerné | Ce qu'il demande aux dirigeants |
 |---|---|---|

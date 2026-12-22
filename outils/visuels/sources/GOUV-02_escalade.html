@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-02-organisation/images/escalade.gif"><script src="../schema.js"></script>
+<script>
+animation(560,620,[2800,1800,2800,1800,3200,3800],(k,u)=>{const B=[['Comité de direction','Tranche : signer, avec une clause d’audit',20],['Comité de sécurité','Compare deux options et leur coût',220],['Comité de projet','Le fournisseur refuse tout audit',420]];
+ const vu=i=>k>i||k===i?(k===i?u:1):0,act=[4,2,0];let s='';
+ B.forEach(([t,q,y],i)=>{const v=vu(act[i]),fin=i===2&&k===5,r=fin?u:0;s+=`<rect x="20" y="${y}" width="520" height="110" fill="${mix(C.surface,mix(C.ambreFonce,C.tealFonce,i===0?1:r),v)}" stroke="${mix(C.trait,mix(C.ambre,C.teal,i===0?1:r),v)}" stroke-width="${2+(k===act[i]||fin?2:0)}"/>`+txt(280,y+18,t,{p:'titre',t:28,a:'middle',c:'#fff',l:480})+txt(280,y+62,fin?'Applique la décision':q,{t:19,p:'fort',a:'middle',l:490,op:.2+.8*v});});
+ const f=(sc,x,a,b,c)=>{const v=vu(sc);return fleche([[x,a],[x,b]],{c:C.trait,e:3})+(v>.2?fleche([[x,a],[x,a+(b-a)*v]],{c,e:4.5}):'');};
+ s+=f(1,90,418,334,C.ambre)+f(3,90,218,134,C.ambre)+f(5,470,132,216,C.teal)+f(5,470,332,416,C.teal);
+ s+=txt(112,362,'La question monte',{t:18,op:.25+.75*vu(1),c:C.ambre,p:'fort'})+txt(112,162,'Risque élevé',{t:18,op:.25+.75*vu(3),c:C.ambre,p:'fort'})+txt(448,162,'Sous dix jours',{t:18,a:'end',op:.25+.75*vu(5),c:C.teal,p:'fort'})+txt(448,362,'La décision revient',{t:18,a:'end',op:.25+.75*vu(5),c:C.teal,p:'fort'});
+ return s+txt(280,564,'Le projet reçoit la réponse dans le délai annoncé',{t:18,a:'middle',l:520,c:C.clair,op:.25+.75*vu(5)});});
+</script></body></html>

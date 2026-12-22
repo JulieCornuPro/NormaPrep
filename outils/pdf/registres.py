@@ -235,5 +235,52 @@ def autodiagnostic():
             "Répondez « Oui » seulement si vous pouvez montrer une preuve (compte rendu, document daté, indicateur).",
             "Choisissez deux ou trois actions prioritaires plutôt que de traiter tous les « Non » à la fois."])
 
+def matrice_raci():
+    ref = 'NP-REG-03'; wb = Workbook(); ws = wb.active; ws.title = 'Matrice'; L, F, N = 5, 65, 10
+    from openpyxl.utils import get_column_letter as col
+    d, f = col(3), col(2 + N); ct = 3 + N; plage = f'{d}{L+1}:{f}{F}'
+    bandeau(ws, 'Matrice RACI de la sécurité', ref, 0)
+    roles = ['Direction générale', 'RSSI', 'Responsable informatique', 'Directeur des opérations', 'Ressources humaines', 'Juridique', 'Prestataire'] + ['[Fonction]'] * (N - 7)
+    entetes(ws, L, [('N°', 6), ('Activité', 46)] + [(r, 15) for r in roles] + [('Contrôle', 16), ('Preuve attendue, commentaires', 40)])
+    lignes = [('Approuver la politique de sécurité', 'A R C C C C I', 'Compte rendu daté'),
+        ("Accepter un risque sur l'activité d'expédition", 'I C C A/R . . .', "Formulaire d'acceptation"),
+        ('Tester la restauration des sauvegardes', 'I I A C . . R', 'Rapport de test mensuel'),
+        ('Corriger les failles critiques', 'I C A/R I . . R', 'Indicateur de délai'),
+        ("Revoir les accès au système d'expédition", '. C R A . . .', 'Liste des accès validée'),
+        ("Retirer les accès au départ d'un salarié", '. C R I A . .', 'Comparaison des départs et des comptes'),
+        ("Analyser les risques d'un nouveau fournisseur", 'I R C A . C .', 'Fiche fournisseur'),
+        ('Sensibiliser les salariés', 'I A/R I R R . .', 'Liste des participants'),
+        ('Notifier un incident aux autorités', 'A R C C . C C', 'Accusé de réception'),
+        ("Auditer le dispositif de sécurité", 'A C C C . . .', "Rapport d'audit indépendant (à attribuer : qui réalise ?)")]
+    for i, (a, r, p) in enumerate(lignes, start=L + 1):
+        exemple(ws, i, [i - L, a] + [('' if x == '.' else x) for x in r.split()] + [''] * (N - 7) + [None, p])
+    for r in range(L + 1, F + 1):
+        z = f'{d}{r}:{f}{r}'
+        ws.cell(r, ct, f'=IF(B{r}="","",IF(COUNTIF({z},"A*")=0,"Aucun A",IF(COUNTIF({z},"A*")>1,"Plusieurs A",IF(COUNTIF({z},"*R")=0,"Aucun R","Complet"))))')
+    cadre(ws, L + 1, F); liste(ws, ['R', 'A', 'A/R', 'C', 'I'], plage)
+    for row in ws[plage]:
+        for c in row: c.alignment = Alignment(horizontal='center', vertical='top')
+    for v, coul in (('A', 'FFD6C8'), ('A/R', 'FFD6C8'), ('R', 'CFF3F3'), ('C', 'FBEBC2'), ('I', 'E7EAF0')):
+        ws.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=coul)))
+    zc = f'{col(ct)}{L+1}:{col(ct)}{F}'
+    for v, coul in (('Aucun A', 'FFD6C8'), ('Plusieurs A', 'FFD6C8'), ('Aucun R', 'FBEBC2'), ('Complet', 'D7F5E3')):
+        ws.conditional_formatting.add(zc, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=coul)))
+    ws.auto_filter.ref = f'A{L}:{col(ct+1)}{F}'
+    ch = wb.create_sheet('Charge par rôle'); bandeau(ch, 'Charge par rôle', ref, 0)
+    entetes(ch, 5, [('Rôle', 30), ('Rend des comptes (A)', 16), ('Réalise (R)', 14), ('Consulté (C)', 14), ('Informé (I)', 14), ('Part des A', 12)])
+    for k in range(N):
+        r, c = 6 + k, col(3 + k); z = f'Matrice!${c}${L+1}:${c}${F}'
+        for j, form in enumerate([f'=Matrice!{c}{L}', f'=COUNTIF({z},"A*")', f'=COUNTIF({z},"*R")', f'=COUNTIF({z},"C")', f'=COUNTIF({z},"I")',
+                                  f'=IF(SUM($B$6:$B${5+N})=0,"",B{r}/SUM($B$6:$B${5+N}))'], start=1):
+            x = ch.cell(r, j, form); x.border = BORD
+        ch.cell(r, 6).number_format = '0%'
+    mode_emploi(wb, ref, ["Les lignes en italique sont des exemples, à modifier ou à supprimer. Remplacez les colonnes par vos propres fonctions, sans noms de personnes.",
+        "R : réalise le travail. A : rend des comptes sur le résultat, une seule fonction par ligne. A/R : la même fonction fait les deux. C : consulté avant ou pendant. I : informé du résultat.",
+        "La colonne Contrôle signale les lignes sans A, avec plusieurs A, ou sans R. La dernière ligne d'exemple est volontairement incomplète.",
+        "L'onglet Charge par rôle montre qui rend des comptes sur trop d'activités à la fois.",
+        "Remplissez la matrice en réunion, en commençant par une dizaine d'activités partagées entre plusieurs services.",
+        "Relisez-la chaque année, et à chaque départ, réorganisation ou incident."])
+    enregistrer(wb, 'NP-REG-03_matrice-raci.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci()

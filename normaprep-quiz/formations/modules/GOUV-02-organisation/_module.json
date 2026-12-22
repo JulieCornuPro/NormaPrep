@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-02",
+  "titre": "Organisation, rôles et comités",
+  "resume": "Placer le RSSI, réunir les bonnes personnes et désigner un responsable pour chaque décision.",
+  "niveau": 1,
+  "seuil": 80,
+  "prerequis": ["GOUV-01"]
+}

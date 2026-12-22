@@ -4,6 +4,7 @@
  *   node cours.js                          tous les modules de la formation GOUV-TC
  *   node cours.js GOUV-01 GOUV-05          ces modules
  *   node cours.js --apprenant GOUV-01      sans les encadrés « À faire »
+ *   node cours.js --clair GOUV-01          fond blanc, pour imprimer (sombre par défaut)
  *   node cours.js --dossier=/chemin …      autre dossier de sortie (défaut : sortie/cours)
  *
  * Chaque chapitre commence sur une nouvelle page. Figures, encadrés, tableaux,
@@ -12,7 +13,7 @@
  * vue complète, suivie de ses étapes.
  *
  * Prérequis : npm install (polices), PHP, Playwright avec Chromium, Python avec
- * Pillow, pdftotext et pdfimages (poppler).
+ * Pillow et pypdf, pdftotext et pdfimages (poppler).
  */
 const fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -22,7 +23,7 @@ const { chromium } = require('playwright');
 const ICI = __dirname, FORMATIONS = path.join(ICI, '../../normaprep-quiz/formations'), MODULES = path.join(FORMATIONS, 'modules');
 const HAUTEUR_UTILE = (297 - 16 - 18) * 96 / 25.4;
 const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const args = process.argv.slice(2), apprenant = args.includes('--apprenant');
+const args = process.argv.slice(2), apprenant = args.includes('--apprenant'), clair = args.includes('--clair');
 const dossier = path.resolve((args.find(a => a.startsWith('--dossier=')) || '').slice(10) || path.join(ICI, 'sortie/cours'));
 let refs = args.filter(a => !a.startsWith('--'));
 if (!refs.length) refs = JSON.parse(fs.readFileSync(path.join(FORMATIONS, 'GOUV-TC/_formation.json'), 'utf8')).modules;
@@ -52,7 +53,7 @@ function page(m, tmp, pages) {
 <div class="refs">${[s.ref, ...(s.clauses || [])].map(e).join(' · ')}</div></header><main class="contenu">${preparer(s.html, tmp)}</main></section>`).join('')).join('');
   const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${e(m.titre)}</title>
-<link rel="stylesheet" href="${base}charte.css"><link rel="stylesheet" href="${base}cours.css"></head><body class="${apprenant ? 'apprenant' : ''}">
+<link rel="stylesheet" href="${base}charte.css"><link rel="stylesheet" href="${base}cours.css"></head><body class="${apprenant ? 'apprenant' : ''} ${clair ? '' : 'sombre'}">
 <header class="couverture"><div class="marque">norma<b>//</b>prep</div><div class="type">${apprenant ? 'Cours' : 'Cours · copie de relecture'}</div>
 <div class="titre-bloc"><h1 class="titre">${e(m.titre)}</h1></div><p class="resume">${e(m.resume || '')}</p>
 <div class="puces"><span>${e(m.ref)}</span><span>${n} sections</span><span>${date}</span></div></header>
@@ -68,11 +69,11 @@ ${sections}</body></html>`;
     const rep = fs.readdirSync(MODULES).find(d => d === ref || d.startsWith(ref + '-'));
     if (!rep) throw new Error('Module introuvable : ' + ref);
     const m = JSON.parse(execFileSync('php', [path.join(ICI, 'cours2json.php'), path.join(MODULES, rep)], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'inherit'] }));
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cours-')), sortie = path.join(dossier, rep + '.pdf'), fichier = path.join(tmp, 'cours.html');
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cours-')), sortie = path.join(dossier, rep + (clair ? '-clair' : '') + '.pdf'), fichier = path.join(tmp, 'cours.html');
     const onglet = await nav.newPage({ viewport: { width: 794, height: 1123 } });
     await onglet.emulateMedia({ media: 'print' });
-    const pied = `<div style="width:100%;font-family:Arial,sans-serif;font-size:7.5px;color:#5B6880;padding:0 16mm;display:flex;justify-content:space-between">
-<span><b style="color:#0A0E1A">norma<span style="color:#007C80">//</span>prep</b> · ${e(m.ref)} · ${e(m.titre)}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+    const pied = `<div style="width:100%;-webkit-print-color-adjust:exact;font-family:Arial,sans-serif;font-size:7.5px;color:${clair ? '#5B6880' : '#9AA7C0'};padding:0 16mm;display:flex;justify-content:space-between">
+<span><b style="color:${clair ? '#0A0E1A' : '#fff'}">norma<span style="color:${clair ? '#007C80' : '#00CFCF'}">//</span>prep</b> · ${e(m.ref)} · ${e(m.titre)}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
     const pages = {}; let images = 0, total = 0;
     // Deux passes : la première donne les numéros de page du sommaire.
     for (let passe = 0; passe < 2; passe++) {
@@ -95,13 +96,14 @@ ${sections}</body></html>`;
           b.style.position = 'relative';
           for (const [l, bord] of [['QD', 'top'], ['QF', 'bottom']]) {
             const s = document.createElement('span'); s.textContent = `${l}${i}Q`;
-            s.style.cssText = `position:absolute;left:0;${bord}:1px;font:2px/2px Arial;letter-spacing:0;color:#fefefe;white-space:nowrap`; b.appendChild(s);
+            s.style.cssText = `position:absolute;left:0;${bord}:1px;font:2px/2px Arial;letter-spacing:0;color:#808080;white-space:nowrap`; b.appendChild(s);
           }
           return nom; }));
       await onglet.pdf({ path: sortie, printBackground: true, preferCSSPageSize: true, tagged: true, outline: true,
         displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: pied });
       const textes = execFileSync('pdftotext', ['-layout', sortie, '-'], { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\f');
       total = textes.length - 1;
+      if (!clair) execFileSync('python3', [path.join(ICI, 'fond.py'), sortie, '0A0E1A']);
       const coupes = blocs.filter((_, i) => { const p = l => textes.findIndex(t => t.includes(`${l}${i}Q`)); return p('QD') < 0 || p('QD') !== p('QF'); });
       if (coupes.length) throw new Error(ref + '\n  ' + coupes.map(c => 'bloc coupé entre deux pages : ' + c).join('\n  '));
       const avant = JSON.stringify(pages);

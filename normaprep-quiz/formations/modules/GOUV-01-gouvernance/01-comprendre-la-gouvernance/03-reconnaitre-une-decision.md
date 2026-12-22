@@ -4,7 +4,7 @@ titre: "S'exercer : à qui revient la décision ?"
 validation: lu
 ---
 
-La théorie est simple, les situations réelles le sont moins. Voici six décisions prises dans notre PME de logistique. Pour chacune, demandez-vous si elle relève de la gouvernance ou du management avant de lire la suite.
+Voici six décisions prises dans notre PME de logistique. Pour chacune, demandez-vous si elle relève de la gouvernance ou du management avant de lire la suite.
 
 1. Fixer à une journée la durée d'arrêt maximale acceptable pour les expéditions.
 2. Choisir le logiciel de sauvegarde.
@@ -32,7 +32,7 @@ La théorie est simple, les situations réelles le sont moins. Voici six décisi
 
 ## Le cas de l'application ancienne
 
-La cinquième décision ressemble à un arbitrage budgétaire de service. C'est en réalité une **acceptation de risque**. Si l'application gère le planning des salles de réunion, son responsable peut décider seul. Si elle gère les expéditions, une attaque arrêterait l'activité : la décision revient à la direction, sur la base d'une analyse du risque.
+La cinquième décision se présente comme un arbitrage budgétaire de service, mais elle contient une **acceptation de risque**. Si l'application gère le planning des salles de réunion, son responsable peut décider seul. Si elle gère les expéditions, une attaque arrêterait l'activité : la décision revient à la direction, sur la base d'une analyse du risque.
 
 Le même geste, « garder un an de plus », relève donc de deux niveaux différents selon ce qui est en jeu. Le montant de la dépense ne suffit pas à désigner le décideur.
 

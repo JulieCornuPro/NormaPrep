@@ -8,6 +8,7 @@
   },
   "modules": [
     "GOUV-01",
+    "GOUV-02",
     "GOUV-05",
     "GOUV-08"
   ]

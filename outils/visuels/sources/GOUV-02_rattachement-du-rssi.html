@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-02-organisation/images/rattachement-du-rssi.png"><script src="../schema.js"></script>
+<script>
+schema(560,560,()=>{let s=txt(135,14,'Sans accès direct',{p:'titre',t:25,a:'middle',c:C.orange})+txt(425,14,'Avec accès direct',{p:'titre',t:25,a:'middle',c:C.teal})+`<line x1="280" y1="16" x2="280" y2="544" stroke="${C.trait}" stroke-width="2"/>`;
+ const Y=[66,226,386],N=['Direction','DSI','RSSI'];
+ [[20,230,0],[300,190,1]].forEach(([x,w,d])=>{N.forEach((n,i)=>s+=boite(x,Y[i],w,84,n,i===0?(d?'Peut arbitrer':'N’en sait rien'):i===1?'Délais, budget':'Alerte : faille',{t:18,tt:25,f:i===0?(d?C.tealFonce:C.surface):C.surface,b:i===2?C.ambre:i===0&&d?C.teal:C.trait}));
+  const m=x+w/2;s+=fleche([[m,384],[m,314]],{c:C.ambre,e:3.5});
+  s+=d?`<line x1="${m}" y1="224" x2="${m}" y2="152" stroke="${C.gris}" stroke-width="2.5"/>`+fleche([[492,428],[525,428],[525,108],[493,108]],{c:C.teal,e:4}):`<line x1="${m}" y1="224" x2="${m}" y2="152" stroke="${C.gris}" stroke-width="2.5" stroke-dasharray="7 6"/><path d="M${m-13} 175l26 26m0 -26l-26 26" stroke="${C.orange}" stroke-width="5"/>`;});
+ return s+txt(135,490,'L’alerte s’arrête|au supérieur du RSSI',{t:18,a:'middle',l:235})+txt(420,490,'L’alerte parvient aussi|à la direction',{t:18,a:'middle',l:250});});
+</script></body></html>
