@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-11-facteur-humain/images/deux-campagnes.png"><script src="../schema.js"></script>
+<script>
+schema(560,600,()=>{let s='';
+ const bloc=(y,t,rows,coul,note)=>{s+=`<rect x="20" y="${y}" width="520" height="176" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(40,y+14,t,{p:'titre',t:26,c:'#fff'});
+  rows.forEach(([m,p,lab],i)=>{const Y=y+62+i*52,c=i?coul:C.gris;s+=txt(40,Y+6,m,{t:20,p:'fort',c:C.clair})+`<rect x="150" y="${Y}" width="270" height="36" fill="${C.fond}"/><rect x="150" y="${Y}" width="${Math.max(4,270*p)}" height="36" fill="${c}"/>`+txt(524,Y+5,lab,{p:'titre',t:25,a:'end',c:i?coul:C.clair});});};
+ bloc(16,'Ont cliqué',[['Mars',18/50,'18 %'],['Octobre',11/50,'11 %']],C.ambre);
+ bloc(208,'Ont signalé',[['Mars',5/50,'5 %'],['Octobre',40/50,'40 %']],C.teal);
+ bloc(400,'Premier signalement',[['Mars',1,'3 h'],['Octobre',6/180,'6 min']],C.teal);return s;});
+</script></body></html>

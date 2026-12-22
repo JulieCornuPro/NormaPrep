@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-11-facteur-humain/images/raccrocher-rappeler.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2400,2400,2400,2800,3800],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['Se renseigner','Organigramme, réseaux, absences',C.orange,C.orangeFonce],['Appeler','« Bonjour, c’est le support »',C.orange,C.orangeFonce],['Mettre la pression','« Donnez-moi le code, vite »',C.orange,C.orangeFonce],['Raccrocher, rappeler','Au numéro habituel du support',C.teal,C.tealFonce],['Entrer','L’attaquant n’a pas le code',C.gris,C.surface]].forEach(([t,q,c,f],i)=>{const y=16+i*126,v=vu(i);
+  s+=`<rect x="20" y="${y}" width="520" height="98" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}" ${i===4?'stroke-dasharray="9 7"':''}/><circle cx="60" cy="${y+49}" r="22" fill="${mix(C.trait,c,v)}"/>`+txt(60,y+34,i===3?'✓':i===4?'✕':String(i+1),{p:'titre',t:28,a:'middle',c:i===4?'#fff':C.encre})+txt(100,y+14,t,{p:'titre',t:27,c:mix(C.gris,i===4?C.clair:'#FFFFFF',v)})+txt(100,y+53,q,{t:20,p:'fort',l:420,op:v,c:C.clair});
+  if(i<3)s+=fleche([[280,y+100],[280,y+123]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});
+  if(i===3&&vu(4)>.02)s+=`<g opacity="${vu(4)}"><path d="M200 ${y+112}H360" stroke="${C.teal}" stroke-width="6"/></g>`;});return s;});
+</script></body></html>

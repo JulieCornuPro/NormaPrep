@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-11-facteur-humain/images/les-acces-saccumulent.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2400,2600,3400,3200,3000],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ const L=[['Quai',[['Scanners',0]]],['Facturation',[['Scanners',1],['Paiements',0]]],['Achats',[['Scanners',1],['Paiements',2],['Fournisseurs',2]]],['Après la revue',[['Fournisseurs',0]]],['Départ',[]]];
+ L.forEach(([t,a],i)=>{const y=16+i*126,v=vu(i),c=i===2?C.orange:i>2?C.teal:C.clair;
+  s+=`<rect x="20" y="${y}" width="520" height="112" fill="${mix(C.fond,i===2?C.orangeFonce:i>2?C.tealFonce:C.surface,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(38,y+10,t,{p:'titre',t:26,c:mix(C.gris,'#FFFFFF',v)});
+  if(v>.02){const n=['','1 accès inutile','Crée et paie : danger','Un seul accès utile','Tout est fermé'][i];s+=txt(524,y+14,n,{t:19,p:'fort',a:'end',op:v,c:i===1?C.ambre:c,l:320});
+   a.forEach(([g,e],j)=>{const x=38+j*164,cc=e===2?C.orange:e===1?C.ambre:C.teal;s+=`<g opacity="${v}"><rect x="${x}" y="${y+58}" width="154" height="38" fill="${C.fond}" stroke="${cc}" stroke-width="2.5" ${e===1?'stroke-dasharray="7 5"':''}/>${txt(x+77,y+66,g,{t:19,p:'fort',a:'middle',c:cc,l:150})}</g>`;});
+   if(i===4)s+=txt(38,y+62,'Comptes, badge, services en ligne',{t:20,p:'fort',op:v,c:C.clair,l:480});}});return s;});
+</script></body></html>

@@ -591,5 +591,52 @@ def registre_des_changements():
         "Surveillez la part des changements urgents : si elle monte, cherchez pourquoi.", "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-10_registre-des-changements.xlsx')
 
+def plan_de_sensibilisation():
+    from datetime import date
+    ref = 'NP-REG-11'; wb = Workbook(); ws = wb.active; ws.title = 'Publics et gestes'; L, F = 5, 45
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    bandeau(ws, 'Plan de sensibilisation', ref, 0)
+    entetes(ws, L, [('Public', 26), ('Effectif', 10), ('Ce qui peut arriver', 36), ('Geste attendu', 44), ('Comment on le mesure', 38), ('Relais dans le service (fonction)', 26), ('Actions prévues', 11), ('Constat', 26)])
+    for i, v in enumerate([
+        ['Tous, avec messagerie', 180, 'Un message piégé', 'Le signaler avec le bouton, sans le transférer', 'Part de signalements, délai du premier', 'Responsables de service'],
+        ['Conducteurs et agents de quai', 120, "Tablette perdue, inconnu sur le site", "Appeler dans l'heure ; accompagner l'inconnu à l'accueil", "Délai entre la perte et l'appel", "Chefs d'équipe"],
+        ['Comptabilité', 6, 'Fausse demande de virement', 'Confirmer au numéro du dossier fournisseur', 'Rappels comparés aux nouveaux RIB', 'Directeur financier'],
+        ['Support informatique', 4, 'Faux salarié demandant un mot de passe', "Vérifier l'identité par le responsable", 'Contrôle de dix demandes par trimestre', 'DSI'],
+        ['Direction', 7, 'Décision prise sous pression', 'Accepter d\'être rappelée', 'Participation à la formation', 'Directeur général']], start=L + 1): exemple(ws, i, v)
+    for r in range(L + 1, F + 1):
+        ws[f'G{r}'] = f'=IF(A{r}="","",COUNTIF(Actions!B$6:B$125,A{r}))'
+        ws[f'H{r}'] = f'=IF(A{r}="","",IF(D{r}="","Geste à écrire",IF(E{r}="","Mesure à définir",IF(G{r}=0,"Aucune action prévue","En ordre"))))'
+    cadre(ws, L + 1, F); t(ws, f'H{L+1}:H{F}', (('Geste à écrire', 'FFD6C8'), ('Aucune action prévue', 'FFD6C8'), ('Mesure à définir', 'FBEBC2'), ('En ordre', 'D7F5E3')))
+    ac = wb.create_sheet('Actions'); bandeau(ac, "Actions de l'année", ref, 0)
+    entetes(ac, L, [('Date prévue', 13), ('Public', 30), ('Action et format', 46), ('Durée (minutes)', 10), ('Animée par (fonction)', 24), ('Personnes attendues', 11), ('Personnes présentes', 11), ('Participation', 12), ('Réalisée le', 13), ('Constat', 18)])
+    for i, v in enumerate([
+        [date(2027, 3, 16), 'Tous, avec messagerie', 'Rappel en réunion de service et essai du bouton', 5, 'Responsables de service', 180, '', None, ''],
+        [date(2027, 5, 11), 'Conducteurs et agents de quai', 'Causerie à la prise de poste, affiche près des scanners', 5, "Chefs d'équipe", 120, '', None, ''],
+        [date(2027, 6, 8), 'Comptabilité', 'Atelier : vérifier un changement de RIB', 60, 'RSSI', 6, '', None, ''],
+        [date(2027, 9, 21), 'Direction', 'Formation et mise en situation', 120, 'Intervenant externe', 7, '', None, '']], start=L + 1): exemple(ac, i, v)
+    for r in range(L + 1, 126):
+        for c in 'AI': ac[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+        ac[f'H{r}'] = f'=IF(OR(F{r}="",F{r}=0,G{r}=""),"",G{r}/F{r})'; ac[f'H{r}'].number_format = '0%'
+        ac[f'J{r}'] = f'=IF(C{r}="","",IF(I{r}<>"","Réalisée",IF(A{r}="","À dater",IF(A{r}<TODAY(),"En retard","Prévue"))))'
+    cadre(ac, L + 1, 125); t(ac, f'J{L+1}:J125', (('En retard', 'FFD6C8'), ('À dater', 'FBEBC2'), ('Réalisée', 'D7F5E3')))
+    from openpyxl.worksheet.datavalidation import DataValidation
+    dv = DataValidation(type='list', formula1=f"='Publics et gestes'!$A${L+1}:$A${F}", allow_blank=True); ac.add_data_validation(dv); dv.add(f'B{L+1}:B125')
+    si = wb.create_sheet('Simulations'); bandeau(si, 'Simulations : la réaction compte plus que le clic', ref, 0)
+    entetes(si, L, [('Date', 13), ('Thème du message', 34), ('Difficulté', 12), ('Destinataires', 12), ('Ont cliqué', 10), ('Ont signalé', 10), ('Premier signalement (minutes)', 14), ('Taux de clic', 10), ('Taux de signalement', 13), ('Lecture', 34)])
+    for i, v in enumerate([[date(2026, 3, 10), 'Livraison bloquée', 'Moyenne', 180, 32, 9, 180], [date(2026, 10, 6), 'Document partagé', 'Moyenne', 180, 20, 72, 6]], start=L + 1): exemple(si, i, v)
+    for r in range(L + 1, 46):
+        si[f'A{r}'].number_format = 'dd/mm/yyyy'
+        for c, n in (('H', 'E'), ('I', 'F')): si[f'{c}{r}'] = f'=IF(OR(D{r}="",D{r}=0,{n}{r}=""),"",{n}{r}/D{r})'; si[f'{c}{r}'].number_format = '0%'
+        si[f'J{r}'] = f'=IF(OR(H{r}="",I{r}=""),"",IF(I{r}>H{r},"Plus de signalements que de clics","Signalement à renforcer"))'
+    cadre(si, L + 1, 45); liste(si, ['Facile', 'Moyenne', 'Difficile'], f'C{L+1}:C45'); t(si, f'J{L+1}:J45', (('Plus de signalements que de clics', 'D7F5E3'), ('Signalement à renforcer', 'FBEBC2')))
+    mode_emploi(wb, ref, ["Commencez par l'onglet « Publics et gestes » : deux ou trois gestes par public et par an, pas davantage.",
+        "Planifiez ensuite les actions. Choisissez le public dans la liste, pour que chaque ligne sans action soit signalée.",
+        "Utilisez les réunions qui existent déjà et pensez aux personnes sans messagerie.",
+        "Dans l'onglet Simulations, ne comparez que des messages de même difficulté. N'inscrivez jamais de nom.",
+        "Avant une simulation, vérifiez vos obligations envers les salariés et leurs représentants.",
+        "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-11_plan-de-sensibilisation.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation()

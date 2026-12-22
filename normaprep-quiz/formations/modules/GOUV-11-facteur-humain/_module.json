@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-11",
+  "titre": "Facteur humain",
+  "resume": "Comprendre comment on manipule une personne, sensibiliser pour changer les gestes et gérer les accès de l'embauche au départ.",
+  "niveau": 2,
+  "seuil": 80,
+  "prerequis": ["GOUV-02", "GOUV-05"]
+}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-11-facteur-humain/images/anatomie-dun-message.png"><script src="../schema.js"></script>
+<script>
+schema(560,690,()=>{let s=txt(20,10,'EXEMPLE INVENTÉ',{p:'mono',t:18,c:C.clair});
+ [['De : Suivi Colis Express','suivi@colis-express.example','1','L’adresse imite le vrai nom',88],['Objet : Dernier avis avant retour','','2','L’urgence : pas le temps de vérifier',58],['Votre livraison est bloquée. Des frais de garde de 180 € s’appliquent dès ce soir.','','3','La peur de perdre de l’argent',88],['[ Régler les frais ]','Mène vers : paiement-87.example','4','Le lien mène ailleurs',88]].forEach(([a,b,n,q,h],i)=>{const y=[42,206,340,504][i];
+  s+=`<rect x="20" y="${y}" width="520" height="${h}" fill="${C.surface}" stroke="${C.gris}" stroke-width="2"/>`+txt(38,y+14,a,{t:20.5,p:'fort',l:484,c:'#fff'})+(b?txt(38,y+50,b,{t:19,c:C.ambre,l:484}):'');
+  const Y=y+h+10;s+=`<circle cx="42" cy="${Y+18}" r="18" fill="${C.orange}"/>`+txt(42,Y+5,n,{p:'titre',t:24,a:'middle',c:C.encre})+txt(72,Y+6,q,{t:20,p:'fort',c:C.orange,l:460});});
+ return s+txt(280,656,'Le meilleur indice : ce que l’on vous demande',{t:20,p:'fort',a:'middle',c:C.teal,l:520});});
+</script></body></html>
