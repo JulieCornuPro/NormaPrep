@@ -638,5 +638,51 @@ def plan_de_sensibilisation():
         "Les lignes en italique sont des exemples, à supprimer."])
     enregistrer(wb, 'NP-REG-11_plan-de-sensibilisation.xlsx')
 
+def registre_des_fournisseurs():
+    from datetime import date
+    ref = 'NP-REG-12'; wb = Workbook(); ws = wb.active; ws.title = 'Fournisseurs'; L, F = 5, 255
+    def t(w, plage, cs):
+        for v, c in cs: w.conditional_formatting.add(plage, CellIsRule(operator='equal', formula=[f'"{v}"'], fill=PatternFill('solid', fgColor=c)))
+    bandeau(ws, 'Registre des fournisseurs', ref, 0)
+    entetes(ws, L, [('Fournisseur', 26), ('Service rendu', 32), ('Responsable du contrat (fonction)', 24), ('Arrêt supportable', 14), ('Informations confiées', 15), ('Accès', 16), ('Niveau', 12), ("S'appuie sur (sous-traitants)", 30), ('Contact d\'urgence', 22),
+        ('Dernière revue', 12), ('Prochaine revue', 12), ('Preuve la plus récente', 28), ('Valable jusqu\'au', 12), ('Fin du contrat', 12), ('Préavis (jours)', 9), ('Décider avant le', 12), ('Constat', 30)])
+    d = date
+    for i, v in enumerate([
+        ['Éditeur A', "Application d'expédition", 'Directeur des opérations', "Moins d'un jour", 'Confidentielles', 'À distance', None, 'Hébergeur H', '[numéro]', d(2026, 9, 15), None, 'Compte rendu de restauration', d(2027, 9, 1), d(2027, 12, 31), 60],
+        ['Société M', 'Maintenance informatique', 'DSI', 'Un à cinq jours', 'Confidentielles', 'Administration', None, '', '[numéro]', d(2026, 3, 10), None, 'Questionnaire', d(2027, 3, 10), d(2027, 6, 30), 90],
+        ['Éditeur B', 'Paie en ligne', 'Directeur financier', 'Un à cinq jours', 'Confidentielles', 'Aucun', None, 'Hébergeur H', '[numéro]', d(2026, 6, 2), None, 'Rapport SOC 1 type 2', d(2027, 5, 31), d(2028, 5, 31), 90],
+        ['Agence I', 'Intérim', 'Ressources humaines', 'Un à cinq jours', 'Internes', 'Locaux', None, '', '', d(2026, 5, 5), None, 'Certificat', d(2026, 10, 20), d(2027, 12, 31), 30],
+        ['Fournitures F', 'Emballages', 'Achats', 'Plus de cinq jours', 'Aucune', 'Aucun', None, '', '', '', None, '', '', d(2027, 12, 31), 30]], start=L + 1): exemple(ws, i, v)
+    for r in range(L + 1, F + 1):
+        for c in 'JKMNP': ws[f'{c}{r}'].number_format = 'dd/mm/yyyy'
+        ws[f'G{r}'] = f'=IF(OR(A{r}="",D{r}="",E{r}="",F{r}=""),"",IF(OR(D{r}="Moins d\'un jour",F{r}="Administration"),"Essentiel",IF(OR(E{r}="Confidentielles",F{r}="Locaux",F{r}="À distance"),"Important","Courant")))'
+        ws[f'K{r}'] = f'=IF(OR(J{r}="",G{r}="",G{r}="Courant"),"",EDATE(J{r},IF(G{r}="Essentiel",6,12)))'
+        ws[f'P{r}'] = f'=IF(OR(N{r}="",O{r}=""),"",N{r}-O{r})'
+        ws[f'Q{r}'] = (f'=IF(A{r}="","",IF(C{r}="","Responsable manquant",IF(G{r}="","À classer",IF(G{r}="Courant","En ordre",IF(AND(G{r}="Essentiel",I{r}=""),"Contact d\'urgence manquant",IF(J{r}="","Jamais évalué",'
+            f'IF(K{r}<TODAY(),"Revue en retard",IF(AND(M{r}<>"",M{r}<TODAY()),"Preuve expirée",IF(AND(P{r}<>"",N(P{r})-TODAY()<=90),"Fin de contrat à décider","En ordre")))))))))')
+    cadre(ws, L + 1, F)
+    for c, v in (('D', ["Moins d'un jour", 'Un à cinq jours', 'Plus de cinq jours']), ('E', ['Aucune', 'Internes', 'Confidentielles']), ('F', ['Aucun', 'Locaux', 'À distance', 'Administration'])): liste(ws, v, f'{c}{L+1}:{c}{F}')
+    ws.auto_filter.ref = f'A{L}:Q{F}'; t(ws, f'G{L+1}:G{F}', (('Essentiel', 'FFD6C8'), ('Important', 'FBEBC2'), ('Courant', 'D7F5E3')))
+    t(ws, f'Q{L+1}:Q{F}', (('Responsable manquant', 'FFD6C8'), ("Contact d'urgence manquant", 'FFD6C8'), ('Revue en retard', 'FFD6C8'), ('Preuve expirée', 'FFD6C8'), ('Jamais évalué', 'FBEBC2'), ('À classer', 'FBEBC2'), ('Fin de contrat à décider', 'FBEBC2'), ('En ordre', 'D7F5E3')))
+    co = wb.create_sheet('Points communs'); bandeau(co, 'Qui se cache derrière plusieurs fournisseurs ?', ref, 0)
+    entetes(co, L, [('Sous-traitant', 30), ('Nombre de vos fournisseurs qui en dépendent', 20), ('Constat', 34), ('Décision ou plan de secours', 50)])
+    exemple(co, L + 1, ['Hébergeur H', None, None, 'Présenté au comité ; bons papier prêts pour les expéditions'])
+    for r in range(L + 1, 36):
+        co[f'B{r}'] = f'=IF(A{r}="","",COUNTIF(Fournisseurs!H${L+1}:H${F},"*"&A{r}&"*"))'; co[f'C{r}'] = f'=IF(A{r}="","",IF(B{r}>1,"Concentration à présenter","Pas de point commun"))'
+    cadre(co, L + 1, 35); t(co, f'C{L+1}:C35', (('Concentration à présenter', 'FBEBC2'),))
+    so = wb.create_sheet('Plans de sortie'); bandeau(so, 'Plans de sortie des fournisseurs essentiels', ref, 0)
+    entetes(so, L, [('Fournisseur', 26), ('Données à récupérer, format', 34), ('Autres solutions repérées', 30), ('Temps pour changer (jours)', 12), ('Comment travailler pendant ce temps', 36), ('Dernier essai d\'exportation', 13), ('Résultat', 32), ('Constat', 26)])
+    exemple(so, L + 1, ['Éditeur A', 'Commandes, clients, historique : CSV', 'Solution X, solution Y', 180, 'Bons papier, puis tableur', d(2026, 9, 20), 'Historique limité à deux ans : corrigé'])
+    for r in range(L + 1, 36):
+        so[f'F{r}'].number_format = 'dd/mm/yyyy'; so[f'H{r}'] = f'=IF(A{r}="","",IF(F{r}="","Exportation jamais essayée",IF(EDATE(F{r},12)<TODAY(),"Essai à refaire",IF(C{r}="","Alternative à chercher","En ordre"))))'
+    cadre(so, L + 1, 35); t(so, f'H{L+1}:H35', (('Exportation jamais essayée', 'FFD6C8'), ('Essai à refaire', 'FFD6C8'), ('Alternative à chercher', 'FBEBC2'), ('En ordre', 'D7F5E3')))
+    mode_emploi(wb, ref, ["Partez de la liste des fournisseurs payés dans l'année, puis ajoutez les outils gratuits utilisés par les services.",
+        "Remplissez l'arrêt supportable, les informations et l'accès : le niveau se calcule. Vous pouvez le remplacer à la main, en notant pourquoi.",
+        "La revue revient tous les six mois pour un fournisseur essentiel, tous les douze mois pour un fournisseur important.",
+        "La colonne « Décider avant le » tient compte du préavis. L'alerte apparaît 90 jours avant.",
+        "Écrivez les sous-traitants toujours de la même façon, pour que l'onglet Points communs les retrouve.",
+        "Ce registre ne remplace pas le registre d'informations exigé par DORA, dont le format est imposé.", "Les lignes en italique sont des exemples, à supprimer."])
+    enregistrer(wb, 'NP-REG-12_registre-des-fournisseurs.xlsx')
+
 if __name__ == '__main__':
-    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation()
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic(); matrice_raci(); besoins_de_securite(); feuille_de_route(); inventaire_des_actifs(); registre_des_exigences(); registre_des_mesures(); calendrier_du_programme(); registre_des_changements(); plan_de_sensibilisation(); registre_des_fournisseurs()

@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-12-fournisseurs/images/chaine-de-dependances.png"><script src="../schema.js"></script>
+<script>
+schema(560,640,()=>{let s='';const B=(x,y,w,h,t,q,c,f)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${c}" stroke-width="2.5"/>`+txt(x+w/2,y+14,t,{p:'titre',t:25,a:'middle',c})+(q?txt(x+w/2,y+48,q,{t:19,p:'fort',a:'middle',l:w-20,c:C.clair}):'');};
+ B(20,16,250,86,'Expéditions','L’activité',C.clair,C.surface);B(290,16,250,86,'Paie','L’activité',C.clair,C.surface);
+ s+=txt(280,128,'VOS CONTRATS',{p:'mono',t:18,a:'middle',c:C.teal});
+ B(20,170,250,86,'Éditeur A','Application',C.teal,C.tealFonce);B(290,170,250,86,'Éditeur B','Service en ligne',C.teal,C.tealFonce);
+ s+=fleche([[60,104],[60,167]],{c:C.clair,e:3.5})+fleche([[500,104],[500,167]],{c:C.clair,e:3.5});
+ s+=txt(280,290,'CEUX QUE VOUS NE VOYEZ PAS',{p:'mono',t:18,a:'middle',c:C.orange});
+ s+=fleche([[60,258],[60,337]],{c:C.clair,e:3.5})+fleche([[500,258],[500,337]],{c:C.clair,e:3.5});
+ B(20,340,520,96,'Le même hébergeur','S’il s’arrête, les deux activités s’arrêtent',C.orange,C.orangeFonce);
+ s+=fleche([[280,438],[280,491]],{c:C.clair,e:3.5});
+ B(20,494,520,96,'Le même centre de données','Une coupure, un incendie, une inondation',C.orange,C.orangeFonce);return s;});
+</script></body></html>

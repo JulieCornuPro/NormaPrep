@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-12",
+  "titre": "Tiers et chaîne d'approvisionnement",
+  "resume": "Savoir de qui l'on dépend, évaluer avant de signer, écrire les bonnes clauses et pouvoir partir.",
+  "niveau": 3,
+  "seuil": 80,
+  "prerequis": ["GOUV-07", "GOUV-08"]
+}

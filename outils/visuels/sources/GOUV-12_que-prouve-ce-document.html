@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-12-fournisseurs/images/que-prouve-ce-document.png"><script src="../schema.js"></script>
+<script>
+schema(560,650,()=>{let s='';[['Plaquette, logo','Ce que le fournisseur dit de lui',.06,C.orange],['Questionnaire','Ce qu’il affirme sur vos questions',.25,C.orange],['Certificat ISO 27001','Une organisation auditée, sur un périmètre',.6,C.ambre],['SOC 2 type 1','Des mesures bien conçues, à une date',.6,C.ambre],['SOC 2 type 2','Des mesures qui ont fonctionné des mois',.88,C.teal]].forEach(([t,q,e,c],i)=>{const y=12+i*126;
+  s+=`<rect x="20" y="${y}" width="520" height="114" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/><rect x="20" y="${y}" width="8" height="114" fill="${c}"/>`+txt(46,y+10,t,{p:'titre',t:26,c:'#fff'})+txt(46,y+45,q,{t:20,p:'fort',l:480,c:C.clair})+`<rect x="46" y="${y+84}" width="476" height="14" fill="${C.fond}"/><rect x="46" y="${y+84}" width="${476*e}" height="14" fill="${c}"/>`;});return s;});
+</script></body></html>

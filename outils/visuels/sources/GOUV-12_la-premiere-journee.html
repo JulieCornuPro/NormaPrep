@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-12-fournisseurs/images/la-premiere-journee.gif"><script src="../schema.js"></script>
+<script>
+animation(560,650,[2400,2600,2600,2600,3600],(k,u)=>{const vu=i=>k>i?1:k===i?u:0;let s='';
+ [['8 h','Confirmer','Éditeur, CERT-FR, presse',C.orange,C.orangeFonce],['8 h 30','Isoler','Fermer les accès du fournisseur',C.orange,C.orangeFonce],['10 h','Changer les secrets','Mots de passe, clés, jetons partagés',C.ambre,C.ambreFonce],['14 h','Mesurer, prévenir','Données exposées, clients, autorités',C.ambre,C.ambreFonce],['Ensuite','Rouvrir sur preuve','Compte rendu écrit du fournisseur',C.teal,C.tealFonce]].forEach(([h,t,q,c,f],i)=>{const y=16+i*126,v=vu(i);
+  s+=`<rect x="20" y="${y}" width="520" height="98" fill="${mix(C.fond,f,v)}" stroke="${mix(C.trait,c,v)}" stroke-width="${k===i?4:2}"/>`+txt(80,y+34,h,{p:'titre',t:25,a:'middle',c:mix(C.gris,c,v)})+`<path d="M140 ${y+14}V${y+84}" stroke="${mix(C.trait,c,v)}" stroke-width="2"/>`+txt(160,y+14,t,{p:'titre',t:27,c:mix(C.gris,'#FFFFFF',v)})+txt(160,y+53,q,{t:19.5,p:'fort',l:370,op:v,c:C.clair});
+  if(i<4)s+=fleche([[280,y+100],[280,y+123]],{c:mix(C.trait,C.clair,vu(i+1)),e:3.5});});return s;});
+</script></body></html>
