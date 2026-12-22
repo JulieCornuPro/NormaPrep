@@ -12,9 +12,9 @@ La solution est un **processus de dérogation** formel, annoncé dans la politiq
 
 1. **La demande, par écrit.** Le demandeur précise l'exigence concernée, le périmètre (quel système, quelles personnes), le motif, la durée souhaitée et les mesures qu'il propose pour limiter le risque.
 2. **L'analyse du risque.** Le responsable de la sécurité évalue ce que l'écart expose, et si des mesures compensatoires réduisent ce risque à un niveau acceptable. Par exemple, une application qui ne peut pas être corrigée est isolée sur un segment réseau dédié, et ses accès sont restreints et surveillés.
-3. **La décision.** Accorder une dérogation, c'est accepter un risque. La décision revient donc au **propriétaire du risque** (en général le responsable métier du système concerné), dans la limite de ce que la politique lui délègue. Au-delà d'un certain niveau de risque, elle remonte à la direction, qui a approuvé la politique. Le responsable de la sécurité éclaire la décision ; il ne l'endosse pas à la place du métier.
+3. **La décision.** Accorder une dérogation, c'est accepter un risque. La décision revient donc au **propriétaire du risque** (en général le responsable métier du système concerné), dans la limite de ce que la politique lui délègue. Au-delà d'un certain niveau de risque, elle remonte à la direction, qui a approuvé la politique. Le responsable de la sécurité éclaire la décision ; il ne l'endosse pas à la place du métier. Dans tous les cas, le demandeur ne peut pas approuver sa propre dérogation.
 4. **L'enregistrement.** La dérogation entre dans un registre, avec sa date d'expiration.
-5. **La revue.** À l'échéance, on la lève, on la renouvelle après une nouvelle analyse, ou on corrige enfin la situation.
+5. **La revue.** À l'échéance, on la lève, on la renouvelle après une nouvelle analyse, ou on corrige enfin la situation. Une dérogation expirée et non renouvelée ne vaut plus rien : l'activité concernée se met en conformité, est restreinte ou s'arrête.
 
 :::a-faire Schéma
 Logigramme du circuit : demande, analyse, décision avec deux branches (accordée avec mesures compensatoires et date d'expiration, ou refusée), enregistrement, revue à l'échéance qui reboucle vers la décision.

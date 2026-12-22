@@ -119,4 +119,121 @@ def registre_des_risques():
     wb.save(os.path.join(SORTIE, 'NP-REG-01_registre-des-risques.xlsx'))
     print('Excel : NP-REG-01_registre-des-risques.xlsx')
 
-registre_des_risques()
+
+def cadre(ws, debut, fin):
+    """Retour à la ligne et bordures sur les lignes de saisie."""
+    for r in ws.iter_rows(min_row=debut, max_row=fin):
+        for c in r:
+            c.alignment = Alignment(wrap_text=True, vertical='top'); c.border = BORD
+
+def liste(ws, valeurs, plage):
+    dv = DataValidation(type='list', formula1='"' + ','.join(valeurs) + '"', allow_blank=True)
+    ws.add_data_validation(dv); dv.add(plage)
+
+def exemple(ws, ligne, valeurs):
+    for j, v in enumerate(valeurs, start=1):
+        ws.cell(ligne, j, v).font = Font(italic=True, color='5B6880')
+
+def mode_emploi(wb, ref, lignes):
+    me = wb.create_sheet("Mode d'emploi"); bandeau(me, "Mode d'emploi", ref, 0)
+    for i, l in enumerate(lignes, start=5): me.cell(i, 1, '• ' + l).alignment = Alignment(wrap_text=True)
+    me.column_dimensions['A'].width = 120
+
+def enregistrer(wb, nom):
+    os.makedirs(SORTIE, exist_ok=True); wb.save(os.path.join(SORTIE, nom)); print('Excel : ' + nom)
+
+def registre_des_derogations():
+    ref = 'NP-REG-02'; wb = Workbook(); ws = wb.active; ws.title = 'Dérogations'; L, F = 5, 205
+    bandeau(ws, 'Registre des dérogations', ref, 0)
+    entetes(ws, L, [('N°', 8), ('Exigence concernée (politique, standard)', 30), ('Demandeur (fonction)', 20), ('Date de la demande', 12),
+        ('Périmètre (système, personnes)', 26), ('Motif', 30), ('Risque évalué', 12), ('Mesures compensatoires', 32), ('Décision', 13),
+        ('Décideur (fonction, différent du demandeur)', 22), ('Date de la décision', 12), ("Date d'expiration", 12), ('État', 16), ('Suite donnée', 18), ('Commentaires', 28)])
+    exemple(ws, L + 1, ['D-001', "Standard d'authentification : MFA pour tout accès distant", "Responsable de l'atelier", '2026-11-02',
+        'Poste de supervision de la ligne 3', 'Logiciel du fabricant incompatible avec la MFA', 'Moyen',
+        "Poste isolé sur un segment réseau dédié ; accès distant ouvert à la demande et journalisé", 'Accordée', 'Directeur industriel',
+        '2026-11-09', '2027-05-09', None, '', "Ligne d'exemple, à supprimer"])
+    from datetime import date
+    for col in 'DKL':
+        c = ws[f'{col}{L+1}']; c.value = date.fromisoformat(c.value)
+        for r in range(L + 1, F + 1): ws[f'{col}{r}'].number_format = 'dd/mm/yyyy'
+    for r in range(L + 1, F + 1):
+        ws[f'M{r}'] = (f'=IF(L{r}="","",IF(I{r}<>"Accordée","",IF(N{r}="Levée","Levée",IF(L{r}<TODAY(),"Expirée",'
+                       f'IF(L{r}-TODAY()<=30,"Expire sous 30 j","Active")))))')
+    cadre(ws, L + 1, F)
+    liste(ws, ['Faible', 'Moyen', 'Élevé'], f'G{L+1}:G{F}'); liste(ws, ['En analyse', 'Accordée', 'Refusée'], f'I{L+1}:I{F}')
+    liste(ws, ['Renouvelée', 'Mise en conformité', 'Activité restreinte', 'Activité arrêtée', 'Levée'], f'N{L+1}:N{F}')
+    couleurs_niveaux(ws, f'G{L+1}:G{F}')
+    for etat, coul in (('Expirée', 'FFD6C8'), ('Expire sous 30 j', 'FBEBC2'), ('Active', 'D7F5E3')):
+        ws.conditional_formatting.add(f'M{L+1}:M{F}', CellIsRule(operator='equal', formula=[f'"{etat}"'], fill=PatternFill('solid', fgColor=coul)))
+    ws.auto_filter.ref = f'A{L}:O{F}'
+
+    tr = wb.create_sheet('Traçabilité'); bandeau(tr, 'Traçabilité des exigences', ref, 0)
+    entetes(tr, L, [('N°', 8), ('Exigence', 42), ('Source (loi, norme, contrat)', 30), ('Responsable (fonction)', 24), ('Preuve attendue', 36), ('Contrôle', 36), ('Dernier contrôle', 13), ('Résultat', 14)])
+    exemple(tr, L + 1, ['E-001', "Les droits d'accès sont revus au moins une fois par an", "ISO 27001 A.5.18 ; contrat d'un client", 'Responsable de chaque application',
+        'Compte rendu de revue daté, liste des droits retirés', "Vérification sur un échantillon d'applications", '', ''])
+    cadre(tr, L + 1, 105); liste(tr, ['Conforme', 'Partiel', 'Non conforme'], f'H{L+1}:H105')
+    mode_emploi(wb, ref, ["Une dérogation est une acceptation de risque : chaque ligne a un décideur au bon niveau et une date d'expiration.",
+        "Le demandeur n'approuve jamais sa propre dérogation.",
+        "La colonne État se calcule seule à partir de la décision et de la date d'expiration.",
+        "Une dérogation expirée et non renouvelée ne vaut plus : mise en conformité, restriction ou arrêt de l'activité.",
+        "De nombreuses dérogations sur la même exigence signalent souvent une règle à revoir.",
+        "L'onglet Traçabilité relie chaque exigence de la politique à sa source, à son responsable et à sa preuve."])
+    enregistrer(wb, 'NP-REG-02_registre-des-derogations.xlsx')
+
+def grille(ref, nom, onglet, titre, champs, questions, emploi, reponses=('Oui', 'Partiel', 'Non')):
+    """Grille de questions groupées par thème, avec un bilan calculé."""
+    wb = Workbook(); ws = wb.active; ws.title = onglet; bandeau(ws, titre, ref, 0)
+    for i, c in enumerate(champs, start=5): ws.cell(i, 1, c).font = Font(bold=True)
+    L = 5 + len(champs) + 1; F = L + len(questions)
+    entetes(ws, L, [('Thème', 24), ('Question', 62), ('Réponse', 12), ('Constat, preuve', 38), ('Action proposée', 36), ('Responsable', 20), ('Échéance', 13)])
+    for i, (th, q) in enumerate(questions, start=L + 1):
+        ws.cell(i, 1, th); ws.cell(i, 2, q)
+    cadre(ws, L + 1, F); liste(ws, list(reponses), f'C{L+1}:C{F}')
+    for rep, coul in zip(reponses, ('D7F5E3', 'FBEBC2', 'FFD6C8')):
+        ws.conditional_formatting.add(f'C{L+1}:C{F}', CellIsRule(operator='equal', formula=[f'"{rep}"'], fill=PatternFill('solid', fgColor=coul)))
+    ws.cell(F + 2, 1, 'Bilan').font = Font(bold=True, size=12)
+    for k, rep in enumerate(reponses): ws.cell(F + 3 + k, 1, rep); ws.cell(F + 3 + k, 2, f'=COUNTIF(C{L+1}:C{F},"{rep}")').alignment = Alignment(horizontal='left')
+    ws.cell(F + 6, 1, 'Sans réponse'); ws.cell(F + 6, 2, f'=COUNTBLANK(C{L+1}:C{F})').alignment = Alignment(horizontal='left')
+    ws.cell(F + 7, 1, 'Conclusion').font = Font(bold=True)
+    mode_emploi(wb, ref, emploi); enregistrer(wb, nom)
+
+def grille_de_revue():
+    grille('NP-CHK-01', 'NP-CHK-01_revue-de-politique.xlsx', 'Revue', "Grille de revue d'une politique",
+        ['Politique revue', 'Version', 'Date de la revue', 'Participants (fonctions)', 'Approuvée par'], [
+        ('Pertinence', "Le texte traite-t-il des risques actuels de l'organisation ?"),
+        ('Pertinence', 'Couvre-t-il les obligations en vigueur (NIS2, contrats, autres réglementations) ?'),
+        ('Pertinence', "Reflète-t-il l'organisation actuelle (entités, métiers, télétravail, cloud) ?"),
+        ('Exactitude', 'Les références (lois, normes, documents internes) sont-elles à jour ?'),
+        ('Exactitude', 'Les fonctions citées existent-elles encore ?'),
+        ('Exactitude', 'Les principes sont-ils réellement appliqués ?'),
+        ('Exhaustivité', 'Tous les sujets, périmètres et catégories de personnes nécessaires sont-ils couverts ?'),
+        ('Exhaustivité', 'Les dérogations récurrentes ont-elles été examinées pour savoir si une règle est à revoir ?'),
+        ('Exhaustivité', 'Les deux engagements de la direction (exigences applicables, amélioration continue) figurent-ils ?'),
+        ('Exhaustivité', 'Chaque exigence est-elle reliée à une source, un responsable et une preuve ?'),
+        ('Clarté', "Un non-spécialiste comprend-il ce qu'on attend de lui ?"),
+        ('Clarté', 'Les sigles et termes techniques sont-ils définis ?'),
+        ], ["Remplissez la grille avec les métiers, l'informatique, le juridique et les ressources humaines.",
+            "Une réponse « Partiel » ou « Non » appelle une action, un responsable et une échéance.",
+            "Gardez la grille même si la revue conclut qu'aucun changement n'est nécessaire : elle sert de preuve."])
+
+def autodiagnostic():
+    grille('NP-CHK-02', 'NP-CHK-02_autodiagnostic-gouvernance.xlsx', 'Autodiagnostic', 'Autodiagnostic de la gouvernance de la sécurité',
+        ['Organisation', 'Date', 'Répondants (fonctions)'], [
+        ('Évaluer', "La direction a-t-elle examiné la situation de la sécurité au cours des douze derniers mois ?"),
+        ('Évaluer', "Les projets importants font-ils l'objet d'une analyse des risques avant la décision de les lancer ?"),
+        ('Évaluer', 'La direction sait-elle quelles activités doivent absolument continuer en cas de cyberattaque ?'),
+        ('Orienter', 'La politique de sécurité est-elle approuvée par la direction, et datée ?'),
+        ('Orienter', "L'appétit pour le risque est-il écrit, même en quelques phrases ?"),
+        ('Orienter', 'Un budget de sécurité est-il décidé en fonction des priorités fixées ?'),
+        ('Surveiller', 'La direction reçoit-elle des indicateurs de sécurité à un rythme régulier ?'),
+        ('Surveiller', 'Les retards sur les actions décidées remontent-ils jusqu\'à la direction ?'),
+        ('Surveiller', "Un regard indépendant (audit interne ou externe) porte-t-il sur la sécurité ?"),
+        ('Communiquer', 'Le responsable de la sécurité a-t-il un accès direct à la direction ?'),
+        ('Communiquer', 'Les décisions de la direction sur la sécurité sont-elles consignées par écrit ?'),
+        ('Communiquer', "Les dirigeants ont-ils suivi une formation à la sécurité, comme le demande NIS2 aux entités concernées ?"),
+        ], ["Faites répondre séparément un membre de la direction et le responsable de la sécurité, puis comparez : les écarts sont souvent plus instructifs que les réponses.",
+            "Répondez « Oui » seulement si vous pouvez montrer une preuve (compte rendu, document daté, indicateur).",
+            "Choisissez deux ou trois actions prioritaires plutôt que de traiter tous les « Non » à la fois."])
+
+if __name__ == '__main__':
+    registre_des_risques(); registre_des_derogations(); grille_de_revue(); autodiagnostic()

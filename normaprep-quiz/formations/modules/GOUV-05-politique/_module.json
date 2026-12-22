@@ -4,5 +4,7 @@
   "resume": "Écrire une politique que la direction porte et que les équipes appliquent, puis la faire vivre dans le temps.",
   "niveau": 2,
   "seuil": 80,
-  "prerequis": []
+  "prerequis": [
+    "GOUV-01"
+  ]
 }

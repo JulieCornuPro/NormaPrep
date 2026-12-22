@@ -7,6 +7,12 @@ clauses: ["ISO 27001 A.5.1", "NIS2 art. 20"]
 
 Une politique rédigée n'existe pas encore. Elle commence à produire ses effets quand la direction l'a approuvée et que les personnes concernées savent ce qu'elle leur demande.
 
+## Confronter le projet au terrain
+
+Avant de présenter le texte à la direction, faites-le relire par ceux qui devront l'appliquer, avec une question simple : « Pouvez-vous respecter cette règle dès demain, et sinon, que vous manque-t-il ? » Une règle qui impose de chiffrer toutes les pièces jointes, par exemple, se heurte vite à des clients qui n'ont aucun moyen de les ouvrir. Mieux vaut l'apprendre avant l'approbation.
+
+Vérifiez aussi que le projet ne contredit ni une autre politique interne, ni un contrat, ni une obligation légale.
+
 ## Faire approuver
 
 La politique générale est approuvée par la direction générale ou par l'organe de direction. Pour une entité soumise à NIS2, c'est aussi l'occasion de montrer que les dirigeants approuvent les mesures de gestion des risques, comme l'exige l'article 20.

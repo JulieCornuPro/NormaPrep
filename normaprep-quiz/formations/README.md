@@ -111,6 +111,18 @@ location ^~ /wp-content/uploads/normaprep-prive/ { deny all; }
 - Contenu original : les normes et les supports de cours servent à savoir quoi couvrir, jamais de texte à recopier. Reformulez et citez le numéro de clause.
 - Les sources de travail (supports de cours, PDF de normes) ne vont pas dans ce dépôt.
 
+## Charte de rédaction
+
+Tirée de la relecture de GOUV-05. Elle vaut pour tous les modules.
+
+- **Dire l'obligation clairement.** Les équipes *appliquent* une politique ; elles ne s'y « réfèrent » pas. Le verbe ne doit pas laisser croire que la règle est facultative.
+- **Donner un exemple concret après chaque idée abstraite**, si possible un pour chaque cas opposé.
+- **Rester cohérent d'une section à l'autre.** Un « bon » exemple doit respecter les critères enseignés plus loin : précis et vérifiable.
+- **Employer le terme en usage dans le métier**, même anglais, avec une courte définition entre parenthèses : « passphrase (un mot de passe long, formé de plusieurs mots) », « descendante (Top-Down) ».
+- **Situer les références françaises** (ANSSI, guide d'hygiène informatique, EBIOS RM) par rapport aux notions présentées.
+- **Écrire pour un lecteur non spécialiste** : phrases courtes, sigles définis à leur première apparition, pas de tiret long.
+- **Dater ce qui peut changer** (loi, version d'une norme) et renvoyer à la source officielle.
+
 ## Vérifier avant d'importer
 
 L'écran NormaPrep › Formations liste les erreurs avant tout import ; un import n'écrit rien tant qu'il en reste une. En ligne de commande :

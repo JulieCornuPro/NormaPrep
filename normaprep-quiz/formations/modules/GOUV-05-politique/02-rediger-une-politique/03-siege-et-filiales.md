@@ -10,8 +10,8 @@ Dès qu'une organisation compte plusieurs entités (filiales, établissements, p
 
 | Approche | Principe | Avantage | Limite |
 |---|---|---|---|
-| Descendante | Le siège rédige les règles, toutes les entités les appliquent | Cohérence, audits comparables, une seule référence | Ignore les contraintes locales : lois du pays, réglementation sectorielle, réalités du terrain |
-| Ascendante | Chaque entité écrit sa propre politique | Adaptation fine au contexte local | Niveaux de protection disparates, failles entre entités, aucune vision d'ensemble |
+| Descendante (Top-Down) | Le siège rédige les règles, toutes les entités les appliquent | Cohérence, audits comparables, une seule référence | Ignore les contraintes locales : lois du pays, réglementation sectorielle, réalités du terrain |
+| Ascendante (Bottom-Up) | Chaque entité écrit sa propre politique | Adaptation fine au contexte local | Niveaux de protection disparates, failles entre entités, aucune vision d'ensemble |
 | Hybride | Le siège fixe un socle commun, chaque entité le complète | Cohérence du socle et adaptation locale | Demande une coordination et une tenue à jour régulières |
 
 La plupart des groupes retiennent l'approche hybride, avec une règle simple : **une entité peut renforcer le socle commun, jamais l'affaiblir**.

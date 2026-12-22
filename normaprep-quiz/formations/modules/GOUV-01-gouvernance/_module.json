@@ -1,0 +1,8 @@
+{
+  "ref": "GOUV-01",
+  "titre": "Gouvernance ou management",
+  "resume": "Qui décide, qui exécute, et pourquoi la sécurité de l'information est l'affaire de la direction.",
+  "niveau": 1,
+  "seuil": 80,
+  "prerequis": []
+}

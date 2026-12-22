@@ -34,8 +34,10 @@ L'**article 21** liste les mesures attendues. La première est l'existence de **
 
 Pour une entité concernée, une politique approuvée par la direction est donc la trace visible de l'engagement que l'article 20 exige. Les modalités précises dépendent de la transposition dans chaque pays.
 
+En France, le Parlement a définitivement adopté le 15 décembre 2026 la loi relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, dite loi Résilience, qui transpose NIS2. Elle concerne environ 15 000 entités. Ses modalités concrètes dépendent de décrets d'application : consultez l'ANSSI pour connaître le calendrier et les exigences en vigueur.
+
 :::a-faire Vérification
-Citer le texte français de transposition de NIS2 en vigueur (loi et décrets), avec les articles qui reprennent les articles 20 et 21 de la directive, et renvoyer vers les publications de l'ANSSI sur le sujet.
+Après la promulgation de la loi Résilience, indiquer son numéro et sa date, les articles qui reprennent les articles 20 et 21 de la directive, et l'état des décrets. Sources : Légifrance et l'ANSSI.
 :::
 
 ## ISO/IEC 27014 : la politique, acte de gouvernance

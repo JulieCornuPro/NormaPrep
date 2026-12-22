@@ -19,7 +19,7 @@ Une politique dit **ce que l'organisation veut obtenir et pourquoi**. Elle ne di
 
 > Les postes nomades utilisent un VPN IPsec et un chiffrement de disque BitLocker.
 
-La première a sa place dans une politique : elle dit qui doit pouvoir accéder, on peut vérifier qu'elle est respectée, et elle restera juste dans cinq ans, quel que soit l'outil choisi d'ici là. La seconde est une décision technique : elle changera au prochain renouvellement du parc et relève d'un document de niveau inférieur, que le chapitre suivant présente.
+La première a sa place dans une politique : elle dit qui doit pouvoir accéder, on peut vérifier qu'elle est respectée, et elle restera juste dans cinq ans, quel que soit l'outil choisi d'ici là. La seconde est une décision technique : elle changera au prochain renouvellement du parc et relève d'un document de niveau inférieur, que la section suivante présente.
 
 Cette distinction protège la politique. Un texte qui mélange intentions et réglages doit être réécrit et réapprouvé à chaque évolution technique ; la direction finit par ne plus le relire, et il perd sa valeur d'engagement.
 

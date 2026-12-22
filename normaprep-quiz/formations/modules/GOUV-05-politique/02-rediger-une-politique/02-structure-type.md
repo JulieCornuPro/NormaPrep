@@ -12,6 +12,8 @@ Il n'existe pas de plan imposé, mais la plupart des politiques reprennent les m
 | Rubrique | Contenu | Point d'attention |
 |---|---|---|
 | Identification | Titre, référence, numéro de version, date d'approbation, propriétaire, approbateur | Exigée par l'ISO 27001 (clause 7.5) pour toute information documentée |
+| Historique des versions | Date, version, auteur, résumé des changements, approbateur | Permet de savoir quelle version s'appliquait à une date donnée |
+| Contacts | Qui joindre pour une question ou pour signaler un incident | Une adresse fonctionnelle plutôt qu'un nom |
 | Objet et objectifs | Pourquoi ce document existe, ce que l'organisation veut obtenir | La clause 5.2 attend des objectifs de sécurité ou le cadre qui permet de les fixer |
 | Périmètre | Personnes, entités, sites, actifs et situations concernés | Préciser les exclusions et leur justification |
 | Références | Lois, règlements, normes, contrats et autres politiques internes | Permet de retrouver l'origine d'une exigence |
@@ -20,8 +22,6 @@ Il n'existe pas de plan imposé, mais la plupart des politiques reprennent les m
 | Principes | Les engagements et les règles, regroupés par thème | Le cœur du document : des phrases courtes et vérifiables |
 | Exceptions | Comment demander une dérogation, qui décide | Renvoie au processus de dérogation |
 | Non-respect | Les conséquences d'un manquement | Validé avec les RH et le juridique |
-| Contacts | Qui joindre pour une question ou pour signaler un incident | Une adresse fonctionnelle plutôt qu'un nom |
-| Historique des versions | Date, version, auteur, résumé des changements, approbateur | Permet de savoir quelle version s'appliquait à une date donnée |
 
 ## Écrire les principes
 
@@ -34,6 +34,17 @@ Les principes forment la partie la plus lue et la plus discutée. Chacun doit po
 | « Les accès sont gérés rigoureusement. » | « Les droits d'accès sont attribués selon le besoin d'en connaître et revus au moins une fois par an par le responsable de chaque application. » |
 
 La première colonne exprime une intention louable mais ne permet à personne de savoir s'il la respecte. La seconde dit qui fait quoi, et un auditeur peut le contrôler.
+
+## Relier chaque exigence à sa source et à sa preuve
+
+Une exigence dont personne ne connaît l'origine finit par être contestée, et une exigence que personne ne sait contrôler finit par être oubliée. Un tableau de traçabilité, tenu à côté de la politique, évite les deux.
+
+| Exigence | Source | Responsable | Preuve attendue | Contrôle |
+|---|---|---|---|---|
+| Les droits d'accès sont revus au moins une fois par an | ISO 27001 A.5.18 ; contrat d'un client | Responsable de chaque application | Compte rendu de revue daté, liste des droits retirés | Vérification sur un échantillon d'applications |
+| Tout incident est signalé sans délai au point de contact sécurité | NIS2 art. 23 (notification des incidents) | Chaque salarié ; responsable de la sécurité pour le suivi | Registre des incidents, avec l'heure du signalement | Comparaison entre l'heure de détection et celle du signalement |
+
+Quand une loi ou un contrat change, ce tableau montre aussitôt quelles exigences sont touchées.
 
 ## Les deux engagements obligatoires
 
