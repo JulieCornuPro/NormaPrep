@@ -19,6 +19,14 @@
      (échec) : un objectif. */
   --amber:#E8B84B;
   --green:#4ADE80;
+  --green-dim:rgba(74,222,128,0.12);
+  /* Rouge et violet du thème CARTO, avec une teinte claire pour le texte. */
+  --red:#F02D5C;
+  --red-lt:#FF7A96;
+  --red-dim:rgba(240,45,92,0.12);
+  --violet:#A97BFF;
+  --violet-lt:#C9ADFF;
+  --violet-dim:rgba(169,123,255,0.12);
   --text:#E7ECF5;
   --text-lo:#8B98B3;
   --muted:#4B5875;

@@ -5,7 +5,7 @@
 @font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
 @font-face{font-family:Inconsolata;font-weight:400;src:url(node_modules/@fontsource/inconsolata/files/inconsolata-latin-400-normal.woff2)}
 @font-face{font-family:Inconsolata;font-weight:700;src:url(node_modules/@fontsource/inconsolata/files/inconsolata-latin-700-normal.woff2)}
-:root{--marine:#0A0E1A;--teal:#00CFCF;--teal-txt:#007C80;--teal-fond:#E8FAFA;--orange:#FF6B35;--orange-txt:#B4461C;--orange-fond:#FFF1EA;--ambre:#E8B84B;--texte:#1B2333;--doux:#5B6880;--trait:#D9DEE7}
+:root{--marine:#0A0E1A;--teal:#00CFCF;--teal-txt:#007C80;--teal-fond:#E8FAFA;--orange:#FF6B35;--orange-txt:#B4461C;--orange-fond:#FFF1EA;--ambre:#E8B84B;--vert:#4ADE80;--vert-txt:#15703A;--vert-fond:#EAFBF0;--rouge:#F02D5C;--rouge-txt:#B3143C;--rouge-fond:#FEECF1;--violet:#A97BFF;--violet-txt:#6335C4;--violet-fond:#F3EEFF;--texte:#1B2333;--doux:#5B6880;--trait:#D9DEE7}
 @page{size:A4;margin:14mm 0 16mm 0}
 @page :first{margin-top:0}
 *{box-sizing:border-box}

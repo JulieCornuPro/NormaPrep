@@ -2,7 +2,7 @@
  * Petites briques communes aux visuels (chargées par sources/*.html).
  * schema(w, h, () => svg) dessine une image ; animation(w, h, durees, (scene, u) => svg) un GIF.
  */
-const C={fond:'#0A0E1A',surface:'#111827',trait:'#2B3850',gris:'#46546F',doux:'#9AA7C0',clair:'#C3CCDE',texte:'#E7ECF5',teal:'#00CFCF',tealFonce:'#0B2B33',encre:'#04191C',orange:'#FF7A50',orangeFonce:'#33190F',ambre:'#E8B84B',ambreFonce:'#2E2612',vert:'#7FD6A4',vertFonce:'#12301F'};
+const C={fond:'#0A0E1A',surface:'#111827',trait:'#2B3850',gris:'#46546F',doux:'#9AA7C0',clair:'#C3CCDE',texte:'#E7ECF5',teal:'#00CFCF',tealFonce:'#0B2B33',encre:'#04191C',orange:'#FF7A50',orangeFonce:'#33190F',ambre:'#E8B84B',ambreFonce:'#2E2612',vert:'#7FD6A4',vertFonce:'#12301F',rouge:'#F02D5C',rougeClair:'#FF7A96',rougeFonce:'#34101C',violet:'#A97BFF',violetClair:'#C9ADFF',violetFonce:'#211A3A'};
 const _m=document.createElement('canvas').getContext('2d');
 const POLICES={titre:['Rajdhani',700],texte:['Inter',400],fort:['Inter',600],mono:['Inconsolata',700]};
 const _pol=(p,t)=>`${POLICES[p][1]} ${t}px ${POLICES[p][0]}`;

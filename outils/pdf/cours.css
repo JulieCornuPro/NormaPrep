@@ -38,7 +38,7 @@ figcaption{font-size:8.5pt;color:var(--doux);margin-top:2mm}
 .document{font-weight:600;color:var(--teal-txt)}
 
 /* Mode sombre (par défaut) : les couleurs de l'espace membre. --clair garde le fond blanc, pour imprimer. */
-body.sombre{--marine:#fff;--teal-txt:#00CFCF;--teal-fond:#0B2B33;--orange-txt:#FF9A75;--orange-fond:#33190F;--texte:#DCE3F0;--doux:#9AA7C0;--trait:#2B3850;color:var(--texte)}
+body.sombre{--marine:#fff;--teal-txt:#00CFCF;--teal-fond:#0B2B33;--orange-txt:#FF9A75;--orange-fond:#33190F;--vert-txt:#8AF0AE;--vert-fond:#12301F;--rouge-txt:#FF7A96;--rouge-fond:#34101C;--violet-txt:#C9ADFF;--violet-fond:#211A3A;--texte:#DCE3F0;--doux:#9AA7C0;--trait:#2B3850;color:var(--texte)}
 html:has(body.sombre){background:#0A0E1A}
 .sombre .couverture{background:#0A0E1A}
 .sombre th{background:#1A2438;color:#fff}
