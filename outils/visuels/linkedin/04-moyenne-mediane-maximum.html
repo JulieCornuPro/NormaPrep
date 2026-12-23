@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="../../../outils/visuels/linkedin/images/04-moyenne-mediane-maximum.gif"><script src="../schema.js"></script><script src="modele.js"></script>
+<script>
+publication({titre:[['Moyenne',C.ambre],['Médiane',C.teal],['Maximum',C.orange]],etapes:3,duree:1900,exemple:'L’exemple : dix interruptions de service en un an',
+ retenir:'Donnez la médiane et le maximum. La moyenne seule cache les deux.'},(lum,actif)=>{
+ const D=[1,1,1,2,2,2,2,3,3,96],X=v=>62+v*4.35;let s=txt(M,134,'DURÉE DE CHAQUE INTERRUPTION',{p:'mono',t:15,c:C.doux,l:400});
+ D.forEach((v,i)=>{const y=160+i*15.5,md=i===4||i===5,c=i===9?C.orange:md?C.teal:C.gris;s+=etape(i===9?lum(3):md?lum(2):1,`<rect x="62" y="${y}" width="${Math.max(5,v*4.35)}" height="11" fill="${c}"/>`);});
+ s+=etape(lum(1),`<path d="M${X(11.3)} 156V318" stroke="${C.ambre}" stroke-width="2.5" stroke-dasharray="6 5"/>`+txt(X(11.3)+12,198,'11 h : aucune barre ne s’arrête ici',{t:16.5,p:'fort',c:C.ambre,l:380}));
+ s+=etape(lum(2),txt(52,227,'2 h',{t:16.5,p:'fort',c:C.teal,a:'end'}))+etape(lum(3),txt(52,295,'96 h',{t:15,p:'fort',c:C.orange,a:'end'}));
+ [[C.ambre,'11 h','Moyenne','Elle ne décrit aucune interruption.'],[C.teal,'2 h','Médiane','Le cas ordinaire, pour organiser le support.'],[C.orange,'96 h','Maximum','Le cas qui menace : prévoir la continuité.']].forEach(([c,v,t,d],i)=>{const y=328+i*75,n=i+1;
+  s+=etape(lum(n),cadre(M,y,L-2*M,68,c,actif(n))+txt(M+58,y+14,v,{p:'titre',t:42,c,a:'middle',l:120})+txt(M+124,y+6,t,{p:'titre',t:23,c:'#fff',l:300})+txt(M+124,y+32,d,{t:16.5,c:C.clair,l:352,i:1.05}));});
+ return s;});
+</script></body></html>

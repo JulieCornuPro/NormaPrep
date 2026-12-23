@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="../../../outils/visuels/linkedin/images/02-raci.gif"><script src="../schema.js"></script><script src="modele.js"></script>
+<script>
+publication({titre:[['R',C.teal],['A',C.orange],['C',C.ambre],['I',C.violetClair]],etapes:4,exemple:'L’exemple : tester la restauration des sauvegardes',
+ retenir:'Pour trouver le A : qui la direction appellera-t-elle si rien n’est fait ?'},(lum,actif)=>{
+ const E=[['R',C.teal,'Réalise','Les techniciens et le prestataire font le test.','UNE OU PLUSIEURS PERSONNES'],
+  ['A',C.orange,'Rend des comptes','La direction des opérations en répond : son activité dépend de ces données.','UNE SEULE PERSONNE'],
+  ['C',C.ambre,'Est consulté','Le RSSI conseille les scénarios à tester.','AVANT OU PENDANT'],
+  ['I',C.violetClair,'Est informé','La direction générale reçoit le résultat.','APRÈS']],h=[88,110,88,88];let y=134,s='';
+ E.forEach(([l,c,t,d,q],i)=>{const n=i+1,a=actif(n);
+  s+=etape(lum(n),cadre(M,y,L-2*M,h[i],c,a)+`<rect x="${M}" y="${y}" width="74" height="${h[i]}" fill="${c}" opacity=".14"/><text x="${M+37}" y="${y+h[i]/2+21}" text-anchor="middle" font-family="Rajdhani" font-weight="700" font-size="62" fill="${c}">${l}</text>`
+   +txt(M+90,y+9,t,{p:'titre',t:25,c:'#fff',l:300})+txt(M+90,y+36,d,{t:16.5,c:C.clair,l:380,i:1.25})+txt(M+90,y+h[i]-25,q,{p:'mono',t:15,c,l:380}));y+=h[i]+8;});
+ return s;});
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="../../../outils/visuels/linkedin/images/03-menace-vulnerabilite-risque.gif"><script src="../schema.js"></script><script src="modele.js"></script>
+<script>
+publication({titre:[['Menace',C.orange],['Vulnérabilité',C.ambre],['Risque',C.rougeClair]],etapes:4,exemple:'L’exemple : l’accès à distance d’une PME de logistique',
+ retenir:'La solution se lit dans la phrase : ajouter un second facteur, ou redémarrer plus vite.'},(lum,actif)=>{
+ const E=[[C.orange,C.orangeFonce,'Menace','QUI ATTAQUE','Un groupe criminel'],[C.ambre,C.ambreFonce,'Vulnérabilité','PAR OÙ','Un accès à distance sans second facteur'],[C.teal,C.tealFonce,'Actif','LA CIBLE','L’application d’expédition']],w=154,g=13;let s='';
+ E.forEach(([c,f,t,q,d],i)=>{const n=i+1,x=M+i*(w+g),a=actif(n);
+  s+=etape(lum(n),cadre(x,138,w,176,c,a,f)+numero(x+12,150,n,c)+txt(x+12,188,t,{p:'titre',t:25,c:'#fff',l:w-16})+txt(x+12,218,q,{p:'mono',t:14.5,c,l:w-14})+txt(x+12,242,d,{t:16.5,c:C.texte,l:w-20,i:1.25}));
+  s+=fleche([[x+w/2,316],[x+w/2,345]],{c,op:lum(4),e:3});});
+ const a=actif(4),Y=347;let r=cadre(M,Y,L-2*M,184,C.rougeClair,a,C.rougeFonce)+numero(M+14,Y+14,4,C.rougeClair)+txt(M+54,Y+14,'Risque : une phrase complète',{p:'titre',t:25,c:'#fff',l:420});
+ [['Un groupe criminel',C.orange,' entre par'],['l’accès à distance sans second facteur',C.ambre,''],['et chiffre ',null,''],['Les livraisons s’arrêtent quatre jours.','#fff','']].forEach(([m,c,z],i)=>{const y=Y+72+i*28;
+  r+=c===null?`<text x="${M+16}" y="${y}" font-size="19" font-weight="600" fill="${C.texte}">et chiffre <tspan fill="${C.teal}">l’application d’expédition</tspan>.</text>`:`<text x="${M+16}" y="${y}" font-size="19" font-weight="600" fill="${c}">${m}<tspan fill="${C.texte}">${z}</tspan></text>`;});
+ return s+etape(lum(4),r);});
+</script></body></html>

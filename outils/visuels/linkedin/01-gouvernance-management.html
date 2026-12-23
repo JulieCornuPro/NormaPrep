@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="../../../outils/visuels/linkedin/images/01-gouvernance-management.gif"><script src="../schema.js"></script><script src="modele.js"></script>
+<script>
+publication({titre:[['Gouvernance',C.teal],['Management',C.orange]],etapes:4,exemple:'L’exemple : les sauvegardes d’une PME de logistique',
+ retenir:'Fixer la limite relève de la gouvernance. Choisir l’outil relève du management.'},(lum,actif)=>{
+ const G=26,D=192,W=322,h=87,Y=[136,242,348,454],E=[
+  [G,C.teal,'La direction fixe la limite','« Pas plus d’un jour d’arrêt. »'],
+  [D,C.orange,'La DSI choisit l’outil','Elle l’installe et l’organise.'],
+  [D,C.orange,'La DSI teste et rend compte','« Tout repart en 20 heures. »'],
+  [G,C.teal,'La direction tranche','Elle garde la limite, ou donne d’autres moyens.']];
+ let s='';
+ E.forEach(([x,c,t,d],i)=>{const n=i+1,y=Y[i],a=actif(n);
+  s+=etape(lum(n),`<rect x="${x}" y="${y}" width="${W}" height="${h}" fill="${C.fond}"/>`+cadre(x,y,W,h,c,a)+numero(x+14,y+14,n,c)+txt(x+54,y+15,t,{p:'titre',t:22,c:'#fff',l:W-60})+txt(x+54,y+42,d,{t:16.5,c:C.clair,l:W-66,i:1.22}));
+  s+=etape(lum(n),x===G?txt(514,y+33,'GOUVERNANCE',{p:'mono',t:15,c,a:'end',l:200}):txt(26,y+33,'MANAGEMENT',{p:'mono',t:15,c,l:200}));
+  if(i<3){const X=i===0?270:i===1?353:270;s+=fleche([[X,y+h+1],[X,Y[i+1]-1]],{c:E[i+1][1],op:lum(n+1),e:3});}});
+ return s;});
+</script></body></html>
