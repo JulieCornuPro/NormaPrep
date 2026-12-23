@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="GOUV-00-introduction/images/la-carte.png"><script src="../schema.js"></script>
+<script>
+const E=[['Pour commencer',C.gris,C.clair,['00  Introduction : vous êtes ici']],['1. Fondations',C.teal,C.teal,['01  Gouvernance ou management','02  Organisation et rôles','03  Notions clés']],['2. Cadrer',C.ambre,C.ambre,['04  Stratégie','05  Politique de sécurité','06  Actifs et données','07  Lois et référentiels']],['3. Piloter',C.orange,C.orange,['08  Gouvernance du risque','09  Mesures','10  Programme et architecture','11  Facteur humain','12  Fournisseurs']],['4. Rendre compte',C.violetClair,C.violetClair,['13  Indicateurs','14  Business case','15  Amélioration continue']],['5. Résilience',C.vert,C.vert,['16  Incidents','17  Continuité et crise']]];
+const h=E.map(e=>Math.max(1,e[3].length)*30+28),H=h.reduce((a,b)=>a+b+14,0)+14;
+schema(560,H,()=>{let s='',y=14;E.forEach(([t,c,ct,m],i)=>{s+=`<rect x="14" y="${y}" width="532" height="${h[i]}" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/><rect x="14" y="${y}" width="7" height="${h[i]}" fill="${c}"/>`+txt(38,y+13,t,{p:'titre',t:25,c:ct,l:190})+m.map((x,j)=>txt(232,y+15+j*30,x,{t:19,p:'fort',c:C.clair,l:312})).join('');
+ if(i<5)s+=`<path d="M60 ${y+h[i]}v14" stroke="${c}" stroke-width="3"/>`;y+=h[i]+14;});return s;});
+</script></body></html>

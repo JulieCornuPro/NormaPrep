@@ -25,7 +25,7 @@ Le coût annuel est celui que l'on oublie le plus. Un outil à 15 000 € avec 6
 
 ## Contrainte ou habitude ?
 
-Certaines limites se discutent. « On ne peut pas couper le serveur la nuit » était vrai quand les camions partaient à quatre heures ; ils partent maintenant à six heures. Demandez d'où vient la règle, et qui peut la changer. Une loi ne se négocie pas, un calendrier parfois.
+Certaines limites se discutent. « On ne peut pas couper le serveur la nuit » était vrai quand les camions partaient à quatre heures ; ils partent maintenant à sept heures. Demandez d'où vient la règle, et qui peut la changer. Une loi ne se négocie pas, un calendrier parfois.
 
 ## La résistance des équipes
 

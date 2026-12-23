@@ -43,7 +43,7 @@ Lisez aussi les exclusions. La maintenance programmée compte-t-elle ? Et une pa
 
 ## Ce qu'une pénalité ne répare pas
 
-En cas de manquement, le prestataire rembourse souvent une partie de l'abonnement. Pour un service à 900 € par mois, 10 % représentent 90 €. Une journée sans expédition coûte à la PME plusieurs dizaines de milliers d'euros. La pénalité incite le fournisseur, elle n'assure pas le client. Le plan de secours reste nécessaire.
+En cas de manquement, le prestataire rembourse souvent une partie de l'abonnement. Pour un service à 900 € par mois, 10 % représentent 90 €. Une journée sans expédition coûte à la PME environ 10 000 €, et la deuxième davantage. La pénalité incite le fournisseur, elle n'assure pas le client. Le plan de secours reste nécessaire.
 
 :::retenir
 Une clause utile contient un délai, une fréquence ou une preuve. Traduisez les pourcentages en heures et comparez-les à ce que votre activité supporte. Prévoyez les conséquences d'un manquement et la fin du contrat.

@@ -2,7 +2,7 @@
   "ref": "GOUV-13",
   "titre": "Indicateurs et tableau de bord",
   "resume": "Choisir peu de chiffres, les construire sans se tromper et en faire une page qui aide la direction à décider.",
-  "niveau": 3,
+  "niveau": 4,
   "seuil": 80,
   "prerequis": ["GOUV-08", "GOUV-09"]
 }

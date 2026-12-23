@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "formation": {
+    "code": "GOUV-DECOUVERTE",
+    "nom": "Découvrir la gouvernance de la sécurité",
+    "resume": "L'introduction du tronc commun, en accès libre : la carte du parcours et dix questions pour savoir où vous en êtes.",
+    "deblocage": "conseille"
+  },
+  "modules": ["GOUV-00"]
+}

@@ -7,6 +7,7 @@
     "deblocage": "conseille"
   },
   "modules": [
+    "GOUV-00",
     "GOUV-01",
     "GOUV-02",
     "GOUV-03",

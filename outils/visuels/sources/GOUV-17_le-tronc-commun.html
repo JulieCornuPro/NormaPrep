@@ -2,6 +2,6 @@
 <body data-sortie="GOUV-17-continuite/images/le-tronc-commun.png"><script src="../schema.js"></script>
 <script>
 schema(560,680,()=>{let s=`<path d="M44 60V620" stroke="${C.trait}" stroke-width="4"/>`;
- [['Comprendre','Gouvernance, rôles, notions clés','01 à 03'],['Organiser','Stratégie, politique, actifs, textes','04 à 07'],['Décider','Risques, puis choix des mesures','08 et 09'],['Agir','Programme, humains, fournisseurs','10 à 12'],['Tenir et progresser','Mesurer, financer, réagir, continuer','13 à 17']].forEach(([a,b,m],i)=>{const y=14+i*132;
+ [['Fondations','Gouvernance, rôles, notions clés','01 à 03'],['Cadrer','Stratégie, politique, actifs, textes','04 à 07'],['Piloter','Risques, mesures, humains, tiers','08 à 12'],['Rendre compte','Indicateurs, budget, amélioration','13 à 15'],['Résilience','Incidents, continuité et crise','16 et 17']].forEach(([a,b,m],i)=>{const y=14+i*132;
   s+=`<circle cx="44" cy="${y+59}" r="20" fill="${C.teal}"/>`+txt(44,y+46,String(i+1),{p:'titre',t:22,a:'middle',c:C.fond})+`<rect x="84" y="${y}" width="456" height="118" fill="${C.surface}" stroke="${C.trait}" stroke-width="2"/>`+txt(104,y+20,a,{p:'titre',t:26,c:'#fff'})+txt(522,y+24,m,{p:'fort',t:20,a:'end',c:C.clair})+txt(104,y+66,b,{t:20.5,p:'fort',c:C.clair});});return s;});
 </script></body></html>

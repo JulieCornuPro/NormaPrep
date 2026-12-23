@@ -54,7 +54,7 @@ Le `code` ne doit pas être celui d'une certification d'examen existante.
 }
 ```
 
-- `niveau` place le module sur une ligne de l'arbre (1 = fondations).
+- `niveau` place le module sur une ligne de l'arbre (1 = fondations). Le niveau 0 s'affiche « Pour commencer » : il est réservé à une introduction.
 - `prerequis` liste des `ref` de modules, éventuellement d'une autre formation. Ils sont conseillés, jamais bloquants. L'import refuse les boucles.
 - `seuil` servira à l'évaluation de module (lot 2).
 

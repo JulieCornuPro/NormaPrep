@@ -2,7 +2,7 @@
   "ref": "GOUV-15",
   "titre": "Écarts, maturité, amélioration continue",
   "resume": "Comparer sa situation à une cible, choisir quoi corriger d'abord, puis progresser cycle après cycle sans refaire les mêmes erreurs.",
-  "niveau": 3,
+  "niveau": 4,
   "seuil": 80,
   "prerequis": ["GOUV-07", "GOUV-09", "GOUV-13"]
 }

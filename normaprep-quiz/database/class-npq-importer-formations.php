@@ -231,7 +231,7 @@ class NPQ_Importer_Formations {
             'dossier'   => $nom,
             'titre'     => $titre,
             'resume'    => trim( (string) ( $json['resume'] ?? '' ) ),
-            'niveau'    => max( 1, min( 20, (int) ( $json['niveau'] ?? 1 ) ) ),
+            'niveau'    => max( 0, min( 20, (int) ( $json['niveau'] ?? 1 ) ) ),
             'seuil'     => max( 0, min( 100, (int) ( $json['seuil'] ?? 80 ) ) ),
             'prerequis' => array_values( array_unique( array_map( 'strval', $prerequis ) ) ),
             'chapitres' => [],

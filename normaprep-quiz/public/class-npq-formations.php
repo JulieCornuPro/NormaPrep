@@ -254,7 +254,7 @@ class NPQ_Formations {
             <svg class="npq-fo-liens" aria-hidden="true"></svg>
             <?php foreach ( $niveaux as $niveau => $liste ) : ?>
                 <div class="npq-fo-niveau">
-                    <span class="npq-fo-niveau-num mono">Niveau <?php echo (int) $niveau; ?></span>
+                    <span class="npq-fo-niveau-num mono"><?php echo $niveau ? 'Niveau ' . (int) $niveau : 'Pour commencer'; ?></span>
                     <div class="npq-fo-niveau-modules">
                         <?php foreach ( $liste as $m ) :
                             $mid  = (int) $m['id'];

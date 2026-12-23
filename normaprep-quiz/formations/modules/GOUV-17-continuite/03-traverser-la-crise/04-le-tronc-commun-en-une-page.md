@@ -8,7 +8,7 @@ Au début de ce parcours, la PME de logistique découvrait un matin que ses cami
 
 ## Ce qui a changé
 
-![Les dix-sept modules regroupés en cinq temps : comprendre, organiser, décider, agir, tenir et progresser](../images/le-tronc-commun.png "Dix-sept modules, une seule histoire")
+![Les dix-sept modules regroupés en cinq étapes : fondations, cadrer, piloter, rendre compte, résilience](../images/le-tronc-commun.png "Dix-sept modules, une seule histoire")
 
 Une faiblesse demeurait. La salle informatique était en zone inondable. L'analyse des risques l'avait noté, et la direction avait reporté le déménagement d'un an. Le compte rendu porte sa signature et la date. Elle assume ce choix, et vote les travaux.
 
@@ -43,7 +43,7 @@ Posez-les lundi. Une réponse hésitante vous indique le module à rouvrir.
 
 ## La suite du parcours
 
-Le tronc commun donne la vue d'ensemble. Les spécialisations approfondissent un métier : mettre en place ou auditer un système ISO 27001, gérer les risques avec l'ISO 27005 ou EBIOS RM, sécuriser les applications. Elles supposent connus les mots et les réflexes acquis ici. Commencez par celle qui sert votre prochaine décision.
+Le tronc commun donne la vue d'ensemble. Les spécialisations approfondissent un métier : mettre en place ou auditer un système ISO 27001 ou ISO 22301, gérer les risques avec l'ISO 27005 ou EBIOS RM, sécuriser les applications. Des modules plus courts traiteront du RGPD, de l'intelligence artificielle et des architectures. Elles supposent connus les mots et les réflexes acquis ici. Commencez par celle qui sert votre prochaine décision.
 
 :::retenir
 La gouvernance se juge le jour où tout se dérègle, et elle se construit les autres jours. Posez les cinq questions, choisissez une activité, restaurez un fichier et demandez une décision. Puis recommencez le trimestre suivant.
