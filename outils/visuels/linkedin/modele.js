@@ -22,3 +22,9 @@ function publication(o,corps){const n=o.etapes,durees=[1200,...Array(n).fill(o.d
     const hr=haut(o.retenir,L-2*M-34,'fort',18.5)+26,y=626-hr;
     s+=etape(k?cible(n+1,k-1)+(cible(n+1,k)-cible(n+1,k-1))*u:1,`<rect x="${M}" y="${y}" width="${L-2*M}" height="${hr}" fill="${C.tealFonce}"/><rect x="${M}" y="${y}" width="5" height="${hr}" fill="${C.teal}"/>`+txt(M+22,y+13,o.retenir,{t:18.5,p:'fort',c:'#fff',l:L-2*M-34}));
     return s+`<text x="${M}" y="655" font-family="Rajdhani" font-weight="700" font-size="22" fill="#fff">norma<tspan fill="${C.teal}">//</tspan>prep</text>`+txt(L-M,641,'Gouvernance de la sécurité',{t:15,c:C.doux,a:'end',l:300});});}
+/** Une rangée par notion : [signe, couleur, titre, texte, étiquette]. Signe : lettre, chiffre, 'croix' ou 'coche'. */
+function rangees(E,lum,actif,{y=134,h=130,g=10,t=17.5,tt=26}={}){let s='';
+  E.forEach(([q,c,ti,d,e],i)=>{const n=i+1,Y=y+i*(h+g),cx=M+37,cy=Y+h/2,X=M+92,l=L-M-X-12;
+    const signe=q==='croix'?`<path d="M${cx-15} ${cy-15}l30 30m0-30l-30 30" stroke="${c}" stroke-width="7" fill="none"/>`:q==='coche'?`<path d="M${cx-18} ${cy+1}l12 13 24-28" stroke="${c}" stroke-width="7" fill="none"/>`:`<text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="Rajdhani" font-weight="700" font-size="60" fill="${c}">${q}</text>`;
+    const H1=tt*1.12,H2=haut(d,l,'texte',t,1.25),H3=e?24:0;if(H1+H2+H3+16>h)console.warn('Rangée trop pleine : '+ti);const y0=Y+(h-H1-H2-H3-2)/2;
+    s+=etape(lum(n),cadre(M,Y,L-2*M,h,c,actif(n))+`<rect x="${M}" y="${Y}" width="74" height="${h}" fill="${c}" opacity=".14"/>`+signe+txt(X,y0,ti,{p:'titre',t:tt,c:'#fff',l})+txt(X,y0+H1+2,d,{t,c:C.clair,l,i:1.25})+(e?txt(X,y0+H1+H2+10,e,{p:'mono',t:15,c,l}):''));});return s;}

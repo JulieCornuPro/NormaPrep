@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<body data-sortie="../../../outils/visuels/linkedin/images/08-clics-signalements-delai.gif"><script src="../schema.js"></script><script src="modele.js"></script>
+<script>
+publication({serie:'LIRE UN CHIFFRE',titre:[['Clics',C.ambre],['Signalements',C.teal],['Délai',C.violetClair]],etapes:3,duree:2000,exemple:'L’exemple : deux faux messages, envoyés à 180 personnes',
+ retenir:'Suivez d’abord les signalements et leur rapidité.'},(lum,actif)=>{
+ const E=[[C.ambre,'Ont cliqué',[18,11],['18 %','11 %'],40,'Le plus connu. Il ne tombera jamais à zéro.'],[C.teal,'Ont signalé',[5,40],['5 %','40 %'],40,'Ce que vous voulez voir monter.'],[C.violetClair,'Premier signalement',[180,6],['3 h','6 min'],180,'À temps pour retirer le message.']];
+ return E.map(([c,t,v,z,m,d],i)=>{const y=134+i*144,n=i+1;return etape(lum(n),cadre(M,y,L-2*M,134,c,actif(n))+txt(M+18,y+10,t,{p:'titre',t:25,c:'#fff',l:440})
+  +v.map((k,j)=>{const Y=y+46+j*28,W=Math.max(6,k/m*280);return txt(M+18,Y,j?'Octobre':'Mars',{t:16.5,c:C.clair,l:90})+`<rect x="${M+100}" y="${Y}" width="280" height="18" fill="${C.fond}"/><rect x="${M+100}" y="${Y}" width="${W}" height="18" fill="${j?c:C.gris}"/>`+txt(L-M-16,Y-2,z[j],{p:'fort',t:19,c:j?c:C.clair,a:'end',l:90});}).join('')
+  +txt(M+18,y+105,d,{t:16.5,c:C.clair,l:450}));}).join('');});
+</script></body></html>

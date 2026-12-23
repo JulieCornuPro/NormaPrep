@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="../charte.css">
+<style>@page{size:540px 675px;margin:0}svg{break-after:page}svg:last-of-type{break-after:auto}</style>
+<body><script src="../schema.js"></script><script src="modele.js"></script>
+<script>
+/* Carrousel : une page PDF par carte (node linkedin/carrousel.js linkedin/10-six-biais.html). */
+const B=[['Excès de confiance','« Notre réseau est sûr, je le connais par cœur. »','Faites tester par quelqu’un d’extérieur.',C.teal],['Optimisme','« En un mois, c’est déployé. »','Regardez la durée réelle des trois derniers projets.',C.orange],['Confirmation','« L’étude montre bien que j’avais raison. »','Cherchez ce qui prouverait le contraire.',C.ambre],['Événement récent','« Après ce qui est arrivé au voisin, tout le budget va au rançongiciel. »','Revenez au registre des risques.',C.violetClair],['Imitation','« Tous nos concurrents l’ont acheté. »','Demandez à quel risque de l’entreprise l’achat répond.',C.vert],['Pensée de groupe','« Tout le monde est d’accord, on avance. »','Confiez à une personne le rôle de contradicteur.',C.rougeClair]];
+const page=(n,corps)=>{const s=_svg(L,H);s.removeAttribute('id');s.innerHTML=`<rect width="${L}" height="${H}" fill="${C.fond}"/><rect x="${M}" y="24" width="26" height="4" fill="${C.teal}"/>`+txt(M+36,17,'SIX BIAIS EN RÉUNION SÉCURITÉ',{p:'mono',t:15.5,c:C.doux})+corps
+ +`<text x="${M}" y="655" font-family="Rajdhani" font-weight="700" font-size="22" fill="#fff">norma<tspan fill="${C.teal}">//</tspan>prep</text>`+txt(L-M,641,n+' / 8',{t:15,c:C.doux,a:'end'});};
+window.pret=_polices().then(()=>{
+ page(1,txt(M,150,'Six biais qui faussent une réunion de sécurité',{p:'titre',t:62,c:'#fff',l:L-2*M,i:1.02})+`<rect x="${M}" y="470" width="90" height="6" fill="${C.teal}"/>`+txt(M,496,'Et la question ou le geste qui aide à les arrêter.',{t:24,p:'fort',c:C.clair,l:L-2*M}));
+ B.forEach(([t,q,a,c],i)=>page(i+2,`<text x="${M}" y="170" font-family="Rajdhani" font-weight="700" font-size="110" fill="${c}">${i+1}</text>`+txt(M,196,t,{p:'titre',t:44,c:'#fff',l:L-2*M})+txt(M,256,'ON L’ENTEND DIRE',{p:'mono',t:16,c:C.doux})+txt(M,284,q,{t:27,p:'fort',c:C.texte,l:L-2*M})
+  +cadre(M,430,L-2*M,150,c)+txt(M+22,448,'CE QUI AIDE',{p:'mono',t:16,c})+txt(M+22,478,a,{t:25,p:'fort',c:'#fff',l:L-2*M-44})));
+ page(8,txt(M,64,'Trois habitudes qui protègent',{p:'titre',t:46,c:'#fff',l:L-2*M,i:1.02})+[['Écrire son avis avant la réunion','Trois lignes chacun. La personne la plus haut placée parle en dernier.',C.teal],['Imaginer l’échec','« Un an a passé, le projet a échoué. Pourquoi ? »',C.orange],['Garder la trace des prévisions','Notez la durée annoncée, puis la durée réelle.',C.ambre]].map(([t,d,c],i)=>{const y=180+i*146;return cadre(M,y,L-2*M,134,c)+numero(M+16,y+16,i+1,c)+txt(M+58,y+16,t,{p:'titre',t:27,c:'#fff',l:420})+txt(M+58,y+54,d,{t:20,c:C.clair,l:415});}).join(''));
+});
+</script></body></html>
